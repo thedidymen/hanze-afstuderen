@@ -215,10 +215,10 @@ Uitleg: Er mag geen externe afhankelijkheid zijn voor het opzetten van events.
 
 #### FN-DRO-05 - Overzicht van alle deelnemers aan een event
 
-Requirements: Geautoriseerde docenten kunnen, wanneer zij betrokken zijn bij de uitvoering van een assessment, ook deelnemersgegevens inzien van studenten buiten hun eigen groep of course.  
+Requirements: Geautoriseerde docenten kunnen, wanneer zij betrokken zijn bij de uitvoering van een assessment, ook als deze studenten normaal gesproken door een andere docent worden begeleid.  
 Bron: VI: ~1 min, ~3-4 min, ~6 min, PSI: ~4 min.  
 Stakeholders: Regisseur, docenten, studenten, privacy & security.  
-Uitleg: Docenten kunnen een assessment voor collega's uitvoeren en hebben daarom een evenementoverzicht nodig, niet alleen een overzicht van hun eigen studenten.   
+Uitleg: Uit het interview met Verpleegkunde blijkt dat docenten ook assessments afnemen bij studenten van collega's. Het deelnemersoverzicht moet daarom gebaseerd zijn op het betreffende evenement en niet beperkt zijn tot de studenten die een docent zelf begeleidt. De toegang tot dit overzicht blijft beperkt tot medewerkers die hiervoor geautoriseerd zijn.  
 
 #### FN-DRO-07 - Studenten handmatig registreren
 

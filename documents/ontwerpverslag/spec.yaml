@@ -65,12 +65,78 @@ citations:
   bibliography: ../references.bib
   csl: csl/apa.csl
 
-# diagrams:
-#   - id: registratieproces
-#     type: mermaid
-#     source: assets/diagrams/registratieproces.mmd
-#     output: assets/generated/registratieproces.png
-#     format: png
+diagrams:
+  - id: architectuur_componenten
+    type: mermaid
+    source: assets/diagrams/architectuur_componenten.mmd
+    output: assets/generated/architectuur_componenten.png
+    format: png
+
+  - id: lti_launch_sequence
+    type: mermaid
+    source: assets/diagrams/lti_launch_sequence.mmd
+    output: assets/generated/lti_launch_sequence.png
+    format: png
+
+  - id: datamodel_erd
+    type: mermaid
+    source: assets/diagrams/datamodel_erd.mmd
+    output: assets/generated/datamodel_erd.png
+    format: png
+
+  - id: registratie_transactie
+    type: mermaid
+    source: assets/diagrams/registratie_transactie.mmd
+    output: assets/generated/registratie_transactie.png
+    format: png
+
+  - id: domeinoverzicht
+    type: mermaid
+    source: assets/diagrams/domeinoverzicht.mmd
+    output: assets/generated/domeinoverzicht.png
+    format: png
+
+  - id: context_erd
+    type: mermaid
+    source: assets/diagrams/context_erd.mmd
+    output: assets/generated/context_erd.png
+    format: png
+
+  - id: planning_erd
+    type: mermaid
+    source: assets/diagrams/planning_erd.mmd
+    output: assets/generated/planning_erd.png
+    format: png
+
+  - id: generatieproces
+    type: mermaid
+    source: assets/diagrams/generatieproces.mmd
+    output: assets/generated/generatieproces.png
+    format: png
+
+  - id: registratie_erd
+    type: mermaid
+    source: assets/diagrams/registratie_erd.mmd
+    output: assets/generated/registratie_erd.png
+    format: png
+
+  - id: registratie_transactie
+    type: mermaid
+    source: assets/diagrams/registratie_transactie.mmd
+    output: assets/generated/registratie_transactie.png
+    format: png
+
+  - id: regeneratie
+    type: mermaid
+    source: assets/diagrams/regeneratie.mmd
+    output: assets/generated/regeneratie.png
+    format: png
+
+  - id: regeneratiestatus
+    type: mermaid
+    source: assets/diagrams/regeneratiestatus.mmd
+    output: assets/generated/regeneratiestatus.png
+    format: png
 
 output:
   directory: output

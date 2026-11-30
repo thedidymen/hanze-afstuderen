@@ -1,0 +1,13 @@
+%% Conceptuele levenscyclus van het regeneratieproces.
+stateDiagram-v2
+    [*] --> Normaal
+    Normaal --> Geblokkeerd: Medewerker start regeneratie
+    Geblokkeerd --> Geblokkeerd: Preview aanpassen
+    Geblokkeerd --> Normaal: Annuleren en blokkade opheffen
+    Geblokkeerd --> Normaal: Bevestigen en atomair vervangen
+    Geblokkeerd --> Herstel: Sessie vervalt of fout
+    Herstel --> Normaal: Geautoriseerd herstel
+    Note right of Geblokkeerd
+      Normale registratieacties geblokkeerd
+      Bestaande planning blijft intact
+    end note

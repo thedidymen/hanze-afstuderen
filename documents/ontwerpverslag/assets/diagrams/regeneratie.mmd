@@ -1,0 +1,29 @@
+%% Blokkade gaat in bij de start van regeneratie; geen langdurige databasetransactie bij preview.
+sequenceDiagram
+    actor Medewerker
+    participant App as Applicatie
+    participant DB as PostgreSQL
+    Medewerker->>App: Start 'Planning opnieuw genereren'
+    App->>DB: Korte transactie, vergrendel Event
+    App->>DB: Zet registratieblokkade en proceduredetails
+    DB-->>App: Blokkade actief, transactie afgerond
+    Note over App,DB: Nieuwe registratie- en wijzigingsacties worden geweigerd
+    Medewerker->>App: Wijzig instellingen en bekijk preview
+    App-->>Medewerker: Voorstel en aantal getroffen registraties
+    alt Medewerker annuleert
+        App->>DB: Controleer eigenaar en hef blokkade veilig op
+        App-->>Medewerker: Oorspronkelijke planning behouden
+    else Medewerker bevestigt
+        App->>App: Controleer bevoegdheid en kandidaatplanning
+        App->>DB: BEGIN, vergrendel Event en controleer proceduretoken
+        App->>DB: Verwijder oude registraties en blokken
+        App->>DB: Sla nieuwe planning en minimale audit op
+        App->>DB: Verhoog revisie en hef blokkade op
+        alt Commit slaagt
+            App->>DB: COMMIT
+            App-->>Medewerker: Nieuwe planning actief
+        else Er treedt een fout op
+            App->>DB: ROLLBACK
+            App-->>Medewerker: Oude gegevens behouden, herstelpad beschikbaar
+        end
+    end

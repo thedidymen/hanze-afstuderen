@@ -1,0 +1,28 @@
+%% Iedere schrijfactie begint met dezelfde vergrendeling van het evenement.
+sequenceDiagram
+    actor Student
+    participant App as Applicatie
+    participant Service as Registratieservice
+    participant DB as PostgreSQL
+    Student->>App: Kies of wijzig tijdslot
+    App->>Service: Verzoek met gecontroleerde sessiecontext
+    Service->>DB: BEGIN
+    Service->>DB: Vergrendel Event-rij
+    DB-->>Service: Evenement en actuele blokkadestatus
+    Service->>Service: Controleer rechten, termijnen en blokkade
+    alt Niet toegestaan
+        Service->>DB: ROLLBACK
+        Service-->>App: Weiger zonder wijzigingen
+    else Toegestaan
+        Service->>DB: Lees registratie en bezetting onder de Event-lock
+        Service->>Service: Controleer uniekheid, capaciteit en tijdslot
+        alt Voldoende plaats en geldige actie
+            Service->>DB: Maak, annuleer of wijzig registratie
+            Service->>DB: COMMIT
+            Service-->>App: Bevestiging
+        else Geen plaats of ongeldige actie
+            Service->>DB: ROLLBACK
+            Service-->>App: Melding; oude registratie intact
+        end
+    end
+    App-->>Student: Toon resultaat

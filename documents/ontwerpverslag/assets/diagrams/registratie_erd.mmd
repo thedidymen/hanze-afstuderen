@@ -1,0 +1,58 @@
+%% Registraties, evenementbewaking en audit; details van Event-standaardplanning staan elders.
+erDiagram
+    USER_ACCOUNT ||--o{ REGISTRATION : "heeft"
+    EVENT ||--o{ REGISTRATION : "bevat"
+    USER_ACCOUNT |o--o{ EVENT : "kan regeneratie beheren"
+    TIME_SLOT ||--o{ REGISTRATION : "wordt gekozen door"
+    EVENT ||--o{ AUDIT_ENTRY : "heeft logregels"
+    USER_ACCOUNT ||--o{ AUDIT_ENTRY : "voert uit"
+    REGISTRATION |o--o{ AUDIT_ENTRY : "kan betreffen"
+    TIME_SLOT |o--o{ AUDIT_ENTRY : "kan betreffen"
+
+    USER_ACCOUNT {
+        int id PK
+        string lti_issuer
+        string lti_sub
+    }
+    EVENT {
+        int id PK
+        int course_id FK
+        string publication_state
+        datetime registration_opens_at
+        datetime registration_closes_at
+        datetime cancellation_deadline_at
+        boolean registration_suspended
+        int regeneration_owner_id_optional FK
+        string regeneration_token_optional
+        datetime regeneration_started_at_optional
+        datetime regeneration_expires_at_optional
+        int schedule_revision
+    }
+    TIME_SLOT {
+        int id PK
+        int availability_period_id FK
+        datetime starts_at
+        datetime ends_at
+        int max_capacity
+        boolean is_blocked
+    }
+    REGISTRATION {
+        int id PK
+        int event_id FK
+        int time_slot_id FK
+        int user_id FK
+        string status
+        datetime created_at
+        datetime changed_at
+    }
+    AUDIT_ENTRY {
+        int id PK
+        int event_id FK
+        int actor_user_id FK
+        int registration_id_optional FK
+        int time_slot_id_optional FK
+        string action
+        boolean capacity_override
+        string minimal_details_optional
+        datetime happened_at
+    }

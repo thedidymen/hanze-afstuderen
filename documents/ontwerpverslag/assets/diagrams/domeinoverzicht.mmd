@@ -1,0 +1,23 @@
+%% Hoofdstuk 7 — vereenvoudigd domeinoverzicht, zonder kolommen
+flowchart TB
+    D["LtiDeployment<br/>Toegestane Brightspace-koppeling"] --> C["Course<br/>Onderwijscontext"]
+    U["UserAccount<br/>Lokale gebruiker"] --> A["CourseAccess<br/>Afgeleide courserol"]
+    C --> A
+    C --> E["Event<br/>Evenement en instellingen"]
+    E --> ED["EventDay<br/>Dag en lunchvoorkeur"]
+    ED --> AP["AvailabilityPeriod<br/>Beschikbaar tijdvak"]
+    AP --> TS["TimeSlot<br/>Registreerbaar tijdslot"]
+    AP --> NB["NonRegistrationBlock<br/>Pauze, lunch of buffer"]
+    U --> R["Registration<br/>Inschrijving"]
+    E --> R
+    TS --> R
+    U --> AU["AuditEntry<br/>Beheerhandeling"]
+    E --> AU
+    classDef integratie fill:#eef2ff,stroke:#7c83b6,color:#111827
+    classDef invoer fill:#e8f3ff,stroke:#5580a8,color:#111827
+    classDef uitkomst fill:#edf8ee,stroke:#55976a,color:#111827
+    classDef handeling fill:#fff4e4,stroke:#a17d42,color:#111827
+    class D,C,U,A integratie
+    class E,ED,AP invoer
+    class TS,NB uitkomst
+    class R,AU handeling

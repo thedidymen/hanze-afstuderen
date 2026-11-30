@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Student
+    participant UI as Sign-Up Tool
+    participant Service as Registration Service
+    participant DB as PostgreSQL
+
+    Student->>UI: Registreer of wijzig tijdslot
+    UI->>Service: Verzoek met gevalideerde identiteit
+    Service->>Service: Controleer rol, course en deadline
+    Service->>DB: Start transactie
+    Service->>DB: Vergrendel relevante tijdslotrijen
+    DB-->>Service: Huidige registratie en bezetting
+    Service->>Service: Controleer capaciteit en unieke registratie
+    alt Actie is toegestaan
+        Service->>DB: Maak of wijzig registratie
+        Service->>DB: Commit transactie
+        Service-->>UI: Bevestiging
+    else Niet toegestaan of conflict
+        Service->>DB: Rollback transactie
+        Service-->>UI: Melding, oorspronkelijke registratie blijft bestaan
+    end
+    UI-->>Student: Toon resultaat

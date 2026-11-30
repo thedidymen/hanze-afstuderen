@@ -1,0 +1,53 @@
+%% Invoer en uitkomst van de planningsgenerator: namen van databasevelden blijven Engels.
+erDiagram
+    EVENT ||--o{ EVENT_DAY : "heeft dagen"
+    EVENT_DAY ||--o{ AVAILABILITY_PERIOD : "omvat perioden"
+    AVAILABILITY_PERIOD ||--o{ TIME_SLOT : "bevat tijdslots"
+    AVAILABILITY_PERIOD ||--o{ NON_REGISTRATION_BLOCK : "bevat niet-registreerbare blokken"
+
+    EVENT {
+        int id PK
+        string title
+        string description_optional
+        string location_optional
+        string slot_generation_mode
+        int target_slot_count_optional
+        int slot_duration_minutes_optional
+        int default_max_capacity
+        int minimum_group_size_optional
+        int max_consecutive_slots
+        int regular_break_preferred_minutes
+        int regular_break_min_minutes
+        int regular_break_max_minutes
+        string buffer_strategy
+    }
+    EVENT_DAY {
+        int id PK
+        int event_id FK
+        date event_date
+        boolean lunch_enabled
+        time lunch_preferred_start_optional
+        int lunch_duration_minutes_optional
+        int lunch_shift_minutes_optional
+    }
+    AVAILABILITY_PERIOD {
+        int id PK
+        int event_day_id FK
+        time start_time
+        time end_time
+    }
+    TIME_SLOT {
+        int id PK
+        int availability_period_id FK
+        datetime starts_at
+        datetime ends_at
+        int max_capacity
+        boolean is_blocked
+    }
+    NON_REGISTRATION_BLOCK {
+        int id PK
+        int availability_period_id FK
+        datetime starts_at
+        datetime ends_at
+        string kind
+    }

@@ -1,0 +1,37 @@
+%% Externe LTI-identiteit en courserollen; relatiebeschrijvingen in het Nederlands.
+erDiagram
+    LTI_DEPLOYMENT ||--o{ COURSE : "omvat"
+    COURSE ||--o{ COURSE_ACCESS : "heeft"
+    USER_ACCOUNT ||--o{ COURSE_ACCESS : "krijgt"
+    COURSE ||--o{ EVENT : "bevat"
+
+    LTI_DEPLOYMENT {
+        int id PK
+        string issuer
+        string client_id
+        string deployment_id
+    }
+    COURSE {
+        int id PK
+        int deployment_id FK
+        string context_id
+        string title_optional
+    }
+    USER_ACCOUNT {
+        int id PK
+        string lti_issuer
+        string lti_sub
+        string display_name_optional
+    }
+    COURSE_ACCESS {
+        int id PK
+        int user_id FK
+        int course_id FK
+        string role
+        datetime verified_at
+    }
+    EVENT {
+        int id PK
+        int course_id FK
+        string title
+    }

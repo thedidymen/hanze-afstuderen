@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph LMS[Brightspace - externe leeromgeving]
+        L[Course met Sign-Up Tool LTI-link]
+        NRPS[NRPS-deelnemerslijst - optioneel]
+    end
+
+    subgraph Tool[Sign-Up Tool - een Django-applicatie]
+        UI[Presentatielaag: templates en Brightspace UI-componenten]
+        V[Views en toegangscontrole]
+        S[Services: events, tijdslots, registraties]
+        I[LTI 1.3-integratieadapter]
+        ORM[Django ORM en datamodellen]
+        UI --> V
+        V --> S
+        I --> V
+        S --> ORM
+    end
+
+    DB[(PostgreSQL-database)]
+    L -->|LTI 1.3 launch via browser| I
+    I -.->|Alleen indien geautoriseerd| NRPS
+    V -->|HTML-responses| UI
+    ORM <-->|Gegevens lezen en opslaan| DB

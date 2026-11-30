@@ -1,0 +1,106 @@
+erDiagram
+    LTI_DEPLOYMENT ||--o{ COURSE : contains
+    COURSE ||--o{ COURSE_ACCESS : authorizes
+    USER_ACCOUNT ||--o{ COURSE_ACCESS : has
+    COURSE ||--o{ EVENT : contains
+    EVENT ||--o{ EVENT_DAY : scheduled_on
+    EVENT_DAY ||--o{ AVAILABILITY_PERIOD : contains
+    AVAILABILITY_PERIOD ||--o{ TIME_SLOT : generates
+    AVAILABILITY_PERIOD ||--o{ SCHEDULE_BREAK : contains
+    EVENT ||--o{ REGISTRATION : has
+    TIME_SLOT ||--o{ REGISTRATION : chosen_for
+    USER_ACCOUNT ||--o{ REGISTRATION : owns
+    EVENT ||--o{ AUDIT_ENTRY : logged_for
+    USER_ACCOUNT ||--o{ AUDIT_ENTRY : performed_by
+    REGISTRATION |o--o{ AUDIT_ENTRY : about_registration
+    TIME_SLOT |o--o{ AUDIT_ENTRY : about_slot
+
+    LTI_DEPLOYMENT {
+        int id PK
+        string issuer
+        string client_id
+        string deployment_id
+    }
+    USER_ACCOUNT {
+        int id PK
+        string lti_issuer
+        string lti_sub
+        string display_name_optional
+    }
+    COURSE {
+        int id PK
+        int deployment_id FK
+        string context_id
+        string title_optional
+    }
+    COURSE_ACCESS {
+        int id PK
+        int user_id FK
+        int course_id FK
+        string role
+        datetime verified_at
+    }
+    EVENT {
+        int id PK
+        int course_id FK
+        string title
+        string location_optional
+        string publication_state
+        datetime registration_opens_at
+        datetime registration_closes_at
+        datetime cancellation_deadline_at
+        int minimum_group_size
+        int default_max_capacity
+        int default_slot_minutes
+        int regular_break_minutes
+        string break_interval_mode
+        int break_interval_value
+        string slot_generation_mode
+        int target_slot_count_optional
+    }
+    EVENT_DAY {
+        int id PK
+        int event_id FK
+        date event_date
+        time lunch_start_optional
+        time lunch_end_optional
+    }
+    AVAILABILITY_PERIOD {
+        int id PK
+        int event_day_id FK
+        time start_time
+        time end_time
+    }
+    TIME_SLOT {
+        int id PK
+        int availability_period_id FK
+        datetime starts_at
+        datetime ends_at
+        int max_capacity
+    }
+    SCHEDULE_BREAK {
+        int id PK
+        int availability_period_id FK
+        datetime starts_at
+        datetime ends_at
+        string break_type
+    }
+    REGISTRATION {
+        int id PK
+        int event_id FK
+        int time_slot_id FK
+        int user_id FK
+        string status
+        datetime created_at
+        datetime changed_at
+    }
+    AUDIT_ENTRY {
+        int id PK
+        int event_id FK
+        int actor_user_id FK
+        int registration_id_optional FK
+        int time_slot_id_optional FK
+        string action
+        boolean capacity_override
+        datetime happened_at
+    }

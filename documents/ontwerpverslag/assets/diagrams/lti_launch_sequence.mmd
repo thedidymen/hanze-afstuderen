@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Gebruiker
+    participant Browser
+    participant Brightspace
+    participant LTI as Django LTI-adapter
+    participant App as Django applicatie
+    participant DB as PostgreSQL
+
+    Gebruiker->>Browser: Opent Sign-Up Tool in course
+    Browser->>Brightspace: Activeert LTI-link
+    Brightspace-->>Browser: OIDC login initiation
+    Browser->>LTI: Verzoek om LTI-login te starten
+    LTI-->>Browser: Redirect naar Brightspace authenticatie
+    Browser->>Brightspace: OIDC authenticatieverzoek
+    Brightspace-->>Browser: Ondertekend LTI id_token
+    Browser->>LTI: POST id_token
+    LTI->>LTI: Valideert handtekening, issuer, audience, nonce en deployment
+    alt Ongeldige launch
+        LTI-->>Browser: Toegang geweigerd
+    else Geldige launch
+        LTI->>App: Gebruiker, rol en coursecontext
+        App->>DB: Haal toegestane events op
+        DB-->>App: Events en tijdslots
+        App-->>Browser: Sign-Up Tool interface
+    end
