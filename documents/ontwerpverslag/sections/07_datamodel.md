@@ -56,7 +56,7 @@ Het configuratiemodel staat in @fig:planning-erd. Een `Event` bevat de gedeelde 
 
 | Niveau | Gegevens of regels | Onderbouwing en beperkingen |
 |---|---|---|
-| `Event` | Generatiemodus, gewenst aantal tijdslots **of** uniforme tijdslotduur, standaardcapaciteit, adviserend minimumaantal studenten per groep, maximaal aantal opeenvolgende tijdslots, minimale en maximale duur van reguliere pauzes en strategie voor het verdelen van buffers. | Deze instellingen gelden voor alle dagen van het evenement, waardoor herhaalde invoer wordt beperkt. Afwijkende pauzeregels voor afzonderlijke dagen worden niet ondersteund. |
+| `Event` | Generatiemodus, gewenst aantal tijdslots of uniforme tijdslotduur, standaardcapaciteit, adviserend minimumaantal studenten per groep, maximaal aantal opeenvolgende tijdslots, minimale en maximale duur van reguliere pauzes en strategie voor het verdelen van buffers. | Deze instellingen gelden voor alle dagen van het evenement, waardoor herhaalde invoer wordt beperkt. Afwijkende pauzeregels voor afzonderlijke dagen worden niet ondersteund. |
 | `EventDay` | Datum van het evenement, optionele gewenste begintijd van de lunchpauze, lunchduur en maximaal toegestane verschuiving. | Per dag kan één optionele lunchpauze worden ingesteld. Het daadwerkelijke tijdstip wordt door de generator bepaald. |
 | `AvailabilityPeriod` | Begin- en eindtijd van een beschikbaarheidsperiode. | Een dag kan meerdere beschikbaarheidsperiodes bevatten, waaronder periodes waarin uiteindelijk geen tijdslots worden ingepland. |
 | `TimeSlot` | Definitieve begin- en eindtijd, daadwerkelijke maximumcapaciteit en eventuele handmatige blokkering. | Alleen deze tijdslots kunnen worden geselecteerd bij het maken van registraties. |

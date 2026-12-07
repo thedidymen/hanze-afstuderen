@@ -104,19 +104,19 @@ Deze functionaliteit is gebaseerd op FN-DRO-02, FN-DRO-05, FN-EXP-01, FN-EXP-03 
 
 De Sign-Up Tool moet met verschillende situaties om kunnen gaan wanneer de normale afhandeling van een registratie of het aanmaken van een evenement niet mogelijk is.
 
-**Volle tijdslots**
+Volle tijdslots
 
 Wanneer een tijdslot de geconfigureerde maximumcapaciteit bereikt, weigert de tool verdere registraties. De student krijgt een passend bericht en kan een ander tijdslot kiezen.
 
-**Gelijktijdige registratie**
+Gelijktijdige registratie
 
 Wanneer meerdere studenten zich tegelijkertijd voor de laatste beschikbare plek in een tijdslot proberen te registreren, wordt maar één registratie geaccepteerd. De database blijft hierbij consistent.
 
-**Handmatige registratie en capaciteitsoverschrijding**
+Handmatige registratie en capaciteitsoverschrijding
 
 Geautoriseerde docenten of regisseurs kunnen handmatig een registratie toevoegen of verplaatsen, ook na de normale deadlines. Hierbij mogen zij de maximumcapaciteit overschrijden na een expliciete waarschuwing en bevestiging. De applicatie registreert deze actie.
 
-**Aanpassen van de bestaande planning**
+Aanpassen van de bestaande planning
 
 Voor de regeneratie van een evenement bestaan verschillende scenario's:
 - Geen registraties aanwezig: de planning mag direct worden aangepast.
@@ -124,7 +124,7 @@ Voor de regeneratie van een evenement bestaan verschillende scenario's:
 
 Na bevestiging worden de bestaande planning en registraties verwijderd. Bij een fout blijven de oorspronkelijke planning en registraties behouden. De vervanging gebeurt binnen één databasetransactie en de administratieve handeling wordt vastgelegd in de auditlog.
 
-**Ongeldige coursecontext of ontoereikende rechten**
+Ongeldige coursecontext of ontoereikende rechten
 
 De tool weigert aanvragen zodra de identiteit, coursecontext of autorisatie van de gebruiker niet kan worden geverifieerd. Studenten krijgen geen toegang tot deelnemersinformatie, behalve hun eigen gegevens.
 
