@@ -47,25 +47,25 @@ Het functioneel ontwerp richt zich op de registratieworkflow: van het aanmaken v
 
 Geautoriseerde gebruikers kunnen een nieuw evenement aanmaken binnen hun Brightspace-courses.
 
-Een evenement bevat informatie zoals een naam, beschrijving, coursecontext, locatie en docent. De docent/regisseur stelt ook een openingstijd voor de registratie, een sluitingstijd en een annuleringsdeadline in. Evenementen hebben één of meer beschikbaarheidsperiodes. Deze periodes geven de tijdvakken aan waarvoor een student zich kan registreren voor de activiteit.
+Een evenement bevat informatie zoals een naam, beschrijving, coursecontext, locatie en docent. De docent/regisseur stelt ook een openingstijd voor de registratie, een sluitingstijd en een annuleringsdeadline in. Evenementen hebben één of meer beschikbaarheidsperiodes. Deze periodes geven de beschikbare tijd aan waarbinnen tijdslots en pauzes worden gepland.
 
-De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat het beschikbaar wordt voor studenten. Een evenement kan worden gepubliceerd zodra de configuratie compleet is. Een evenement zonder registraties kan worden verwijderd of bewerkt. Zodra registraties bestaan, kunnen wijzigingen of verwijdering ongewenste effecten hebben (TO DO: is dat erg?).
+De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat het beschikbaar wordt voor studenten. Een evenement kan worden gepubliceerd zodra de configuratie compleet is. Een evenement zonder registraties kan worden verwijderd of bewerkt. Wanneer registraties bestaan, verloopt het vervangen van de bevestigde planning via de regeneratieprocedure, met een waarschuwing en expliciete bevestiging.
 
 Deze functionaliteit is beschreven in de requirements FN-ETM-01, FN-ETM-02, FN-DRO-04 en FN-DRO-09.
 
 ### Tijdslotbeheer en capaciteitsmanagement
 
 De planningsinterface laat docenten meerdere periodes vastleggen binnen een evenement. De generator verdeelt deze periodes in registratietijdslots van gelijke duur. Hiervoor zijn twee configuratiemodi beschikbaar:
-- Specifieke tijdsduur: de generator berekent het aantal tijdslots.
-- Specifiek aantal tijdslots: de generator berekent de duur per tijdslot.
+- Specifieke tijdsduur: de generator maximaliseert het aantal tijdslots.
+- Specifiek aantal tijdslots: de generator maximaliseert de uniforme duur per tijdslot.
 
-Tijdslotduren worden afgerond op stappen van vijf minuten. Reguliere pauzes worden geconfigureerd na een specifiek aantal tijdslots of na een verstreken periode. De optionele lunchpauze kan voor elke dag apart worden geconfigureerd.
+De tijdslotduur geldt voor het hele evenement en wordt bepaald in stappen van vijf minuten. De docent stelt een maximumaantal opeenvolgende tijdslots zonder pauze in, met een voorkeursduur en minimum- en maximumduur voor pauzes. De optionele lunchpauze kan per dag worden ingesteld, met een voorkeurstijd en toegestane verschuiving.
 
-De resttijd wordt als extra buffer over de pauzes verdeeld. De applicatie toont een visuele preview van de gegenereerde tijdslots, pauzes, resttijd en begin- en eindtijden voordat het schema wordt vastgelegd.
+De resttijd wordt als buffer verdeeld en telt niet mee als pauze. De docent kiest voor geconcentreerde of verspreide buffers. De applicatie toont een visuele preview van de gegenereerde tijdslots, pauzes, buffers en begin- en eindtijden voordat het schema wordt vastgelegd.
 
 Het minimale en maximale aantal studenten is configureerbaar. Het minimum is optioneel en blokkeert registraties niet. Het maximum is verplicht bij zelfregistratie door studenten.
 
-Elk tijdslot heeft een zichtbare beschikbaarheidsstatus. Deze geeft aan of registratie mogelijk is en hoeveel plekken beschikbaar zijn. Studenten hebben geen inzicht in de identiteit van andere deelnemers.
+Elk tijdslot heeft een zichtbare beschikbaarheidsstatus. Deze geeft aan of registratie mogelijk is en hoeveel plekken beschikbaar zijn. Na bevestiging van de planning kunnen medewerkers tijdslots zonder actieve registraties blokkeren of vrijgeven, zonder de tijden te veranderen. Handmatig tijdslots toevoegen, verwijderen of verplaatsen valt buiten de POC. Studenten hebben geen inzicht in de identiteit van andere deelnemers.
 
 Deze functionaliteit is beschreven in de requirements FN-ETM-03, FN-ETM-04, FN-ETM-06 en FN-ETM-09.
 
@@ -73,7 +73,7 @@ Deze functionaliteit is beschreven in de requirements FN-ETM-03, FN-ETM-04, FN-E
 
 Studenten openen de Sign-Up Tool vanuit de relevante Brightspace-course. De applicatie gebruikt de geauthenticeerde identiteit en coursecontext om relevante evenementen te tonen.
 
-Een student selecteert een beschikbaar tijdslot en bevestigt de registratie. Standaard kan een student één registratie per evenement hebben.
+Een student selecteert een beschikbaar tijdslot en bevestigt de registratie. Binnen de POC kan een student maximaal één registratie per evenement hebben.
 
 Voor registraties gelden drie onafhankelijke deadlines:
 - Registratieopening: het moment vanaf wanneer studenten zich kunnen registreren voor een evenement.
@@ -118,11 +118,9 @@ Geautoriseerde docenten of regisseurs kunnen handmatig een registratie toevoegen
 
 Aanpassen van de bestaande planning
 
-Voor de regeneratie van een evenement bestaan verschillende scenario's:
-- Geen registraties aanwezig: de planning mag direct worden aangepast.
-- Registraties aanwezig: de docent/regisseur krijgt een duidelijke waarschuwing dat bestaande tijdslots en registraties verloren gaan.
+Zodra een medewerker 'Planning opnieuw genereren' kiest, blokkeert de tool nieuwe registraties, wijzigingen en annuleringen voor het evenement. Tijdens het bekijken van de nieuwe planning blijven de bestaande tijdslots en registraties behouden.
 
-Na bevestiging worden de bestaande planning en registraties verwijderd. Bij een fout blijven de oorspronkelijke planning en registraties behouden. De vervanging gebeurt binnen één databasetransactie en de administratieve handeling wordt vastgelegd in de auditlog.
+De tool toont hoeveel registraties verloren gaan en vraagt om expliciete bevestiging. Daarna worden de bestaande planning en registraties binnen één atomaire databasetransactie vervangen. De actie wordt vastgelegd in de auditlog. Bij een fout blijven de oorspronkelijke gegevens behouden en kan de registratieblokkade gecontroleerd worden opgeheven. Bij annulering blijft de oorspronkelijke planning behouden en wordt de blokkade opgeheven.
 
 Ongeldige coursecontext of ontoereikende rechten
 
@@ -151,7 +149,8 @@ De acceptatiecriteria staan in @tbl:functional-acceptance-criteria.
 | AC-09 | Gelijktijdige registraties mogen niet leiden tot onbedoelde overboekingen of inconsistente gegevens. | NF-BDI-01 |
 | AC-10 | Gebruikers hebben alleen toegang tot evenementen en informatie waarvoor zij op basis van hun coursecontext en rol bevoegd zijn. | FN-CON-01, NF-AUT-02 |
 | AC-11 | Studenten kunnen hun registratie na de annuleringsdeadline niet meer annuleren, ook wanneer het wijzigen van tijdslots nog wel is toegestaan. | FN-SR-02, FN-SR-04, FN-ETM-08 |
-| AC-12 | Het opnieuw genereren van een planning met bestaande registraties vereist expliciete bevestiging. De handeling vervangt de planning en bijbehorende registraties volledig, of laat bij een mislukking de oorspronkelijke gegevens ongewijzigd. | FN-DRO-09, NF-BDI-01 |
+| AC-12 | Bij het starten van regeneratie worden registratiehandelingen tijdelijk geblokkeerd. De bestaande planning blijft tijdens de preview behouden. Vervanging vereist expliciete bevestiging, wordt atomair uitgevoerd en gelogd. Bij een fout blijven de oorspronkelijke gegevens behouden en is gecontroleerd herstel van de blokkade mogelijk. | FN-DRO-09, NF-BDI-01 |
+| AC-13 | Medewerkers kunnen na bevestiging van de planning een tijdslot zonder actieve registraties blokkeren of vrijgeven, zonder andere tijdslots te wijzigen. | FN-ETM-09 |
 
 : Acceptatiecriteria voor het functioneel ontwerp {#tbl:functional-acceptance-criteria}
 
