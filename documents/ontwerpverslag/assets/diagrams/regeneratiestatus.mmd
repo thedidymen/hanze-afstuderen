@@ -1,24 +1,9 @@
-%% Conceptuele levenscyclus van het regeneratieproces.
-
+%% Conceptuele toestanden van de regeneratieprocedure.
+%% De preview is een activiteit binnen Geblokkeerd, geen toestandsovergang.
 stateDiagram-v2
+    direction LR
     [*] --> Normaal
-
     Normaal --> Geblokkeerd: Regeneratie starten
-    Geblokkeerd --> Geblokkeerd: Preview aanpassen
-
-    Geblokkeerd --> Normaal: Annulering voltooid
-    Geblokkeerd --> Normaal: Vervanging succesvol opgeslagen
-
-    Geblokkeerd --> Herstel: Procedure verlopen of transactie mislukt
-    Herstel --> Normaal: Geautoriseerd herstel voltooid
-
-    note right of Geblokkeerd
-        Reguliere registratiehandelingen geblokkeerd
-        Oorspronkelijke planning blijft tijdens preview intact
-    end note
-
-    note right of Herstel
-        Registratieblokkade blijft actief
-        Herstel moet veilig en gecontroleerd plaatsvinden
-    end note
-
+    Geblokkeerd --> Normaal: Annuleren of vervanging geslaagd
+    Geblokkeerd --> Herstel: Fout of procedure verlopen
+    Herstel --> Normaal: Geautoriseerd herstel
