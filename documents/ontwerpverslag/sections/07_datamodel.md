@@ -1,36 +1,36 @@
 # Datamodel en gegevensverwerking
 
-Dit hoofdstuk beschrijft het voorgestelde domein model, de relationele structuur en de data regels voor de POC van de Sign-Up tool. Het vertaald de requirements uit de analyse, de workflows uit het functioneel design (hoofdstuk 5) in een model dat geimplementeerd kan worden met Django en PostgreSQL (hoofdstuk 6). Het model beschrijft de course-context, evenement planning, registraties, authorisatie informatie. Becijfering en resultaten vallen hier expliciet niet onder (NF-PS-03). 
+Dit hoofdstuk beschrijft het voorgestelde domeinmodel, de relationele structuur en de dataregels voor de POC van de Sign-Up Tool. Het vertaalt de requirements uit de analyse en de workflows uit het functioneel ontwerp (hoofdstuk 5) naar een model dat met Django en PostgreSQL kan worden geïmplementeerd (hoofdstuk 6). Het model beschrijft de coursecontext, evenementenplanning, registraties en autorisatiegegevens. Beoordelingen en resultaten vallen hier expliciet buiten (NF-PS-03).
 
-Uit de requirement volgen de behoeften voor configureerbare tijdslots, pauzes, registraties, deelnemer overviews, privacy en simultaan gebruik (FN-ETM-03/04/06, FN-SR-01/05/09, FN-DRO-02/05, NF-PS-01/02/08 en NF-BDI-01). Meer gedetaileerde regels rond de lunch, pauze verdelingen, rest tijden, en herplannen van het schema zijn ontwerp beslissingen die gemaakt zijn tijdens het uitwerken van dit hoofdstuk. 
+Uit de requirements volgen de behoeften aan configureerbare tijdslots, pauzes, registraties, deelnemersoverzichten, privacy en gelijktijdig gebruik (FN-ETM-03/04/06, FN-SR-01/05/09, FN-DRO-02/05, NF-PS-01/02/08 en NF-BDI-01). Meer gedetailleerde regels rond lunch, pauzeverdeling, resttijd en het opnieuw plannen van het schema zijn ontwerpbeslissingen die tijdens de uitwerking van dit hoofdstuk zijn gemaakt.
 
 ## Domeinmodel en scheiding van verantwoordelijkheden
 
-Het domeinmodel heeft 4 gerelateerde gebieden:  
-- 1. Indentiteit en course context van Brightspace  
-- 2. Configuratie van evenementen en de gemaakte planning  
-- 3. Registraties en capaciteit managment  
-- 4. Auditeerbare administrative acties  
+Het domeinmodel bestaat uit vier gerelateerde gebieden:
+1. Identiteit en coursecontext van Brightspace
+2. Configuratie van evenementen en de gemaakte planning
+3. Registraties en capaciteitsmanagement
+4. Auditeerbare administratieve acties
 
-@fig:domain-overview laat de relaties zien op een conceptueel niveau, zonder kolomnamen. De drie kleinere relatie-diagramen geven meer detail. Voor de leesbaarheid worden herhaalde entiteiten, zoals `Event`, alleen met de relevante velden getoond. Samen representeren ze een model.
+@fig:domain-overview laat de relaties op conceptueel niveau zien, zonder kolomnamen. De drie kleinere relatiediagrammen geven meer detail. Voor de leesbaarheid tonen ze herhaalde entiteiten, zoals `Event`, alleen met de relevante velden. Samen vormen ze één model.
 
-![Conceptueel overzicht van de Sign-Up Tool domein model](assets/generated/domeinoverzicht.png){#fig:domain-overview width=90%}
+![Conceptueel overzicht van het domeinmodel van de Sign-Up Tool](assets/generated/domeinoverzicht.png){#fig:domain-overview width=90%}
 
-Een `Event` behoort tot een `Course` binnen de POC. Het heeft een of meer `EventDay`. Elke dag kan meerdere `AvailabilityPeriod` bevatten. De plannings service transformeert deze gegevens in `TimeSlot` en `NonRegistratieBlock`. `Registratie` refereert aan een tijdslot en niet aan aan pauze of een buffer. Dit scheidt de configuratie van een evenement, de planning en de registraties van de studenten. 
+Binnen de POC behoort een `Event` tot een `Course`. Het evenement heeft één of meer `EventDay`-records. Elke dag kan meerdere `AvailabilityPeriod`-records bevatten. De planningsservice vertaalt deze gegevens naar `TimeSlot` en `NonRegistrationBlock`. Een `Registration` verwijst naar een tijdslot en niet naar een pauze of buffer. Dit scheidt de configuratie van een evenement, de planning en de registraties van studenten.
 
 ### Alternatieven
 
-Als alternatief is overwogen om alle plannings items op te slaan als een generiek blok met een type-veld. Een generiek blok zou de chonologische weergave sterk versimpelen, maar mixt ook verschillende invarianten. Alleen registraties slots hebben een capaciteit en registraties, terwijl lunch, pauzes en buffer die niet hebben. In het gekozen ontwerp blijven `TimeSlot` en `NonRegistratieBlock` gescheiden entiteiten. De interface kan nog steeds een tijdlijn maken door het combineren van de velden. 
+Als alternatief is overwogen om alle planningsitems op te slaan als één generiek blok met een typeveld. Een generiek blok zou de chronologische weergave vereenvoudigen, maar mengt ook verschillende regels. Alleen registratietijdslots hebben een capaciteit en registraties; lunch, pauzes en buffers hebben die niet. In het gekozen ontwerp blijven `TimeSlot` en `NonRegistrationBlock` gescheiden entiteiten. De interface kan nog steeds een tijdlijn maken door de gegevens te combineren.
 
-Op een zelfde manier zijn `EventDay` en `AvailabilityPeriod` niet samengevoegd. De eerste representeerd de kalenderdag met de lunch voorkeuren, terwijl de laatste de eigenlijke periodes van beschikbaarheid voorstelt, deze kunnen meerder blokken op dezelfde dag zijn. Hiermee blijft het mogelijk om meerdere blokken te kunnen gebruiken, bv 9:00-12:00 en 14:00-17:00 zonder het gat als een lunch of pauze weer te geven. 
+Op dezelfde manier zijn `EventDay` en `AvailabilityPeriod` niet samengevoegd. De eerste vertegenwoordigt de kalenderdag met de lunchvoorkeuren, terwijl de laatste de eigenlijke beschikbaarheidsperiodes beschrijft. Op één dag kunnen meerdere periodes voorkomen, bijvoorbeeld 09:00–12:00 en 14:00–17:00, zonder het tussenliggende gat als lunch of pauze weer te geven.
 
-## Brightspace context, identiteit en toegang
+## Brightspace-context, identiteit en toegang
 
-@fig:context-erd geeft de entiteiten die de Sign-Up Tool verbinden met de geauthentiseerde course context. Het ontwerp gebruikt `LtiDeployment`, `Course`, `UserAccount` en `CourseAccess` in plaats van het volledig dupliceren van Brightspace organisatie- of inschrijvingsmodel. In @tbl:identity staat een korte uitleg. 
+@fig:context-erd toont de entiteiten die de Sign-Up Tool verbinden met de geauthenticeerde coursecontext. Het ontwerp gebruikt `LtiDeployment`, `Course`, `UserAccount` en `CourseAccess`, in plaats van het volledige organisatie- of inschrijvingsmodel van Brightspace te dupliceren. @tbl:identity geeft een korte toelichting.
 
-![ERD voor LTI identiteit en course gebasseerde toegang](assets/generated/context_erd.png){#fig:context-erd width=90%}
+![ERD voor LTI-identiteit en coursegebaseerde toegang](assets/generated/context_erd.png){#fig:context-erd width=90%}
 
-De LTI 1.3 specificatie geeft de `deployment_id` als identifier van een specifieke platform-tool integratie. Het toevoegen in LTI berichten is verplicht; de database tabel `LtiDeployment` is niet verplicht door de standaard. Deze lokaal onderbrengen is een bewuste ontwerp keuze om tot een scheiding tussen integratie configuratie en van courses en evenementen. Voor de eenvoudig opzet van de POC zou een configuratie setting volstaan, maar een tabel maar de relatie expliciet en ondersteunt uitbreidinging in de toekomst. Elke course is geassocieerd met een `LtiDeployment` door foreign key. Daarnaast is de combinatie van `deployment_id` en `context_id` een unieke indentificatie voor een course binnen de applicatie. Dit in navolging van de LTI 1.3 specificatie, dat vereist dat context indentifiers uniek moeten zijn binnen een deployment, maar garandeert niet dat deze uniek zijn tussen deployments [@1edtechLtiImplementation; @d2lLtiAdvantage].
+De LTI 1.3-specificatie gebruikt `deployment_id` als identificatie van een specifieke integratie tussen platform en tool. Dit gegeven is verplicht in LTI-berichten, maar de standaard vereist geen aparte databasetabel `LtiDeployment`. Het lokaal vastleggen ervan is een bewuste ontwerpkeuze om de integratieconfiguratie te scheiden van courses en evenementen. Voor de eenvoudige opzet van de POC zou een configuratie-instelling volstaan, maar een tabel maakt de relatie expliciet en ondersteunt toekomstige uitbreiding. Elke course verwijst via een foreign key naar een `LtiDeployment`. Daarnaast vormt de combinatie van `deployment_id` en `context_id` een unieke identificatie voor een course binnen de applicatie. Dit volgt uit de LTI 1.3-specificatie, die vereist dat contextidentificaties uniek zijn binnen een deployment, maar niet garandeert dat ze tussen deployments uniek zijn [@1edtechLtiImplementation; @d2lLtiAdvantage].
 
 | Entiteit | Verantwoordelijkheid | Voorgestelde identificatie |
 |---|---|---|
@@ -41,18 +41,18 @@ De LTI 1.3 specificatie geeft de `deployment_id` als identifier van een specifie
 
 : Brightspace-entiteiten voor identiteit en toegangsbeheer {#tbl:identity}
 
-`UserAccount` gebruikt de issuser en LTI subject als technische indentificatie; namen zijn optionele attributen en email addressen worden niet gebruikt als primaire identificatiegegevens. `CourseAccess` heeft de applicatie rol, zoals `student` en `medewerker`, binnen een course, niet als universele gebruikerstype. Een gebruiker kan dus verschillende rollen hebben binnen verschillende courses. Medewerker rechten binnen de POC worden door zowel regisseur en docent gebruikt, zoals beschreven in hoofdstuk 5. Echter is een bestaande `CourseAccess` niet toereikend bewijs van de huidige authorisatie: alle beschermde requests moeten gecheckt worden tegen de gevalideerde identiteit, rol en course informatie van een geauthenticeerde sessie. Voor deze POC kan een request zonder gevalideerde coursecontext geen course actie authoriseren. De exacte mapping van Hanze Brightspace rollen naar de applicatie rollen moeten geverifieerd worden met de Brightspace engineers (NF-AUT-01/02).
+`UserAccount` gebruikt de issuer en het LTI-subject als technische identificatie. Namen zijn optionele attributen en e-mailadressen dienen niet als primaire identificatiegegevens. `CourseAccess` legt de applicatierol, zoals `student` of `medewerker`, vast binnen een course en niet als universeel gebruikerstype. Een gebruiker kan dus verschillende rollen hebben binnen verschillende courses. Binnen de POC gebruiken docenten en regisseurs dezelfde medewerkersrechten, zoals beschreven in hoofdstuk 5. Een bestaande `CourseAccess` is echter geen voldoende bewijs van de actuele autorisatie: bij beschermde requests controleert de applicatie de gevalideerde identiteit, rol en coursecontext van de geauthenticeerde sessie. Een request zonder gevalideerde coursecontext kan binnen deze POC geen courseactie autoriseren. De exacte vertaling van Hanze Brightspace-rollen naar applicatierollen moet met de Brightspace-engineers worden geverifieerd (NF-AUT-01/02).
 
-Een normale LTI request geeft informatie over de initerende gebruiker, niet een een completelijst van studenten. Handmatig registreren van studenten door medewerkers zou een extra verificatie stap noodzakelijk maken. LTI Names and Role Provisioning Services (NRPS) is een mogelijk extentie, maar de beschikbaarheid en toegestaane scope binnen de Hanze is nog onbekend. De POC kan niet aannemen dat deze integratie al bestaat [@1edtechLtiImplementation; @d2lLtiAdvantage]. 
-FN-DRO-05 vereist dat geautoriseerde medewerkers alle deelnemers aan een evenement kunnen inzien, inclusief studenten die gewoonlijk onder toezicht staan ​​van andere docenten. Het voorgestelde toegangsmodel op basis van cursussen ondersteunt deze vereiste door geautoriseerde medewerkers toegang te geven tot de deelnemerslijsten van evenementen binnen hun Brightspace-cursus. Dit ontwerp gaat ervan uit dat medewerkers die betrokken zijn bij een toetsing over de juiste toegangsrechten tot de betreffende cursus beschikken. Deze aanname moet in de Brightspace-omgeving worden gevalideerd.
+Een normale LTI-launch geeft informatie over de gebruiker die de tool opent, maar geen volledige lijst van studenten. Voor het handmatig registreren van studenten die de tool nog niet hebben gebruikt, is daarom een extra verificatiestap nodig. De LTI Names and Roles Provisioning Service (NRPS) is een mogelijke uitbreiding, maar de beschikbaarheid en toegestane scope binnen de Hanze zijn nog onbekend. De POC kan er niet van uitgaan dat deze integratie al beschikbaar is [@1edtechLtiImplementation; @d2lLtiAdvantage].
+FN-DRO-05 vereist dat geautoriseerde medewerkers alle deelnemers aan een evenement kunnen inzien, inclusief studenten die normaal door andere docenten worden begeleid. Het voorgestelde coursegebaseerde toegangsmodel ondersteunt dit door medewerkers toegang te geven tot deelnemerslijsten van evenementen binnen hun Brightspace-course. Dit ontwerp gaat ervan uit dat medewerkers die betrokken zijn bij een assessment de juiste toegangsrechten voor die course hebben. Deze aanname moet in de Brightspace-omgeving worden gevalideerd.
 
 ## Configuratie van evenementen en de gemaakte planning
 
-### Verantwoordelijkheid entiteiten
+### Verantwoordelijkheden van entiteiten
 
-Het configuratie model is weergegeven in @fig:planning-erd. Een `Event` bevat de gedeelde regels voor het complete evenement. `EventDay` heeft een datum en een optionele lunch. `AvailabilityPeriod` bewaarde de tijdintervalen. `TimeSlot` en `NonRegistrationBlock` zijn de uitkomsten van een bevestigt generatie proces. 
+Het configuratiemodel staat in @fig:planning-erd. Een `Event` bevat de gedeelde regels voor het volledige evenement. `EventDay` bevat de datum en een optionele lunchconfiguratie. `AvailabilityPeriod` bewaart de tijdsintervallen. `TimeSlot` en `NonRegistrationBlock` zijn de uitkomsten van een bevestigd generatieproces.
 
-![ERD for event configuration and generated schedule](assets/generated/planning_erd.png){#fig:planning-erd width=95%}
+![ERD voor evenementconfiguratie en gegenereerde planning](assets/generated/planning_erd.png){#fig:planning-erd width=95%}
 
 | Niveau | Gegevens of regels | Onderbouwing en beperkingen |
 |---|---|---|
@@ -64,66 +64,66 @@ Het configuratie model is weergegeven in @fig:planning-erd. Een `Event` bevat de
 
 : Planningsgegevens en verantwoordelijkheden {#tbl:h7-schedule-entities}
 
-De `max_capacity` zit op zowel het `Event` als op `TimeSlot`. De evenement waarde wordt gebruikt voor de generatie. De tijdslot waarde is heet effectieve limit voor dat slot. Het veranderen van de default waarde mag niet stilzwijgend de bestaand capaciteiten overschrijven. De preciese workflow voor het aanpassen de van capaciteiten na registreren wordt afgehandeld door de geauthoriseerde management regels, niet door automatische regeneratie. De minimale groepgrote is optioneel (FN-ETM-04).
+De `max_capacity` staat zowel op `Event` als op `TimeSlot`. De waarde van het evenement wordt gebruikt tijdens het genereren. De waarde van het tijdslot is de effectieve limiet voor dat slot. Het wijzigen van de standaardwaarde mag de bestaande capaciteiten niet stilzwijgend overschrijven. De precieze werkwijze voor het aanpassen van capaciteiten nadat registraties bestaan, valt onder de geautoriseerde beheerregels en niet onder automatische regeneratie. De minimale groepsgrootte is optioneel (FN-ETM-04).
 
-De planning beschrijft het evenement. Alleen de gegeven periodes worden gebruikt. Een docent kan met andere activiteiten bezig zijn tussen 2 periodes. Mocht er 2 periodes direct naast elkaar liggen, wordt gevraagd om deze samen te voegen. Ze worden niet automatisch samengevoegd, omdat duo docenten mogelijk verschillende tijdsblokken beoordelen. 
+De planning beschrijft alleen de opgegeven beschikbaarheidsperiodes. Een docent kan tussen twee periodes andere activiteiten hebben. Als twee periodes direct op elkaar aansluiten, vraagt de applicatie of ze samengevoegd moeten worden. Ze worden niet automatisch samengevoegd, omdat verschillende docenten mogelijk verschillende tijdsblokken beoordelen.
 
 ### Lunch, pauzes en buffers
 
-`NonRegistrationBlock` zijn opgedeeld in 3 verschillende types met verschillende prioriteit:
+`NonRegistrationBlock` kent drie typen met verschillende functies:
 
-1. Lunch; deze is optioneel, en bestaat maximaal een keer op een `EventDay`, heeft een vast tijdsduur, en start rond een geprefereerde starttijd met een verschuifbare range. Door de verschuifbare range op 0 te zetten, wordt de starttijd gefixeerd. De volledige lunch moet in een beschikbare periode passen. Mocht dit niet lukken, komt er een configuratie error ipv het inkorten of overslaan van de lunch. 
-2. Pauzes geven rust tussen groupen van assesments. Een `Event` heeft een maximum aantal op volgende tijdslots een geprefereerde, minimum en maximum tijdsduur voor een pauze. Pauze mogen eerder komen indien dat leidt tot een betere distributie van tijdslots e.g. (2 tijdslots, pauze 2 tijdslots, lunch) heeft de voorkeur boven (3 tijdslots, pauze, 1 tijdslot, lunch) ondanks dat het maximum aantal tijdslots op 3 staat. Lunches tellen als een pauze, aan het einde van een beschikbaarheidsperiode is geen pauze. 
-3. Buffer zijn rest periodes, die worden verdeelt tussen de tijdslots. Deze kunnen worden geconcentreerd of worden verdeelt op basis van een evenement optie. Buffer tellen niet als pauze. 
+1. Lunch: deze is optioneel en komt maximaal één keer per `EventDay` voor. De lunch heeft een vaste duur en begint rond een voorkeurstijd, binnen een instelbare verschuiving. Door de verschuiving op 0 te zetten, ligt de begintijd vast. De volledige lunch moet binnen één beschikbaarheidsperiode passen. Als dit niet lukt, geeft de applicatie een configuratiefout in plaats van de lunch in te korten of over te slaan.
+2. Pauzes geven rust tussen groepen assessments. Een `Event` heeft een maximumaantal opeenvolgende tijdslots en een voorkeursduur, minimumduur en maximumduur voor een pauze. Pauzes mogen eerder komen als dit tijdslots beter verdeelt. Bijvoorbeeld: twee tijdslots, een pauze en twee tijdslots hebben de voorkeur boven drie tijdslots, een pauze en één tijdslot, ook als het maximum op drie staat. Lunch telt mee als pauze. Aan het einde van een beschikbaarheidsperiode is geen verplichte pauze.
+3. Buffers zijn resterende periodes die tussen tijdslots worden verdeeld. Ze kunnen geconcentreerd of verspreid worden volgens een instelling op evenementniveau. Buffers tellen niet mee als pauze.
 
-Voor de leesbaarheid van het planningsschema wordt gewerkt met 5 minuten blocken. Met als uitzondering buffer tijden. Deze simplificatie moet zorgen voor een leesbaarschema maar is niet een technische beperking opgelegt door PostgreSQL, Django of LTI. Een grote buffer is toegestaan, maar bij een grote fratie van een tijdslot komt er een waarschuwing. 
+Voor de leesbaarheid van het planningsschema werkt de generator met blokken van vijf minuten, met uitzondering van buffertijden. Deze vereenvoudiging moet zorgen voor een leesbaar schema, maar is geen technische beperking van PostgreSQL, Django of LTI. Een grote buffer is toegestaan, maar bij een grote verhouding tot de tijdslotduur toont de applicatie een waarschuwing.
 
-### Twee generatie modes
+### Twee generatiemodi
 
-De interface ondersteunt we modes, beide geven een uniform tijdslotduur voor het gehele evenement:
+De interface ondersteunt twee modi. Beide leveren een uniforme tijdslotduur op voor het gehele evenement:
 
-- Vaste duur: De tijdsduur van een slot ligt vast en de generator maximaliseerd het aantal tijdslots.
-- Vast aantal: Het aantal ligt vast en de tijd wordt gemaximaliseerd op 5 minuten intervals
+- Vaste duur: de tijdsduur van een slot ligt vast en de generator maximaliseert het aantal tijdslots.
+- Vast aantal: het aantal tijdslots ligt vast en de generator maximaliseert de duur per slot in stappen van vijf minuten.
 
-De instelling werkt voor het hele evenement, niet per dag of tijdsblok. Bij twee gelijkwaardige kandidaten, prefereert de generator een gebalaceerd gebruik van dagen en pauzes. Het kan zijn dat en period niet gebruikt wordt, dit geeft een waarschuwing, maar geen validatie error. Tijdslotduur blijft uniform tijdens het evenement. De volgende prioriteit is voorgesteld:
+De instelling geldt voor het hele evenement, niet per dag of beschikbaarheidsperiode. Bij gelijkwaardige kandidaten geeft de generator de voorkeur aan een evenwichtige verdeling over dagen en pauzes. Het kan voorkomen dat een periode ongebruikt blijft. Dit levert een waarschuwing op, maar geen validatiefout. De tijdslotduur blijft uniform binnen het evenement. De volgende prioriteit is voorgesteld:
 
-1. Harde grenzen: beschikbaarheid, geen overlap, uniforme duur, lunch lengte en verschuifbare range, pauzes, max aan aansluitende tijdslots en 5 minuten intervals.
-2. Doel van geselecteerde mode: aantal slots of tijdsduur. 
-3. Voorkeuren: Enkel slot segmenten tussen pauzes, evenredige verdeling overdagen, dichtbij geprefereerde pauze en lunch momenten. 
-4. Verdeel buffer tijd volgens geselecteerde strategie, geef waarschuwingen bij grote buffers of ongebruikte periodes. 
+1. Harde grenzen: beschikbaarheid, geen overlap, uniforme duur, lunchduur en toegestane verschuiving, pauzes, maximaal aantal opeenvolgende tijdslots en stappen van vijf minuten.
+2. Doel van de geselecteerde modus: aantal tijdslots of tijdslotduur.
+3. Voorkeuren: zo min mogelijk losse tijdslots tussen pauzes, evenredige verdeling over dagen en zo dicht mogelijk bij de gewenste pauze- en lunchmomenten.
+4. Verdeel de buffertijd volgens de geselecteerde strategie en geef waarschuwingen bij grote buffers of ongebruikte periodes.
 
-De prioriteit geeft de voorkeur voor een planbeleid. Hierbij moet gekeken worden naar de haalbaarheid. Sommige criteria kunnen conflicteren en er zal een laatste functie komen om een beslissing in gelijkspek te maken. Deze zal nog getest moeten worden. @fig:generator-flow laat een generatie en review proces zien. 
+Deze prioriteit vormt het uitgangspunt voor het planningsbeleid. De haalbaarheid moet nog worden onderzocht. Sommige criteria kunnen conflicteren. Daarom moet nog worden bepaald hoe de generator tussen gelijkwaardige oplossingen kiest. Dit wordt tijdens de realisatie getest. @fig:generator-flow laat het generatie- en reviewproces zien.
 
-![Planning voorstel, validatie, review en bevestiging](assets/generated/generatieproces.png){#fig:generator-flow width=78%}
+![Planningsvoorstel, validatie, review en bevestiging](assets/generated/generatieproces.png){#fig:generator-flow width=78%}
 
-Een voorlopig schema is berekend. Medewerkers kunnen door het veranderen van instellingen een nieuw voorstel maken. Individuele tijdslots kunnen geblokt of weer beschikbaar gemaakt worden na het definitief maken van het schema. 
-Dit kan het aantal beschikbare tijdslots onder het ingestelde aantal tijdslot doen zakken. Manueel creeeren, verwijderen en verplaatsen van tijdslots valt buiten de POC. Veranderingen in de planning vereisen een regeneratie van de planning. 
+De generator berekent een voorlopig schema. Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel maken. Na bevestiging van het schema kunnen zij individuele tijdslots blokkeren of weer beschikbaar maken.
+Dit kan het aantal beschikbare tijdslots onder het ingestelde aantal brengen. Handmatig tijdslots aanmaken, verwijderen of verplaatsen valt buiten de POC. Veranderingen in de planning zelf vereisen regeneratie.
 
-## Registraties en capaciteit managment
+## Registraties en capaciteitsmanagement
 
 ### Registraties
 
 @fig:registration-erd toont de entiteiten die betrokken zijn bij het registreren van studenten voor een tijdslot. De entiteit `Registration` legt vast welke student zich voor welk tijdslot heeft geregistreerd en bij welk evenement deze registratie hoort.
 
-![ERD voor regitraties en audit](assets/generated/registratie_erd.png){#fig:registration-erd width=95%}
+![ERD voor registraties en audit](assets/generated/registratie_erd.png){#fig:registration-erd width=95%}
 
 Om te voorkomen dat een student zich meerdere keren voor hetzelfde evenement registreert (FN-SR-09), wordt de combinatie van `user_id` en `event_id` uniek gemaakt. Hoewel het bijbehorende evenement ook via de relaties van `TimeSlot`, `AvailabilityPeriod` en `EventDay` kan worden achterhaald, wordt `event_id` daarom rechtstreeks in `Registration` opgeslagen. Dit maakt het mogelijk de beperking op databaseniveau af te dwingen. Deze keuze introduceert wel redundantie: de applicatie moet controleren dat het gekozen tijdslot daadwerkelijk bij hetzelfde evenement hoort.
 
 Een registratie heeft de status `active` of `cancelled`. Bij annulering wordt de bestaande registratie niet direct verwijderd, maar verandert de status naar `cancelled`. Wanneer een student zich later opnieuw mag inschrijven voor hetzelfde evenement, kan deze registratie opnieuw worden geactiveerd. Bij het wijzigen van een tijdslot wordt de bestaande registratie aangepast. Hierdoor blijft er maximaal één registratierecord per student per evenement bestaan.
 
-Dit model is gericht op het vastleggen van de actuele registratiestatus. Eerdere tijdslotkeuzes worden niet afzonderlijk in Registration bewaard. Relevante gebruikershandelingen en administratieve wijzigingen worden waar vereist via de auditregistratie vastgelegd, rekening houdend met de geldende privacy- en bewaartermijnen.
+Dit model richt zich op het vastleggen van de actuele registratiestatus. Eerdere tijdslotkeuzes worden niet afzonderlijk in `Registration` bewaard. Relevante gebruikershandelingen en administratieve wijzigingen worden waar vereist in de auditregistratie vastgelegd, rekening houdend met de geldende privacy- en bewaartermijnen.
 
-### Gelijktijdigheidprotocol
+### Gelijktijdigheidsprotocol
 
-Om de data consistentie te waarbrogen tijdens bewerkingen, gebruikt de POC een locking mechanisme. Elke operatie verkrijgt een rij lock op het corresponderende `Event` record voordat er mutaties worden gemaakt. 
-Binnen een `transaction.atomic()`-transactie verifieerd de applicatie de authorisatie van de gebruiker. Hierbij worden checks gedaan op publicatie en registratie statussen, deadlines, het tijdslot, bestaande registraties en beschikbare capaciteit. Deze werkwijze voorkomt conflicterende regsitraties en dat registraties zijn geblokt tijdens het regenereren van de planning. Een bevestigde regeneratie mag bestaande registraties verwijderen. @fig:h7-registration-sequence illustreert het registratie proces [@djangoDocumentation].
+Om de dataconsistentie te waarborgen bij gelijktijdige bewerkingen, gebruikt de POC een vergrendelingsmechanisme. Elke operatie verkrijgt een rijvergrendeling op het bijbehorende `Event`-record voordat gegevens worden gewijzigd.
+Binnen een `transaction.atomic()`-transactie controleert de applicatie de autorisatie van de gebruiker. Daarbij controleert ze de publicatie- en registratiestatus, deadlines, het tijdslot, bestaande registraties en de beschikbare capaciteit. Deze werkwijze voorkomt conflicterende registraties en zorgt dat reguliere registratiehandelingen worden geblokkeerd tijdens het regenereren van de planning. Een bevestigde regeneratie mag bestaande registraties verwijderen. @fig:registration-sequence illustreert het registratieproces [@djangoDocumentation].
 
-![Sequentiediagram van een registratie of tijdslot wijziging](assets/generated/registratie_transactie.png){#fig:registration-sequence width=93%}
+![Sequentiediagram van een registratie of tijdslotwijziging](assets/generated/registratie_transactie.png){#fig:registration-sequence width=93%}
 
-Het lock mechanisme werkt op een event level, ook voor request voor verschillende tijdslots. Dit is voor de POC makkelijker en simpeler te implementeren dan verschillende onafhankelijke locks. PostgreSQL regel locking geeft de vereiste coordinatie, als alle schrijfpaden gebruik maken van het zelfde protocol. `transaction.atomic()` alleen is niet toerijkend. 
-Daarnaast moet een registratie uniek zijn, zodat er geen twee request door dezelfde student gemaakt kunnen worden. Voor deze scenario's worden testen gemaakt [@djangoDocumentation]. 
+Het vergrendelingsmechanisme werkt op evenementniveau, ook voor aanvragen voor verschillende tijdslots. Dit is voor de POC eenvoudiger te implementeren dan verschillende onafhankelijke vergrendelingen. PostgreSQL-rijvergrendeling zorgt voor de vereiste coördinatie, mits alle schrijfpaden hetzelfde protocol gebruiken. `transaction.atomic()` alleen is niet voldoende.
+Daarnaast voorkomt de unieke registratieconstraint dat dezelfde student meerdere registratierecords voor één evenement krijgt. Voor deze scenario's worden tests gemaakt [@djangoDocumentation].
 
-Voor de actie van studenten geldt een strikte maximum capaciteit op een tijdslot. Een medewerker kan hier bewust van afwijken na expliciete toestemming. Hiervoor wordt een registratie gedaan in `AuditEntry`. De applicatie maakt dus een onderscheid tussen een gewone registratie en een overschreiding door een medewerker (NF-BDI-01, NF-AUT-02). Op de capaciteit wordt dan ook geen globale regel toegepast. 
+Voor studenten geldt een strikte maximumcapaciteit per tijdslot. Een medewerker kan hier bewust van afwijken na expliciete bevestiging. De applicatie legt dit vast in `AuditEntry`. Ze maakt dus onderscheid tussen een gewone registratie en een capaciteitsoverschrijding door een medewerker (NF-BDI-01, NF-AUT-02). Daarom wordt geen algemene databaseconstraint op de bezetting toegepast.
 
 ## Regeneratie van een bevestigd schema
 
@@ -135,7 +135,7 @@ Voor de aanpak hiervan zijn verschillende scenario's overwogen: het niet toestaa
 
 Het grootste nadeel is het verlies van bestaande registraties. Om ongewenste wijzigingen te voorkomen, worden registratiehandelingen tijdelijk geblokkeerd tijdens het regenereren. Daarnaast is expliciete bevestiging nodig voordat het bestaande schema wordt vervangen. De vervanging wordt uitgevoerd binnen één databasetransactie om te voorkomen dat de database gedeeltelijk wordt bijgewerkt.
 
-@fig:regeneration-sequence laat de belangrijkste acties zien in een sequentiediagram. @fig:h7-regeneration-state toont in een toestandsdiagram wat er gebeurt wanneer de procedure wordt voltooid, geannuleerd of onderbroken. Tijdens de preview van het nieuwe schema blijven het oude schema en de bestaande registraties intact.
+@fig:regeneration-sequence laat de belangrijkste acties zien in een sequentiediagram. @fig:regeneration-state toont in een toestandsdiagram wat er gebeurt wanneer de procedure wordt voltooid, geannuleerd of onderbroken. Tijdens de preview van het nieuwe schema blijven het oude schema en de bestaande registraties intact.
 
 ![Sequentiediagram van de regeneratie van het schema met registratieblokkade](assets/generated/regeneratie.png){#fig:regeneration-sequence width=94%}
 
@@ -143,27 +143,27 @@ Het grootste nadeel is het verlies van bestaande registraties. Om ongewenste wij
 
 De beoogde procedure is als volgt:
 
-1. Start: Verifieer de permissies van de medewerker en vergrendel het evenement binnen een korte databasetransactie om de registratieblokkade te activeren. Registraties die vóór het activeren van de blokkade zijn afgerond, worden meegenomen in de bestaande planning. Vanaf dit moment worden nieuwe registraties, wijzigingen en annuleringen geblokkeerd.
+1. Start: Controleer de bevoegdheden van de medewerker en vergrendel het evenement binnen een korte databasetransactie om de registratieblokkade te activeren. Registraties die vóór het activeren van de blokkade zijn afgerond, maken deel uit van de bestaande planning. Vanaf dit moment zijn nieuwe registraties, wijzigingen en annuleringen geblokkeerd.
 
 2. Review: Bereken en toon mogelijke nieuwe schema's zonder de huidige planning te wijzigen. Toon het aantal registraties dat verloren gaat bij het vervangen van het schema.
 
-3. Bevestiging: Toon duidelijk welke registraties verloren gaan en vraag om expliciete bevestiging. Controleer opnieuw de permissies van de medewerker, het eigenaarschap van de procedure en de geldigheid van het gegenereerde schema.
+3. Bevestiging: Toon duidelijk welke registraties verloren gaan en vraag om expliciete bevestiging. Controleer opnieuw de bevoegdheden van de medewerker, het eigenaarschap van de procedure en de geldigheid van het gegenereerde schema.
 
-4. Commit: Vergrendel het evenement opnieuw en verifieer dat de regeneratieprocedure nog steeds geldig is. Leg de administratieve actie vast, inclusief het aantal getroffen registraties. Verwijder de bestaande registraties en het oude schema en sla het nieuwe schema op. Verhoog als laatste de schemarevisie en hef de registratieblokkade op. Alle wijzigingen worden uitgevoerd binnen één atomaire databasetransactie. Mocht deze transactie mislukken, dan blijven het oorspronkelijke schema en de registraties intact.
+4. Commit: Vergrendel het evenement opnieuw en controleer of de regeneratieprocedure nog steeds geldig is. Leg de administratieve actie vast, inclusief het aantal getroffen registraties. Verwijder de bestaande registraties en het oude schema en sla het nieuwe schema op. Verhoog als laatste de schemarevisie en hef de registratieblokkade op. Alle wijzigingen vinden plaats binnen één atomaire databasetransactie. Als deze transactie mislukt, blijven het oorspronkelijke schema en de registraties intact.
 
 5. Annuleren of herstellen: Bij annulering blijven het oorspronkelijke schema en de registraties behouden en wordt de registratieblokkade opgeheven. Een onderbroken sessie mag het evenement niet onbeperkt geblokkeerd laten. Wanneer de procedure verloopt, moet gecontroleerd herstel mogelijk zijn. Een verouderd bevestigingstoken mag geen nieuwere procedure vervangen.
 
-Statusovergangen zijn niet vanzelfsprekend vrij van gelijktijdigheidsproblemen. Normale registratiehandelingen en de (re)generatie van een planning moeten daarom hetzelfde vergrendelingsmechanisme gebruiken. Tijdens de preview worden geen destructieve acties uitgevoerd. Een mislukte commit kan ervoor zorgen dat de registratieblokkade actief blijft. Het herstellen van de toegang is daarom een afzonderlijke, gecontroleerde handeling en gebeurt niet automatisch bij een mislukte commit.
+Statusovergangen zijn niet vanzelfsprekend vrij van gelijktijdigheidsproblemen. Normale registratiehandelingen en de (re)generatie van een planning moeten daarom hetzelfde vergrendelingsmechanisme gebruiken. Tijdens de preview worden geen destructieve acties uitgevoerd. Een mislukte commit kan ervoor zorgen dat de registratieblokkade actief blijft. Het herstellen van de toegang is daarom een afzonderlijke, gecontroleerde handeling en gebeurt niet automatisch na een mislukte commit.
 
-### Audit en verwijderings gedrag
+### Audit en verwijdergedrag
 
-`AuditEntry` slaat relevante administrative handelingen op, waaronder capaciteits overschreidingen en destructive regeneratie. Een audit van de regeneratie bewaart, zover dit is toegstaan, het account van de medewerker, het evenement, de tijd, de oude en de nieuwe instellingen, en het aantal verwijderde registraties. Hierbij is het niet nodig om het volledige rooster te kopieren, maar wel dat het is gebeurd. De audit is niet afhankelijk van de verwijderde registraties of tijdslots en blijft dus bestaan nadat het evenement is vervangen. Tijdslots met registraties zijn beschermd tegen verwijdering. Het vervangen van tijdslots is alleen toegstaan door een geauthoriseerde actie van een medewerker. Audit gegevens worden bewaard volgend de geldende regels binnen de Hanze (NF-PS-09, NF-BDI-03).
+`AuditEntry` bewaart relevante administratieve handelingen, waaronder capaciteitsoverschrijdingen en destructieve regeneratie. De auditregistratie van een regeneratie bewaart, voor zover toegestaan, het account van de medewerker, het evenement, het tijdstip, de oude en nieuwe instellingen en het aantal verwijderde registraties. Hiervoor hoeft niet het volledige rooster te worden gekopieerd, maar het moet wel duidelijk blijven dat de regeneratie heeft plaatsgevonden. De auditregistratie is niet afhankelijk van verwijderde registraties of tijdslots en blijft dus bestaan nadat de planning is vervangen. Tijdslots met registraties zijn beschermd tegen verwijdering. Het vervangen van tijdslots is alleen toegestaan via een geautoriseerde handeling van een medewerker. Auditgegevens worden bewaard volgens de geldende regels binnen de Hanze (NF-PS-09, NF-BDI-03).
 
 ## Data-integriteit en validatieregels
 
-De database en de applicatie services delen de verantwoordelijkheid voor het behouden van de data-integriteit. Database-regels bewaken structurele regels, zoals unieke id, geldig referenties en positieve capaciteiten. Regels die afhangen van de huidige staat van het evenement, zoals deadlines, beschikbare capaciteit en authorisatie, worden gevalideerd door de applicatie. 
+De database en de applicatieservices delen de verantwoordelijkheid voor het behouden van de data-integriteit. Databaseconstraints bewaken structurele regels, zoals unieke identificaties, geldige verwijzingen en positieve capaciteiten. Regels die afhangen van de actuele toestand van het evenement, zoals deadlines, beschikbare capaciteit en autorisatie, controleert de applicatie.
 
-Deze scheiding dat de basis data integriteit wordt bewaakt onafhankelijk van de applicatie logica, terwijl de meer complexe business logica wordt afgehandeld door de services. @tbl:h7-integrity geeft een samenvatting van hoe deze zijn verdeelt. 
+Deze scheiding zorgt ervoor dat de database de basisintegriteit onafhankelijk van de applicatielogica bewaakt, terwijl de services complexere bedrijfsregels afhandelen. @tbl:h7-integrity vat samen hoe deze verantwoordelijkheden zijn verdeeld.
 
 | Integriteitsregel | Handhaving |
 |---|---|
@@ -178,14 +178,14 @@ Deze scheiding dat de basis data integriteit wordt bewaakt onafhankelijk van de 
 
 : Regels voor gegevensintegriteit {#tbl:h7-integrity}
 
-De gekozen oplossing gebruikt database regels naast transactionele applicatie checks. Django heeft hiervoor mechanismes zoals `UniqueConstraint`, `CheckConstraint`, `transaction.atomic()`, en `select_for_update()` om deze eisen te ondersteunen [@djangoDocumentation].
+De gekozen oplossing gebruikt databaseconstraints naast transactionele controles in de applicatie. Django biedt hiervoor mechanismen zoals `UniqueConstraint`, `CheckConstraint`, `transaction.atomic()` en `select_for_update()` [@djangoDocumentation].
 
-Gedetaileerde planning regels, registratie transacties en regeneratie procedures zijn beschreven in de repectievelijke onderdelen van dit hoofdstuk. Tijdslots en registratiedeadlines worden opgeslagen als tijdzonebewuste tijdstippen. Hierdoor kunnen tijdstippen consistent worden vergeleken, ook bij de overgang tussen zomer- en wintertijd.
+De gedetailleerde planningsregels, registratietransacties en regeneratieprocedures zijn beschreven in de betreffende onderdelen van dit hoofdstuk. Tijdslots en registratiedeadlines worden opgeslagen als tijdzonebewuste tijdstippen. Hierdoor kunnen tijdstippen consistent worden vergeleken, ook bij de overgang tussen zomer- en wintertijd.
 
 ## Gegevensverwerking en privacy
 
-Een gevalideerde LTI 1.3-launch levert de identiteit van de aangemelde gebruiker, de rolinformatie en de relevante Brightspace-coursecontext. De applicatie gebruikt deze gegevens om lokale `UserAccount`, `Course` en `CourseAccess` bij te houden. Alleen persoonsgegevens die noodzakelijk zijn voor de registratie van evenementen en het beheer door medewerkers worden opgeslagen. Dit sluit aan bij het beginsel van minimale gegevensverwerking uit artikel 5, lid 1, onder c, van de AVG [@collegebundel2025] [@avg2016] en requirement NF-PS-01.
+Een gevalideerde LTI 1.3-launch levert de identiteit van de aangemelde gebruiker, de rolinformatie en de relevante Brightspace-coursecontext. De applicatie gebruikt deze gegevens om lokale `UserAccount`-, `Course`- en `CourseAccess`-records bij te houden. Alleen persoonsgegevens die noodzakelijk zijn voor de registratie van evenementen en het beheer door medewerkers worden opgeslagen. Dit sluit aan bij het beginsel van minimale gegevensverwerking uit artikel 5, lid 1, onder c, van de AVG [@collegebundel2025; @avg2016] en requirement NF-PS-01.
 
-Studenten kunnen hun eigen registraties en de beschikbaarheid van tijdslots bekijken, maar niet de identiteit van andere deelnemers. Geautoriseerde medewerkers kunnen deelnemerslijsten inzien binnen de coursecontext waarvoor zij bevoegd zijn. Deze beperkingen volgen uit NF-PS-02 en NF-PS-08 en ondersteunen het principe van gegevensbescherming door ontwerp en standaardinstellingen uit artikel 25 van de AVG [@collegebundel2025] [@avg2016]. De applicatie slaat geen beoordelingsresultaten op (NF-PS-03). Eventuele exports moeten aan dezelfde autorisatie- en dataminimalisatieregels voldoen (FN-EXP-04).
+Studenten kunnen hun eigen registraties en de beschikbaarheid van tijdslots bekijken, maar niet de identiteit van andere deelnemers. Geautoriseerde medewerkers kunnen deelnemerslijsten inzien binnen de coursecontext waarvoor zij bevoegd zijn. Deze beperkingen volgen uit NF-PS-02 en NF-PS-08 en ondersteunen het principe van gegevensbescherming door ontwerp en standaardinstellingen uit artikel 25 van de AVG [@collegebundel2025; @avg2016]. De applicatie slaat geen beoordelingsresultaten op (NF-PS-03). Eventuele exports moeten aan dezelfde autorisatie- en dataminimalisatieregels voldoen (FN-EXP-04).
 
-Registratiegegevens en auditinformatie worden niet langer bewaard dan noodzakelijk, overeenkomstig het principe van opslagbeperking uit artikel 5, lid 1, onder e, van de AVG [@collegebundel2025] [@avg2016]. De exacte bewaartermijnen en verwijderprocedures moeten nog door de Hanze worden vastgesteld (NF-PS-09). Voordat echte studentgegevens worden verwerkt, moet de vereiste privacyquickscan worden uitgevoerd (NF-PS-05). Tot die tijd kan de POC worden getest met synthetische gegevens.
+Registratiegegevens en auditinformatie worden niet langer bewaard dan noodzakelijk, overeenkomstig het principe van opslagbeperking uit artikel 5, lid 1, onder e, van de AVG [@collegebundel2025; @avg2016]. De exacte bewaartermijnen en verwijderprocedures moet de Hanze nog vaststellen (NF-PS-09). Voordat echte studentgegevens worden verwerkt, moet de vereiste privacyquickscan worden uitgevoerd (NF-PS-05). Tot die tijd kan de POC worden getest met synthetische gegevens.

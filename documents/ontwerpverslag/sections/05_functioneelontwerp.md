@@ -1,26 +1,26 @@
-Docenten en regisseurs mogen evenementen aanmaken en stellen de beschikbaarheidsperiodes vast voor één of meerdere dagen. Deze periodes worden opgedeeld in tijdslots met een configureerbare duur en capaciteit.
+Docenten en regisseurs mogen evenementen aanmaken en stellen de beschikbaarheidsperiodes vast voor één of meerdere dagen. De tool verdeelt deze periodes in tijdslots met een configureerbare duur en capaciteit.
 
-Het planningsproces ondersteunt pauzes en optionele lunchpauzes. De minimale groepsgrootte is niet verplicht, maar de maximale groepsgrootte is een strikte eis voor studenten.
+Het planningsproces ondersteunt pauzes en optionele lunchpauzes. De minimale groepsgrootte is niet verplicht, maar de maximale groepsgrootte is een strikte grens voor studenten.
 
-Studenten registreren zich individueel en kunnen normaal gesproken maar één tijdslot per event reserveren. De openings- en sluitingstijd van de registratie en de annuleringsdeadline zijn onafhankelijk in te stellen. Studenten mogen hun tijdslot wijzigen zolang de registratie openstaat, ook na de annuleringsdeadline. Na de annuleringsdeadline kan er niet meer geannuleerd worden.
+Studenten registreren zich individueel en kunnen normaal gesproken maar één tijdslot per evenement reserveren. De openings- en sluitingstijd van de registratie en de annuleringsdeadline zijn onafhankelijk in te stellen. Studenten mogen hun tijdslot wijzigen zolang de registratie openstaat, ook na de annuleringsdeadline. Na deze deadline mogen zij niet meer annuleren.
 
 Docenten en regisseurs kunnen inschrijvingen van deelnemers beheren en indien nodig handmatig de capaciteit van een tijdslot overschrijden. Dit vraagt om een expliciete bevestiging.
 
 De applicatie beschermt persoonlijke informatie door dataminimalisatie, role-based access control (RBAC) en course-gebaseerde autorisatie. Studenten mogen geen toegang hebben tot de identiteit of registraties van andere studenten (NF-PS-01, NF-PS-02, NF-PS-08).
 
-De tool waarborgt de data-integriteit wanneer meerdere gebruikers tegelijkertijd registreren. Registratiewijzigingen worden atomair verwerkt om inconsistente data en onbedoelde overboeking van een tijdslot te voorkomen (NF-BDI-01).
+De tool waarborgt de data-integriteit wanneer meerdere gebruikers tegelijkertijd registreren. Registratiewijzigingen worden atomair verwerkt om inconsistente gegevens en onbedoelde overboeking van een tijdslot te voorkomen (NF-BDI-01).
 
-De tool is uitbreidbaar en onderhoudbaar. De componenten hebben ieder een eigen en duidelijke verantwoordelijkheid, waardoor het mogelijk is om deze onafhankelijk te testen en te vervangen (NF-MA-01, NF-MA-04).
+De tool is uitbreidbaar en onderhoudbaar. De componenten hebben ieder een eigen, duidelijke verantwoordelijkheid, waardoor ze onafhankelijk te testen en te vervangen zijn (NF-MA-01, NF-MA-04).
 
-# Funtioneel ontwerp
+# Functioneel ontwerp
 
-Dit hoofdstuk beschrijft de hoofdfunctionaliteti van de Sign-Up Tool. Het ontwerp is gebaseerd op de requirements die zijn vast gesteld in het analyseverslag en de ontwerp principen uit het vorige hoofdstuk. 
+Dit hoofdstuk beschrijft de hoofdfunctionaliteit van de Sign-Up Tool. Het ontwerp is gebaseerd op de requirements die zijn vastgesteld in het analyseverslag en de ontwerpprincipes uit het vorige hoofdstuk.
 
-De focus ligt op de interactie tussen studenten, docenten/regisseur, evenementen, tijdslots en registraties. Het ontwerp beschrijft ook de bedrijfregels en uitzonderingen. De volgende hoofstukken beschrijven de technische implementatie en het datamodel.
+De focus ligt op de interactie tussen studenten, docenten/regisseurs, evenementen, tijdslots en registraties. Het ontwerp beschrijft ook de bedrijfsregels en uitzonderingen. De volgende hoofdstukken beschrijven de technische architectuur en het datamodel.
 
 ## Gebruikersrollen en autorisaties
 
-De applicatie maakt onderscheid tussen twee functionele rollen: studenten en docent/regisseur. Docenten en regisseurs hebben dezelfde rechten binnen de tool. Regisseurs hebben een overkoepelende rol binnen de organisatie. Zoals weergegeven in @tbl:autorisatiematrix beschikken studenten en docenten/regisseurs over verschillende rechten binnen de Sign-Up Tool.
+De applicatie maakt onderscheid tussen twee functionele rollen: student en docent/regisseur. Docenten en regisseurs hebben dezelfde rechten binnen de tool. Regisseurs hebben een overkoepelende rol binnen de organisatie. Zoals weergegeven in @tbl:autorisatiematrix beschikken studenten en docenten/regisseurs over verschillende rechten binnen de Sign-Up Tool.
 
 | Functionaliteit | Student | Medewerker |
 |---|---|---|
@@ -35,108 +35,108 @@ De applicatie maakt onderscheid tussen twee functionele rollen: studenten en doc
 
 : Autorisatiematrix voor studenten en medewerkers {#tbl:autorisatiematrix}
 
-De gebruikers' rol en course context worden verkregen door de Brightspace integratie. De tool verifieerd de permissies voordat toegang wordt verkregen tot functionaliteit en persoonlijke informatie. 
+De gebruikersrol en coursecontext komen uit de Brightspace-integratie. De tool controleert de bevoegdheden voordat een gebruiker toegang krijgt tot functionaliteit en persoonsgegevens.
 
-Binnen de POC zal elk evenement gekoppeld zijn aan een enkele course binnen Brightspace. Toegang tot het opzetten van een evenement is voorbehouden aan geautoriseerde gebruikers binnen de Brigthspace-course. 
+Binnen de POC is elk evenement gekoppeld aan één Brightspace-course. Alleen geautoriseerde gebruikers binnen die course mogen een evenement aanmaken.
 
 ## Usecases en gebruikersscenario's
 
-Het functioneel ontwerp focust zich op de registratie workflow, van het opzetten van een evenement tot de student registratie en het verkrijgen van de deelnemerlijsten. 
+Het functioneel ontwerp richt zich op de registratieworkflow: van het aanmaken van een evenement tot de studentregistratie en het verkrijgen van deelnemerslijsten.
 
 ### Aanmaken en beheren van evenementen
 
-Geautoriseerde gebruikers kunnen een nieuwe evenement aanmaken binnen de hun Brightspace-courses. 
+Geautoriseerde gebruikers kunnen een nieuw evenement aanmaken binnen hun Brightspace-courses.
 
-Een evenement bevat informatie zoals een naam, beschrijving, course context, locatie en docent. De docent/regisseur stelt ook een openingstijd voor de registratie, een sluitingstijd en een annulerings deadline. Evenementen hebben een of meer beschikbaarheids periodes. Deze periodes geven de tijdsvlakken waarvoor een student zich kan registreren voor de activiteit. 
+Een evenement bevat informatie zoals een naam, beschrijving, coursecontext, locatie en docent. De docent/regisseur stelt ook een openingstijd voor de registratie, een sluitingstijd en een annuleringsdeadline in. Evenementen hebben één of meer beschikbaarheidsperiodes. Deze periodes geven de tijdvakken aan waarvoor een student zich kan registreren voor de activiteit.
 
-De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat deze beschikbaar wordt voor de studenten. Een evenement kan gepubliceerd worden zodra de configuratie compleet is. Een evenement zonder registraties kan verwijdert of bewerkt worden. Zodra registraties bestaan, kunnen wijzigingen of verwijdering ongewenste effecten hebben (TO DO: is dat erg?).
+De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat het beschikbaar wordt voor studenten. Een evenement kan worden gepubliceerd zodra de configuratie compleet is. Een evenement zonder registraties kan worden verwijderd of bewerkt. Zodra registraties bestaan, kunnen wijzigingen of verwijdering ongewenste effecten hebben (TO DO: is dat erg?).
 
-De beschreven functionaliteit ligt in deze requirement: FN-ETM-01, FN-ETM-02, FN-DRO-04 and FN-DRO-09.
+Deze functionaliteit is beschreven in de requirements FN-ETM-01, FN-ETM-02, FN-DRO-04 en FN-DRO-09.
 
 ### Tijdslotbeheer en capaciteitsmanagement
 
-De plannings interface laat docenten meerdere periodes vastleggen in een evenment. Deze periodes worden verdeelt in registratie slots van een gelijke duur. Hiervoor zijn er 2 configuratie modes beschikbaar in het ontwerp:
-- Specifieke tijdsduur en het aantal slots wordt berekend.
-- Specifiek aantal slots en de tijd per slot wordt berekend. 
+De planningsinterface laat docenten meerdere periodes vastleggen binnen een evenement. De generator verdeelt deze periodes in registratietijdslots van gelijke duur. Hiervoor zijn twee configuratiemodi beschikbaar:
+- Specifieke tijdsduur: de generator berekent het aantal tijdslots.
+- Specifiek aantal tijdslots: de generator berekent de duur per tijdslot.
 
-Tijdslotsduur zijn afgerond tot vijf minuten stappen. Regulier pauzes worden geconfigureerd na een specifiek aantal tijdslots of na een verlopen periode. De optionele lunch pauze kan voor elke dag apart worden geconfigureerd. 
+Tijdslotduren worden afgerond op stappen van vijf minuten. Reguliere pauzes worden geconfigureerd na een specifiek aantal tijdslots of na een verstreken periode. De optionele lunchpauze kan voor elke dag apart worden geconfigureerd.
 
-De resttijd wordt verdeelt over de pauzes als extra buffer. De applicatie geeft een visuele preview van de gegenereerde tijdslots, pauzes, rest tijd, start en end tijd voordat het schema wordt vast gelegd. 
+De resttijd wordt als extra buffer over de pauzes verdeeld. De applicatie toont een visuele preview van de gegenereerde tijdslots, pauzes, resttijd en begin- en eindtijden voordat het schema wordt vastgelegd.
 
-Minimum en maximum aantal studenten is configureerbaar. Het minimum is optioneel en blokkeert niet de registraties. Het maximum is niet optioneel voor de studenten zelf-registratie. 
+Het minimale en maximale aantal studenten is configureerbaar. Het minimum is optioneel en blokkeert registraties niet. Het maximum is verplicht bij zelfregistratie door studenten.
 
-Elk tijdslot heeft een zichtbaar beschikbaarheid status. Deze geeft aan of registratie mogelijk is en hoeveel plekken beschikbaar zijn. Studenten hebben geen inzicht in de indentiteit van de andere deelnemers.
+Elk tijdslot heeft een zichtbare beschikbaarheidsstatus. Deze geeft aan of registratie mogelijk is en hoeveel plekken beschikbaar zijn. Studenten hebben geen inzicht in de identiteit van andere deelnemers.
 
-Deze functionaliteit wordt benoemt in deze requirements: FN-ETM-03, FN-ETM-04, FN-ETM-06 and FN-ETM-09.
+Deze functionaliteit is beschreven in de requirements FN-ETM-03, FN-ETM-04, FN-ETM-06 en FN-ETM-09.
 
 ### Studentregistratie, wijzigen en annuleren
 
-Studenten openen de Sign-Up Tool vanuit de relevante Brightspace course. De applicatie gebruikt de geauthenticeerde indentiteit en course context om de relevante evenementen te tonen. 
+Studenten openen de Sign-Up Tool vanuit de relevante Brightspace-course. De applicatie gebruikt de geauthenticeerde identiteit en coursecontext om relevante evenementen te tonen.
 
-Een student selecteert een beschikbaar tijdslot en bevestigd de registratie. Bij default kan een student een registratie per evenement hebben. 
+Een student selecteert een beschikbaar tijdslot en bevestigt de registratie. Standaard kan een student één registratie per evenement hebben.
 
-Registratie bevaten een aantal onafhankelijke deadlines:
-- Registatie opening: Vanaf welk moment kunnen studenten zich registreren voor een evenement. 
-- Registratie sluiting: Vanaf welk moment kunnen studenten niet langer registreren of hun registratie wijzigen.
-- Annulerings deadline: Tot welk moment studeten hun registratie kunnen annuleren, zonder verplicht een andere tijdslot te kiezen. 
+Voor registraties gelden drie onafhankelijke deadlines:
+- Registratieopening: het moment vanaf wanneer studenten zich kunnen registreren voor een evenement.
+- Registratiesluiting: het moment vanaf wanneer studenten zich niet langer kunnen registreren of hun registratie kunnen wijzigen.
+- Annuleringsdeadline: het laatste moment waarop studenten hun registratie kunnen annuleren zonder verplicht een ander tijdslot te kiezen.
 
-De annulerings deadline is onafhankelijk van de registratie sluitingstijd. Studenten kunnen de registratie wijzigen zolang de registratie open is, zelf als annuleren niet meer mogelijk is. 
+De annuleringsdeadline staat los van de registratiesluiting. Studenten kunnen hun registratie wijzigen zolang de registratie open is, zelfs als annuleren niet meer mogelijk is.
 
-Het wijzigen van een registratie is een enkele operatie. Mocht het geselecteerd tijdslot niet meer beschikbaar zijn, blijft de orsprondelijke registratie onveranderd. 
+Het wijzigen van een registratie is één operatie. Mocht het gekozen tijdslot niet meer beschikbaar zijn, dan blijft de oorspronkelijke registratie ongewijzigd.
 
 Na een succesvolle registratie kunnen studenten de geselecteerde datum, tijd en locatie inzien. 
 
-Deze functionaliteit is een uitwerking van deze requirements: FN-SR-01, FN-SR-02, FN-SR-04, FN-SR-05 and FN-SR-09.
+Deze functionaliteit is een uitwerking van de requirements FN-SR-01, FN-SR-02, FN-SR-04, FN-SR-05 en FN-SR-09.
 
 ### Deelnemeroverzichten en exports
 
-Geauthoriseerde docenten en regisseurs kunnen alle registraties van een evenement inzien. 
+Geautoriseerde docenten en regisseurs kunnen alle registraties van een evenement inzien.
 
-Het deelnemer overzicht laat de datum, tijd en registreerde deelnemers en overgebleven capaciteit zien. Deelnemers zijn gegroept op datum en tijd ter ondersteuning van de uitvoering van het assesment. 
+Het deelnemersoverzicht toont de datum, tijd, geregistreerde deelnemers en resterende capaciteit. Deelnemers zijn gegroepeerd op datum en tijd, ter ondersteuning van de uitvoering van het assessment.
 
-Het overzicht kan gebruikt worden om tot een deelnemerlijst komen. Alleen informatie nodig voor de indentificatie van deelnemers en voorbereiding voor de activiteit wordt toegevoegd. 
+Het overzicht kan worden gebruikt om een deelnemerslijst te maken. Alleen informatie die nodig is voor de identificatie van deelnemers en de voorbereiding van de activiteit wordt toegevoegd.
 
-Een export of printbare versie kan gelevert worden als extra functie. De informatie in de export is gebonden aan dezelfde regels als de applicatie zelf. 
+Een export of afdrukbare versie kan als extra functie worden geleverd. Voor de informatie in de export gelden dezelfde regels als voor de applicatie zelf.
 
-De functionaliteit is gebaseert op FN-DRO-02, FN-DRO-05, FN-EXP-01, FN-EXP-03 and FN-EXP-04.
+Deze functionaliteit is gebaseerd op FN-DRO-02, FN-DRO-05, FN-EXP-01, FN-EXP-03 en FN-EXP-04.
 
 ### Uitzonderingen en foutscenario's
 
-De Sign-Up tool moet met verschillende situaties om kunnen gaan, als normale afhandeling van de regstratie of aanmaken van evenement niet meer mogelijk is. 
+De Sign-Up Tool moet met verschillende situaties om kunnen gaan wanneer de normale afhandeling van een registratie of het aanmaken van een evenement niet mogelijk is.
 
-Volle tijdslots
+**Volle tijdslots**
 
-Wanneer een tijdslot het geconfigureerde maximum bereikt, worden verdere registraties geweigerd. De tool geeft een passend bericht aan de student en laat de student een ander tijdslot kiezen. 
+Wanneer een tijdslot de geconfigureerde maximumcapaciteit bereikt, weigert de tool verdere registraties. De student krijgt een passend bericht en kan een ander tijdslot kiezen.
 
-Gelijktijdige registratie
+**Gelijktijdige registratie**
 
-Zodra meerdere studenten het laatste tijdslot tegelijkertijd proberen te registreren, wordt maar een registratie geaccepteerd. Hierbij blijft de database consistent. 
+Wanneer meerdere studenten zich tegelijkertijd voor de laatste beschikbare plek in een tijdslot proberen te registreren, wordt maar één registratie geaccepteerd. De database blijft hierbij consistent.
 
-Handmatige registratie en beschikbaarheid overschreiding
+**Handmatige registratie en capaciteitsoverschrijding**
 
-Geauthoriseerde docenten of regisseur kunnen handmatig een registratie toevoegen of verplaatsen, ook na de normale deadlines. Hierbij mag het maximum worden overschreden, na een explicite waarschuwing. Deze actie wordt geregistreerd. 
+Geautoriseerde docenten of regisseurs kunnen handmatig een registratie toevoegen of verplaatsen, ook na de normale deadlines. Hierbij mogen zij de maximumcapaciteit overschrijden na een expliciete waarschuwing en bevestiging. De applicatie registreert deze actie.
 
-Aanpassen beschikbare planning
+**Aanpassen van de bestaande planning**
 
-Voor de regeneratie van een evenement bestaan verschillende scenarios:
+Voor de regeneratie van een evenement bestaan verschillende scenario's:
 - Geen registraties aanwezig: de planning mag direct worden aangepast.
 - Registraties aanwezig: de docent/regisseur krijgt een duidelijke waarschuwing dat bestaande tijdslots en registraties verloren gaan.
 
-Na bevestiging, worden de bestaande planning en registratie verwijderd. Bij een fout blijven, indien mogelijk, de oorspronkelijke planning en registraties behouden. Dit is één databasetransactie en de administratieve handeling wordt vastgelegd in de auditlog 
+Na bevestiging worden de bestaande planning en registraties verwijderd. Bij een fout blijven de oorspronkelijke planning en registraties behouden. De vervanging gebeurt binnen één databasetransactie en de administratieve handeling wordt vastgelegd in de auditlog.
 
-Invalide course context of on toereikende rechten
+**Ongeldige coursecontext of ontoereikende rechten**
 
-De Tool weigert requests zodra de gebruikers' indentiteit, course context of authorisatie niet geverifieerd kan worden. Studenten krijgen geen toegang tot deelnemers informatie anders dan hun eigen. 
+De tool weigert aanvragen zodra de identiteit, coursecontext of autorisatie van de gebruiker niet kan worden geverifieerd. Studenten krijgen geen toegang tot deelnemersinformatie, behalve hun eigen gegevens.
 
 ## Acceptatiecriteria
 
-Het functioneel ontwerp is ontstaan uit scenarios afgeleid uit de requirements.
+Het functioneel ontwerp is gebaseerd op scenario's die zijn afgeleid uit de requirements.
 
-Het functioneel ontwerp beschrijft hoe de requirements vanuit het analyse rapport zijn vertaald naar functionaliteit van de Sign-Up Tool. Op basis van de requirements en de workflows beschreven in dit hoofdstuk zijn acceptatie criteria op gesteld om te bepalen of de tool naar behoren werkt. 
+Het functioneel ontwerp beschrijft hoe de requirements uit het analyseverslag zijn vertaald naar functionaliteit van de Sign-Up Tool. Op basis van deze requirements en de workflows in dit hoofdstuk zijn acceptatiecriteria opgesteld om te bepalen of de tool naar behoren werkt.
 
-De acceptatie criteria beschrijven zichtbaar en testbaar gedrag van de tool. Elk criteria is gelinkt aan de relevante requirements. Hiermee kan de implentatie worden geevalueerd tegen de orginele requirements. 
+De acceptatiecriteria beschrijven zichtbaar en testbaar gedrag van de tool. Elk criterium is gekoppeld aan de relevante requirements. Hiermee kan de implementatie worden geëvalueerd aan de hand van de oorspronkelijke requirements.
 
-Hieronder staan de acceptatie criteria in een tabel @tbl:functional-acceptance-criteria.
+De acceptatiecriteria staan in @tbl:functional-acceptance-criteria.
 
 | ID | Acceptatiecriterium | Requirements |
 |---|---|---|
@@ -155,6 +155,6 @@ Hieronder staan de acceptatie criteria in een tabel @tbl:functional-acceptance-c
 
 : Acceptatiecriteria voor het functioneel ontwerp {#tbl:functional-acceptance-criteria}
 
-Deze criteria geven de intiele basis voor het testen van de POC. De focus ligt hier op de hoofdflow van het registratie proces, authorisatie en belangrijke uitzonderingen, maar dekken niet elke requirement. 
+Deze criteria vormen de initiële basis voor het testen van de POC. De focus ligt op de hoofdflow van het registratieproces, autorisatie en belangrijke uitzonderingen, maar ze dekken niet elke requirement.
 
-Binnen het realisatie rapport wordt beschreven hoe deze criteria zijn getest en of er aan voldaan is. 
+In het realisatieverslag wordt beschreven hoe deze criteria zijn getest en of eraan is voldaan.
