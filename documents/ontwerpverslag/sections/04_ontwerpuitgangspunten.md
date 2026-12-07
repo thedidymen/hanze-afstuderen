@@ -55,26 +55,26 @@ De Brightspace-integratie is geïsoleerd van de kernlogica. Dit maakt ontwikkeli
 
 De volgende principes vormen de basis voor het ontwerp:
 
-1. **Scheiding van verantwoordelijkheden**
+1. Scheiding van verantwoordelijkheden
 
    Presentatie, logica en data hebben ieder eigen verantwoordelijkheden, in lijn met de architectuurkaders van de Hanze [@hanze2026applicatiekader, pp. 9-10].
 
-2. **Course-based toegang**
+2. Course-based toegang
 
    Evenementen behoren tot een specifieke Brightspace-context. Studenten, docenten en regisseurs hebben alleen toegang tot de functionaliteit en informatie die relevant is voor hun toegestane context (FN-CON-01, NF-AUT-02).
 
-3. **Privacy en security by design**
+3. Privacy en security by design
 
    Alleen data die nodig is voor registratie en evenementbeheer wordt verwerkt. Autorisatie wordt afgedwongen door de tool. Assessmentresultaten zijn geen onderdeel van de tool (NF-PS-01, NF-PS-03, NF-PS-07).
 
-4. **Data-integriteit**
+4. Data-integriteit
 
    Registraties moeten de dataconsistentie waarborgen. De applicatie voorkomt dubbele registraties en onbedoelde capaciteitsoverschrijdingen. Bewuste overschrijdingen door de docent worden apart gelogd en vereisen bevestiging (NF-BDI-01).
 
-5. **Configureerbaar registratieproces**
+5. Configureerbaar registratieproces
 
    Evenementplanning ondersteunt meerdere beschikbaarheidsperiodes, tijdslotduur, capaciteit en pauzes. Het ontwerp vermijdt afhankelijkheden die specifiek zijn voor Verpleegkunde, maar een bredere inzet binnen de Hanze blijft buiten de scope.
 
-6. **Iteratieve ontwikkeling en validatie**
+6. Iteratieve ontwikkeling en validatie
 
    De implementatie begint met de kernregistratieflow. Aanvullende functionaliteit wordt geselecteerd op basis van de prioriteit van de requirements, de beschikbare tijd en de technische haalbaarheid. Functionaliteit die niet geïmplementeerd of gevalideerd kan worden, wordt gedocumenteerd als beperking.

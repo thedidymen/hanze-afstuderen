@@ -129,24 +129,63 @@ Voor de actie van studenten geldt een strikte maximum capaciteit op een tijdslot
 
 ### Keuze en operationele gevolgen
 
-Geauthoriseerde medewerkers kunnen het bestaand schema regenereren, zelfs als studenten zich al geregistreerd hebben. Omdat regeneratie het aantal, de duur en de tijden van het slot kan veranderen, kunnen bestaande registratie niet bewaard blijven. 
+Geautoriseerde medewerkers kunnen een bestaand schema regenereren, zelfs als studenten zich al geregistreerd hebben. Omdat regeneratie het aantal, de duur en de tijden van de tijdslots kan veranderen, worden bestaande registraties niet behouden.
 
-Voor de aanpak hiervan zijn verschillende scenario's overwegen: het niet toestaan van regeneratie bij bestaande registraties, het automatisch overzetten van registraties en het vervangen van de bestaande planning en registraties. Hierbij is voor de laatste optie gekozen, zodat medewerkers het schema kunnen aanpassen, zonder de introductie van ingewikkelde logica om bestaande registratie te kunnen matchen aan de nieuwe tijdslots. Daarnaast is het wenselijk om eventueel een planning weg te kunnen gooien om met veranderde omstandigheden rekenning te houden. 
+Voor de aanpak hiervan zijn verschillende scenario's overwogen: het niet toestaan van regeneratie bij bestaande registraties, het automatisch overzetten van registraties en het vervangen van de bestaande planning en registraties. Hierbij is voor de laatste optie gekozen, zodat medewerkers het schema kunnen aanpassen zonder ingewikkelde logica te introduceren om bestaande registraties aan nieuwe tijdslots te koppelen. Daarnaast is het wenselijk om een planning volledig te kunnen vervangen wanneer omstandigheden veranderen.
 
-Het grootste nadeel is het verlies van bestaande registraties. Om ongewenste effecten uit te sluiten, worden registratie uitgezet tijdens het regenereren. Daarnaast is er expliciete bevestiging nodig om het bestaande schema weg te gooien. Het vervangen is een enkele database transactie te voorkomen van een gedeeltelijke upgeupdate database. 
+Het grootste nadeel is het verlies van bestaande registraties. Om ongewenste wijzigingen te voorkomen, worden registratiehandelingen tijdelijk geblokkeerd tijdens het regenereren. Daarnaast is expliciete bevestiging nodig voordat het bestaande schema wordt vervangen. De vervanging wordt uitgevoerd binnen één databasetransactie om te voorkomen dat de database gedeeltelijk wordt bijgewerkt.
 
+@fig:regeneration-sequence laat de belangrijkste acties zien in een sequentiediagram. @fig:h7-regeneration-state toont in een toestandsdiagram wat er gebeurt wanneer de procedure wordt voltooid, geannuleerd of onderbroken. Tijdens de preview van het nieuwe schema blijven het oude schema en de bestaande registraties intact.
 
+![Sequentiediagram van de regeneratie van het schema met registratieblokkade](assets/generated/regeneratie.png){#fig:regeneration-sequence width=94%}
 
-![Sequentiediagram regeneratie van het schema met registratie stop](assets/generated/h7_regeneratie.png){#fig:regeneration-sequence width=94%}
+![Toestandsdiagram van de regeneratieprocedure](assets/generated/regeneratiestatus.png){#fig:regeneration-state width=72%}
 
-![regeneratie procedure](assets/generated/regeneratiestatus.png){#fig:h7-regeneration-state width=72%}
+De beoogde procedure is als volgt:
+
+1. Start: Verifieer de permissies van de medewerker en vergrendel het evenement binnen een korte databasetransactie om de registratieblokkade te activeren. Registraties die vóór het activeren van de blokkade zijn afgerond, worden meegenomen in de bestaande planning. Vanaf dit moment worden nieuwe registraties, wijzigingen en annuleringen geblokkeerd.
+
+2. Review: Bereken en toon mogelijke nieuwe schema's zonder de huidige planning te wijzigen. Toon het aantal registraties dat verloren gaat bij het vervangen van het schema.
+
+3. Bevestiging: Toon duidelijk welke registraties verloren gaan en vraag om expliciete bevestiging. Controleer opnieuw de permissies van de medewerker, het eigenaarschap van de procedure en de geldigheid van het gegenereerde schema.
+
+4. Commit: Vergrendel het evenement opnieuw en verifieer dat de regeneratieprocedure nog steeds geldig is. Leg de administratieve actie vast, inclusief het aantal getroffen registraties. Verwijder de bestaande registraties en het oude schema en sla het nieuwe schema op. Verhoog als laatste de schemarevisie en hef de registratieblokkade op. Alle wijzigingen worden uitgevoerd binnen één atomaire databasetransactie. Mocht deze transactie mislukken, dan blijven het oorspronkelijke schema en de registraties intact.
+
+5. Annuleren of herstellen: Bij annulering blijven het oorspronkelijke schema en de registraties behouden en wordt de registratieblokkade opgeheven. Een onderbroken sessie mag het evenement niet onbeperkt geblokkeerd laten. Wanneer de procedure verloopt, moet gecontroleerd herstel mogelijk zijn. Een verouderd bevestigingstoken mag geen nieuwere procedure vervangen.
+
+Statusovergangen zijn niet vanzelfsprekend vrij van gelijktijdigheidsproblemen. Normale registratiehandelingen en de (re)generatie van een planning moeten daarom hetzelfde vergrendelingsmechanisme gebruiken. Tijdens de preview worden geen destructieve acties uitgevoerd. Een mislukte commit kan ervoor zorgen dat de registratieblokkade actief blijft. Het herstellen van de toegang is daarom een afzonderlijke, gecontroleerde handeling en gebeurt niet automatisch bij een mislukte commit.
 
 ### Audit en verwijderings gedrag
 
-## Databaseontwerp
+`AuditEntry` slaat relevante administrative handelingen op, waaronder capaciteits overschreidingen en destructive regeneratie. Een audit van de regeneratie bewaart, zover dit is toegstaan, het account van de medewerker, het evenement, de tijd, de oude en de nieuwe instellingen, en het aantal verwijderde registraties. Hierbij is het niet nodig om het volledige rooster te kopieren, maar wel dat het is gebeurd. De audit is niet afhankelijk van de verwijderde registraties of tijdslots en blijft dus bestaan nadat het evenement is vervangen. Tijdslots met registraties zijn beschermd tegen verwijdering. Het vervangen van tijdslots is alleen toegstaan door een geauthoriseerde actie van een medewerker. Audit gegevens worden bewaard volgend de geldende regels binnen de Hanze (NF-PS-09, NF-BDI-03).
 
-### Data-integriteit en validatieregels
+## Data-integriteit en validatieregels
 
-## Registratielogica en gegevensconsistentie
+De database en de applicatie services delen de verantwoordelijkheid voor het behouden van de data-integriteit. Database-regels bewaken structurele regels, zoals unieke id, geldig referenties en positieve capaciteiten. Regels die afhangen van de huidige staat van het evenement, zoals deadlines, beschikbare capaciteit en authorisatie, worden gevalideerd door de applicatie. 
+
+Deze scheiding dat de basis data integriteit wordt bewaakt onafhankelijk van de applicatie logica, terwijl de meer complexe business logica wordt afgehandeld door de services. @tbl:h7-integrity geeft een samenvatting van hoe deze zijn verdeelt. 
+
+| Integriteitsregel | Handhaving |
+|---|---|
+| Unieke identificatie van LTI-deployments, cursussen, gebruikers en cursustoegang | Databaseconstraints (`UNIQUE`) op de bijbehorende identificatievelden |
+| Eén registratierecord per student per evenement (FN-SR-09) | Databaseconstraint `UNIQUE(user_id, event_id)` |
+| Geldige tijdsperiodes en positieve capaciteiten | Databaseconstraints (`CHECK`) |
+| Registratie behoort tot het juiste evenement | Validatie door de applicatie |
+| Geen overlappende tijdslots, pauzes of buffers | Validatie door de planningsservice vóór het opslaan |
+| Correcte tijdslotduur, plaatsing van lunchpauzes en pauzeregels | Validatie door de planningsservice |
+| Capaciteitslimieten en gelijktijdige registraties (NF-BDI-01) | Registratieservice met databasetransacties en vergrendeling op evenementniveau |
+| Registratiebeperkingen tijdens regeneratie | Controle van de registratieblokkade door de applicatie, binnen de gedeelde evenementvergrendeling |
+
+: Regels voor gegevensintegriteit {#tbl:h7-integrity}
+
+De gekozen oplossing gebruikt database regels naast transactionele applicatie checks. Django heeft hiervoor mechanismes zoals `UniqueConstraint`, `CheckConstraint`, `transaction.atomic()`, en `select_for_update()` om deze eisen te ondersteunen [@djangoDocumentation].
+
+Gedetaileerde planning regels, registratie transacties en regeneratie procedures zijn beschreven in de repectievelijke onderdelen van dit hoofdstuk. Tijdslots en registratiedeadlines worden opgeslagen als tijdzonebewuste tijdstippen. Hierdoor kunnen tijdstippen consistent worden vergeleken, ook bij de overgang tussen zomer- en wintertijd.
 
 ## Gegevensverwerking en privacy
+
+Een gevalideerde LTI 1.3-launch levert de identiteit van de aangemelde gebruiker, de rolinformatie en de relevante Brightspace-coursecontext. De applicatie gebruikt deze gegevens om lokale `UserAccount`, `Course` en `CourseAccess` bij te houden. Alleen persoonsgegevens die noodzakelijk zijn voor de registratie van evenementen en het beheer door medewerkers worden opgeslagen. Dit sluit aan bij het beginsel van minimale gegevensverwerking uit artikel 5, lid 1, onder c, van de AVG [@collegebundel2025, @avg2026] en requirement NF-PS-01.
+
+Studenten kunnen hun eigen registraties en de beschikbaarheid van tijdslots bekijken, maar niet de identiteit van andere deelnemers. Geautoriseerde medewerkers kunnen deelnemerslijsten inzien binnen de coursecontext waarvoor zij bevoegd zijn. Deze beperkingen volgen uit NF-PS-02 en NF-PS-08 en ondersteunen het principe van gegevensbescherming door ontwerp en standaardinstellingen uit artikel 25 van de AVG [@collegebundel2025, @avg2026]. De applicatie slaat geen beoordelingsresultaten op (NF-PS-03). Eventuele exports moeten aan dezelfde autorisatie- en dataminimalisatieregels voldoen (FN-EXP-04).
+
+Registratiegegevens en auditinformatie worden niet langer bewaard dan noodzakelijk, overeenkomstig het principe van opslagbeperking uit artikel 5, lid 1, onder e, van de AVG [@collegebundel2025, @avg2026]. De exacte bewaartermijnen en verwijderprocedures moeten nog door de Hanze worden vastgesteld (NF-PS-09). Voordat echte studentgegevens worden verwerkt, moet de vereiste privacyquickscan worden uitgevoerd (NF-PS-05). Tot die tijd kan de POC worden getest met synthetische gegevens.
