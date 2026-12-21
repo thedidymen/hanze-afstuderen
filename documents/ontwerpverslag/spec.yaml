@@ -39,7 +39,6 @@ metadata:
 document:
   input_root: sections
   front_matter:
-    # - file: 00_voorwoord.md
     - file: 01_begrippenlijst.md
     - generated: toc
       title: Inhoudsopgave
@@ -54,8 +53,6 @@ document:
     - 08_gebruikersinterface.md
     - 10_conclusie.md
   back_matter: []
-  appendices:
-    # - 30_bijlage_a_interviewleidraad.md
   bibliography:
     enabled: true
     title: Literatuurlijst
