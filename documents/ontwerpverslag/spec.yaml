@@ -138,6 +138,12 @@ diagrams:
     output: assets/generated/regeneratiestatus.png
     format: png
 
+  - id: gebruikersinterface_navigatie
+    type: mermaid
+    source: assets/diagrams/gebruikersinterface_navigatie.mmd
+    output: assets/generated/gebruikersinterface_navigatie.png
+    format: png
+
 output:
   directory: output
   basename: ontwerpverslag

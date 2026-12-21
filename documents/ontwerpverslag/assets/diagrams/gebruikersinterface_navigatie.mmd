@@ -1,0 +1,24 @@
+flowchart TD
+    A[Open Sign-Up Tool vanuit Brightspace-course] --> B{Rol en coursecontext gevalideerd?}
+    B -->|Nee| X[Toon toegangs- of opstartfout]
+    B -->|Student| S1[Overzicht van evenementen binnen de course]
+    B -->|Medewerker| T1[Overzicht van evenementen binnen de course]
+
+    subgraph Student_view [Studenteninterface]
+        S1 --> S2[Evenementdetails en beschikbare tijdslots]
+        S2 --> S3[Registratie selecteren en bevestigen]
+        S2 --> S4[Eigen registratie bekijken]
+        S4 --> S5[Registratie wijzigen naar ander tijdslot]
+        S4 --> S6[Annuleren als deadline dit toestaat]
+    end
+
+    subgraph Staff_view [Medewerkersinterface]
+        T1 --> T2[Evenementbeheer]
+        T2 --> T3[Evenementgegevens en deadlines]
+        T3 --> T4[Beschikbaarheidsperiodes per dag]
+        T4 --> T5[Tijdslots genereren en preview bekijken]
+        T5 --> T6[Evenement bevestigen en publiceren]
+        T1 --> T7[Deelnemersbeheer]
+        T7 --> T8[Deelnemersoverzicht en deelnemerslijsten]
+        T7 --> T9[Registraties handmatig aanpassen]
+    end
