@@ -6,7 +6,7 @@ metadata:
   title: Sign-Up Tool voor de Hanze
   subtitle: Ontwerpverslag
   author: Reijer van der Zande
-  date: "1 januari 2027"
+  date: "21 december 2026"
   title_page:
     document_type: Ontwerpverslag
     institution: Hanzehogeschool Groningen
@@ -39,8 +39,8 @@ metadata:
 document:
   input_root: sections
   front_matter:
-    - file: 00_voorwoord.md
-    - file: 01_samenvatting.md
+    # - file: 00_voorwoord.md
+    - file: 01_begrippenlijst.md
     - generated: toc
       title: Inhoudsopgave
       numbered: false
@@ -52,10 +52,10 @@ document:
     - 06_technische_architectuur.md
     - 07_datamodel.md
     - 08_gebruikersinterface.md
-    - 10_conclusie_en_aanbevelingen.md
+    - 10_conclusie.md
   back_matter: []
   appendices:
-    - 30_bijlage_a_interviewleidraad.md
+    # - 30_bijlage_a_interviewleidraad.md
   bibliography:
     enabled: true
     title: Literatuurlijst
