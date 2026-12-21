@@ -16,6 +16,7 @@
 | Auditregistratie (`AuditEntry`) | Vastlegging van relevante beheeracties, zoals een capaciteitsoverschrijding of regeneratie. |
 | LTI-launch | De beveiligde start van de tool vanuit Brightspace, waarbij identiteit, rol en coursecontext worden gecontroleerd. |
 
+\newpage
 ## Afkortingen {.unnumbered}
 
 | Afkorting | Volledige benaming |
