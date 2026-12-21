@@ -71,29 +71,29 @@ Het plannen van een evenement bestaat uit twee delen. Eerst kunnen medewerkers b
 @lst:eventeditor geeft een vereenvoudigde schermstructuur voor het configureren en genereren van een evenement.
 
 ```{#lst:eventeditor .text caption="Schematische weergave van de evenementconfiguratie"}
-+--------------------------------------------------------------------------------+
-| Evenementbeheer                                                                |
-| [Algemene informatie] [Beschikbaarheid] [Planning] [Deelnemers]                |
-+--------------------------------------------------------------------------------+
-| Stap 1: Beschikbaarheidsperiodes                                               |
-| [Dag 1] 09:00 - 16:00    [+ Periode toevoegen]                                 |
-| [Dag 2] 09:00 - 12:00    [+ Periode toevoegen]                                 |
-| Lunch per dag: [Begintijd] [Duur] [Toegestane verschuiving]                    |
-+--------------------------------------------------------------------------------+
-| Stap 2: Planningsinstellingen                                                  |
-| [Vaste tijdslotduur OF vast aantal tijdslots]                                  |
-| [Minimale groepsgrootte] [Maximale capaciteit]                                 |
-| [Maximaal aantal opeenvolgende tijdslots]                                      |
-| Pauzeduur: [Minimum] [Voorkeur] [Maximum]                                      |
-| Bufferverdeling: [Geconcentreerd / Verspreid]                                  |
-| [Planningsvoorstel genereren]                                                  |
-+--------------------------------------------------------------------------------+
-| Planningsvoorstel                                                              |
-| 09:00 [Tijdslot] [Tijdslot] [Pauze] [Tijdslot] ... [Lunch] ...                 |
-| [Begin- en eindtijden per blok, legenda en waarschuwingen]                     |
-+--------------------------------------------------------------------------------+
-| [Instellingen aanpassen]                         [Planning bevestigen]         |
-+--------------------------------------------------------------------------------+
++-----------------------------------------------------------------------------+
+| Evenementbeheer                                                             |
+| [Algemene informatie] [Beschikbaarheid] [Planning] [Deelnemers]             |
++-----------------------------------------------------------------------------+
+| Stap 1: Beschikbaarheidsperiodes                                            |
+| [Dag 1] 09:00 - 16:00    [+ Periode toevoegen]                              |
+| [Dag 2] 09:00 - 12:00    [+ Periode toevoegen]                              |
+| Lunch per dag: [Begintijd] [Duur] [Toegestane verschuiving]                 |
++-----------------------------------------------------------------------------+
+| Stap 2: Planningsinstellingen                                               |
+| [Vaste tijdslotduur OF vast aantal tijdslots]                               |
+| [Minimale groepsgrootte] [Maximale capaciteit]                              |
+| [Maximaal aantal opeenvolgende tijdslots]                                   |
+| Pauzeduur: [Minimum] [Voorkeur] [Maximum]                                   |
+| Bufferverdeling: [Geconcentreerd / Verspreid]                               |
+| [Planningsvoorstel genereren]                                               |
++-----------------------------------------------------------------------------+
+| Planningsvoorstel                                                           |
+| 09:00 [Tijdslot] [Tijdslot] [Pauze] [Tijdslot] ... [Lunch] ...              |
+| [Begin- en eindtijden per blok, legenda en waarschuwingen]                  |
++-----------------------------------------------------------------------------+
+| [Instellingen aanpassen]                         [Planning bevestigen]      |
++-----------------------------------------------------------------------------+
 ```
 
 Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel genereren voordat ze de planning bevestigen. Na bevestiging kunnen ze individuele tijdslots blokkeren of weer vrijgeven zonder de rest van de planning te wijzigen. Als er al registraties bestaan, kunnen medewerkers de planning alleen via de afgesproken regeneratieprocedure vervangen. De applicatie blokkeert dan tijdelijk de registratiehandelingen en vraagt expliciete bevestiging voordat zij de bestaande planning en registraties vervangt (FN-DRO-09).
