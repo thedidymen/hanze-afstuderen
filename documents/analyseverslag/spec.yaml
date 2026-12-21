@@ -30,6 +30,7 @@ metadata:
         name: Rick Hogerhuis
     branding:
       logo_path: documents/analyseverslag/assets/images/logo-hanze.png
+      secondary_logo_path: documents/analyseverslag/assets/images/hcs-logo.png
       cover_background_path: documents/analyseverslag/assets/images/tech_2.jpg
       cover_image_source: "Eigen afbeelding / bron invullen"
     responsibility_statement: Dit analyseverslag is opgesteld door de student. Inhoudelijke verantwoordelijkheid berust bij de auteur.

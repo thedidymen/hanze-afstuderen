@@ -198,32 +198,68 @@ $endif$
 \newcommand{\ProgramName}{$if(title_page.programme)$$title_page.programme$$elseif(programme)$$programme$$elseif(program)$$program$$else$HBO-ICT$endif$}
 \newcommand{\DocumentTypeName}{$if(title_page.document_type)$$title_page.document_type$$elseif(document_type)$$document_type$$else$Verantwoordingsverslag$endif$}
 \newcommand{\RenderCoverLogo}{%
-  $if(title_page.branding.cover_logo_path)$
-  \IfFileExists{$title_page.branding.cover_logo_path$}{\includegraphics[width=0.8\linewidth]{$title_page.branding.cover_logo_path$}}{}
-  $elseif(cover_logo_path)$
-  \IfFileExists{$cover_logo_path$}{\includegraphics[width=0.8\linewidth]{$cover_logo_path$}}{}
-  $elseif(title_page.branding.logo_path)$
-  \IfFileExists{$title_page.branding.logo_path$}{\includegraphics[width=0.8\linewidth]{$title_page.branding.logo_path$}}{}
+  \centering
+  $if(title_page.branding.logo_path)$
+  \includegraphics[width=1.0\textwidth]{$title_page.branding.logo_path$}\par\vspace{0.4cm}
   $elseif(logo_path)$
-  \IfFileExists{$logo_path$}{\includegraphics[width=0.8\linewidth]{$logo_path$}}{}
+  \includegraphics[width=1.0\textwidth]{$logo_path$}\par\vspace{0.4cm}
   $else$
-  \IfFileExists{assets/logo-hanze.png}{\includegraphics[width=0.8\linewidth]{assets/logo-hanze.png}}{%
-    \IfFileExists{assets/logo.png}{\includegraphics[width=0.8\linewidth]{assets/logo.png}}{}}
+  \IfFileExists{assets/logo-hanze.png}{\includegraphics[width=1.0\textwidth]{assets/logo-hanze.png}\par\vspace{0.4cm}}{%
+    \IfFileExists{assets/logo.png}{\includegraphics[width=1.0\textwidth]{assets/logo.png}\par\vspace{0.4cm}}{}}
+  $endif$
+  $if(title_page.branding.secondary_logo_path)$
+  \includegraphics[width=1.4\textwidth]{$title_page.branding.secondary_logo_path$}
+  $elseif(secondary_logo_path)$
+  \includegraphics[width=1.4\textwidth]{$secondary_logo_path$}
+  $else$
+  \IfFileExists{assets/hcs-logo.png}{\includegraphics[width=1.4\textwidth]{assets/hcs-logo.png}}{}
   $endif$
 }
 \newcommand{\RenderTitleLogo}{%
-  $if(title_page.branding.title_logo_path)$
-  \IfFileExists{$title_page.branding.title_logo_path$}{\includegraphics[width=0.17\textwidth]{$title_page.branding.title_logo_path$}\par\vspace{0.5cm}}{\vspace*{0.25cm}}
-  $elseif(title_logo_path)$
-  \IfFileExists{$title_logo_path$}{\includegraphics[width=0.17\textwidth]{$title_logo_path$}\par\vspace{0.5cm}}{\vspace*{0.25cm}}
-  $elseif(title_page.branding.logo_path)$
-  \IfFileExists{$title_page.branding.logo_path$}{\includegraphics[width=0.17\textwidth]{$title_page.branding.logo_path$}\par\vspace{0.5cm}}{\vspace*{0.25cm}}
+  \RenderTitleLogoVertical
+}
+
+\newcommand{\RenderTitleLogoVertical}{%
+  $if(title_page.branding.logo_path)$
+  \includegraphics[width=0.15\textwidth]{$title_page.branding.logo_path$}\par\vspace{0.3cm}
   $elseif(logo_path)$
-  \IfFileExists{$logo_path$}{\includegraphics[width=0.17\textwidth]{$logo_path$}\par\vspace{0.5cm}}{\vspace*{0.25cm}}
+  \includegraphics[width=0.15\textwidth]{$logo_path$}\par\vspace{0.3cm}
   $else$
-  \IfFileExists{assets/logo-hanze.png}{\includegraphics[width=0.17\textwidth]{assets/logo-hanze.png}\par\vspace{0.5cm}}{%
-    \IfFileExists{assets/logo.png}{\includegraphics[width=0.17\textwidth]{assets/logo.png}\par\vspace{0.5cm}}{\vspace*{0.25cm}}}
+  \IfFileExists{assets/logo-hanze.png}{\includegraphics[width=0.15\textwidth]{assets/logo-hanze.png}\par\vspace{0.3cm}}{%
+    \IfFileExists{assets/logo.png}{\includegraphics[width=0.15\textwidth]{assets/logo.png}\par\vspace{0.3cm}}{}}
   $endif$
+  $if(title_page.branding.secondary_logo_path)$
+  \includegraphics[width=0.22\textwidth]{$title_page.branding.secondary_logo_path$}
+  $elseif(secondary_logo_path)$
+  \includegraphics[width=0.22\textwidth]{$secondary_logo_path$}
+  $else$
+  \IfFileExists{assets/hcs-logo.png}{\includegraphics[width=0.22\textwidth]{assets/hcs-logo.png}}{}
+  $endif$
+  \par\vspace{0.5cm}
+}
+
+\newcommand{\RenderSecondPageLogos}{%
+  \noindent
+  \begin{minipage}[b]{0.4\textwidth}
+    $if(title_page.branding.logo_path)$
+    \includegraphics[width=0.6\textwidth]{$title_page.branding.logo_path$}
+    $elseif(logo_path)$
+    \includegraphics[width=0.6\textwidth]{$logo_path$}
+    $else$
+    \IfFileExists{assets/logo-hanze.png}{\includegraphics[width=0.6\textwidth]{assets/logo-hanze.png}}{}
+    $endif$
+  \end{minipage}\hfill%
+  \begin{minipage}[b]{0.4\textwidth}
+    \raggedleft
+    $if(title_page.branding.secondary_logo_path)$
+    \includegraphics[width=1.02\textwidth]{$title_page.branding.secondary_logo_path$}
+    $elseif(secondary_logo_path)$
+    \includegraphics[width=1.02\textwidth]{$secondary_logo_path$}
+    $else$
+    \IfFileExists{assets/hcs-logo.png}{\includegraphics[width=1.02\textwidth]{assets/hcs-logo.png}}{}
+    $endif$
+  \end{minipage}
+  \par\vspace{0.8cm}
 }
 \newcommand{\RenderCoverImage}{%
   $if(title_page.branding.cover_background_path)$
@@ -315,8 +351,8 @@ $if(title)$
 
 \begin{titlepage}
   \thispagestyle{empty}
+  \RenderSecondPageLogos
   \enlargethispage{2\baselineskip}
-  \RenderTitleLogo
   {\sffamily\bfseries\LARGE\color{DocumentInk} $title$\par}
   $if(subtitle)$
   \vspace{0.25cm}
