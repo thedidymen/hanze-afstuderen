@@ -132,9 +132,9 @@ Het functioneel ontwerp beschrijft hoe de requirements uit het analyseverslag zi
 
 De acceptatiecriteria beschrijven zichtbaar en testbaar gedrag van de tool. Elk criterium is gekoppeld aan de relevante requirements. Hiermee kan de implementatie worden geëvalueerd aan de hand van de oorspronkelijke requirements.
 
-De acceptatiecriteria staan in @tbl:functional-acceptance-criteria.
+De acceptatiecriteria (AC) staan in @tbl:functional-acceptance-criteria.
 
-| ID | Acceptatiecriterium | Requirements |
+| Identificatie (ID) | Acceptatiecriterium | Requirements |
 |---|---|---|
 | AC-01 | Geautoriseerde medewerkers kunnen een evenement aanmaken met één of meerdere beschikbaarheidsperiodes. | FN-ETM-01, FN-ETM-02, FN-DRO-04 |
 | AC-02 | Het systeem genereert tijdslots met een configureerbare duur en capaciteit. | FN-ETM-03, FN-ETM-04 |

@@ -1,12 +1,12 @@
 # Ontwerpuitgangspunten
 
-Dit hoofdstuk legt de uitgangspunten en randvoorwaarden vast voor de Sign-Up Tool. Het ontwerp is gebaseerd op de bevindingen en requirements uit het analyseverslag. Het doel van dit hoofdstuk is deze bevindingen te vertalen naar een samenhangende basis voor het functioneel ontwerp, de technische architectuur en de proof of concept (POC).
+Dit hoofdstuk legt de uitgangspunten en randvoorwaarden vast voor de Sign-Up Tool. Het ontwerp is gebaseerd op de bevindingen en requirements uit het analyseverslag. Het doel van dit hoofdstuk is deze bevindingen te vertalen naar een samenhangende basis voor het functioneel ontwerp, de technische architectuur en de POC.
 
 ## Relevante requirements
 
-De requirements uit de analysefase vormen de basis voor het ontwerp. De MoSCoW-prioritering maakt onderscheid tussen essentiële functionaliteit en functionaliteit die later geïmplementeerd kan worden [@clegg1994]. Het ontwerp behandelt de Must-requirements en neemt daarnaast de Should-requirements mee die de registratieworkflow ondersteunen.
+De requirements uit de analysefase vormen de basis voor het ontwerp. De MoSCoW-prioritering (Must have, Should have, Could have, Won't have) maakt onderscheid tussen essentiële functionaliteit en functionaliteit die later geïmplementeerd kan worden [@clegg1994]. Het ontwerp behandelt de Must-requirements en neemt daarnaast de Should-requirements mee die de registratieworkflow ondersteunen.
 
-De requirements die het meest relevant zijn voor het ontwerp staan in @tbl:ontwerp-requirements.
+De belangrijkste functionele requirements (FN) en niet-functionele requirements (NF) voor het ontwerp staan in @tbl:ontwerp-requirements.
 
 | Categorie | Requirements | Ontwerpconsequenties |
 |---|---|---|
@@ -39,13 +39,13 @@ De belangrijkste niet-functionele ontwerpdoelen zijn privacy, beveiliging, betro
 
 Brightspace is het Learning Management System (LMS) van de Hanze. De Sign-Up Tool moet daarom toegankelijk zijn vanuit de relevante Brightspace-course (NF-INT-01).
 
-LTI 1.3 is geselecteerd als integratiemechanisme. Deze standaard ondersteunt beveiligde uitwisseling van gebruikersidentiteit, rollen en coursecontext tussen het LMS en een externe tool [@1edtechLtiImplementation]. De voorkeur gaat uit naar een geïntegreerde interface binnen Brightspace. Hoofdstuk 6 beschrijft de technische inrichting van deze integratie.
+Learning Tools Interoperability (LTI) 1.3 is geselecteerd als integratiemechanisme. Deze standaard ondersteunt beveiligde uitwisseling van gebruikersidentiteit, rollen en coursecontext tussen het LMS en een externe tool [@1edtechLtiImplementation]. De voorkeur gaat uit naar een geïntegreerde interface binnen Brightspace. Hoofdstuk 6 beschrijft de technische inrichting van deze integratie.
 
 ### Technische architectuur
 
-De Sign-Up Tool gebruikt Django, PostgreSQL en server-rendered HTML-templates. Django biedt functionaliteit voor het afhandelen van requests, templates, datamodellen en databasetransacties [@djangoDocumentation].
+De Sign-Up Tool gebruikt Django, PostgreSQL en server-rendered templates in HyperText Markup Language (HTML). Django biedt functionaliteit voor het afhandelen van requests, templates, datamodellen en databasetransacties [@djangoDocumentation].
 
-Daarnaast gebruikt de tool Brightspace UI Web Components voor een consistente en herkenbare gebruikersinterface [@brightspaceUiCore].
+Voor de gebruikersinterface (user interface, UI) gebruikt de tool Brightspace UI Web Components, zodat deze consistent en herkenbaar blijft [@brightspaceUiCore].
 
 De tool gebruikt een gelaagde architectuur, met een scheiding tussen presentatie, applicatie en data. Deze scheiding sluit aan bij de architectuurkaders van de Hanze [@hanze2026applicatiekader, pp. 9-10]. Hoofdstuk 6 onderbouwt de technische keuzes verder.
 

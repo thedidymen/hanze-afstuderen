@@ -6,7 +6,7 @@ De gebruiker opent de interface vanuit de Brightspace-course. De applicatie gebr
 
 ## Gebruikersinteractie en navigatie
 
-Gebruikers openen de applicatie via een course-specifieke Learning Tools Interoperability (LTI)-link in Brightspace. Nadat de applicatie de start heeft gevalideerd, gebruikt zij de identiteit, rol en coursecontext van de gebruiker om vast te stellen welke informatie en functies zichtbaar zijn. @fig:gebruikersinterface_navigatie toont de voorgestelde flow.
+Gebruikers openen de applicatie via een course-specifieke LTI-link in Brightspace. Nadat de applicatie de start heeft gevalideerd, gebruikt zij de identiteit, rol en coursecontext van de gebruiker om vast te stellen welke informatie en functies zichtbaar zijn. @fig:gebruikersinterface_navigatie toont de voorgestelde flow.
 
 Binnen de applicatie zijn er twee functionele weergaven:
 
@@ -102,7 +102,7 @@ Deelnemersbeheer:
 
 Medewerkers kunnen het deelnemersoverzicht van een evenement openen, gegroepeerd op datum en tijdslot. Elk tijdslot toont de geregistreerde deelnemers en de bezetting ten opzichte van de capaciteit. Bij minder aanmeldingen dan het ingestelde minimum toont de interface een melding, maar de registraties blijven geldig.
 
-Medewerkers kunnen handmatig een student registreren. Of ze ook studenten kunnen toevoegen die de tool nog niet hebben geopend, hangt af van de beschikbaarheid van Names and Roles Provisioning Services (NRPS).
+Medewerkers kunnen handmatig een student registreren. Of ze ook studenten kunnen toevoegen die de tool nog niet hebben geopend, hangt af van de beschikbaarheid van NRPS.
 
 Een handmatige actie van een medewerker kan de capaciteit overschrijden. De interface toont dan een waarschuwing en vraagt om bevestiging voordat de backend deze uitzondering toestaat. De deelnemerslijst bevat alleen informatie die nodig is voor het doel (FN-DRO-02, FN-DRO-07, FN-EXP-01, FN-EXP-04).
 

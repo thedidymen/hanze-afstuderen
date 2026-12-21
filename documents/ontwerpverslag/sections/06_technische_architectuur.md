@@ -1,6 +1,6 @@
 # Technische architectuur
 
-Dit hoofdstuk beschrijft de voorgestelde technische architectuur van de Sign-Up Tool. De architectuur vertaalt de ontwerpprincipes en requirements naar componenten, verantwoordelijkheden en integratiemechanismen. De focus ligt op de proof of concept (POC), maar het hoofdstuk benoemt ook elementen die nog binnen de Hanze-omgeving moeten worden gevalideerd.
+Dit hoofdstuk beschrijft de voorgestelde technische architectuur van de Sign-Up Tool. De architectuur vertaalt de ontwerpprincipes en requirements naar componenten, verantwoordelijkheden en integratiemechanismen. De focus ligt op de POC, maar het hoofdstuk benoemt ook elementen die nog binnen de Hanze-omgeving moeten worden gevalideerd.
 
 ## Architectuurkeuze en onderbouwing
 
@@ -19,17 +19,17 @@ Brightspace is het startpunt voor studenten, docenten en regisseurs. De Sign-Up 
 De Brightspace-engineers moeten de tool registreren en uitrollen voordat een geautoriseerde gebruiker de bijbehorende link aan de course kan toevoegen. Binnen de POC is elk evenement gekoppeld aan één course. De applicatie wordt niet binnen Brightspace geïnstalleerd: ze draait onafhankelijk en wordt bij voorkeur binnen een Brightspace-pagina getoond [@d2lLtiAdvantage].
 
 LTI 1.3 geeft de Sign-Up Tool informatie over de gebruiker die de applicatie opent, waaronder identiteit, rol en coursecontext. Het geeft echter geen informatie over alle studenten die in die course zijn ingeschreven. Als een docent of regisseur handmatig een student wil registreren die de Sign-Up Tool nog niet heeft gebruikt, is deze student niet bij de tool bekend.
-Om dit te ondersteunen, kan de applicatie gebruikmaken van de Names and Roles Provisioning Service (NRPS). Dit is een aanvullende LTI-service waarmee de tool een lijst van studenten kan ophalen, mits Brightspace hiervoor de juiste permissies verleent [@1edtechLtiImplementation].
+Om dit te ondersteunen, kan de applicatie gebruikmaken van de Names and Role Provisioning Services (NRPS). Dit is een aanvullende LTI-service waarmee de tool een lijst van studenten kan ophalen, mits Brightspace hiervoor de juiste permissies verleent [@1edtechLtiImplementation].
 
 Voor zelfregistratie door studenten is NRPS niet nodig. De service is vooral relevant wanneer docenten en regisseurs registraties beheren. De beschikbaarheid ervan binnen de Brightspace-omgeving van de Hanze moet nog worden geverifieerd.
 
-De algemene Brightspace REST API maakt geen deel uit van het initiële ontwerp. De verwachting is dat de relevante integratie kan worden gerealiseerd met LTI 1.3 en, waar nodig, NRPS.
+De algemene Brightspace REST API (Representational State Transfer Application Programming Interface) maakt geen deel uit van het initiële ontwerp. De verwachting is dat de relevante integratie kan worden gerealiseerd met LTI 1.3 en, waar nodig, NRPS.
 
 ## Drielaagsarchitectuur
 
 ### Presentatielaag (frontend)
 
-De presentatielaag bestaat uit Django-templates, HTML, CSS en Brightspace UI Web Components. De server rendert de pagina's. Kleine JavaScript-modules ondersteunen interacties die baat hebben bij directe feedback, zoals de preview van het gegenereerde schema. De browser mag de registratieregels en permissies niet zelfstandig afdwingen.
+De presentatielaag bestaat uit Django-templates, HTML, Cascading Style Sheets (CSS) en Brightspace UI Web Components. De server rendert de pagina's. Kleine JavaScript-modules ondersteunen interacties die baat hebben bij directe feedback, zoals de preview van het gegenereerde schema. De browser mag de registratieregels en permissies niet zelfstandig afdwingen.
 
 De Sign-Up Tool wordt bij voorkeur via een iframe geïntegreerd in de Brightspace-course. Omdat deze weergave afhankelijk is van browser- en beveiligingsinstellingen, kan de applicatie indien nodig in een apart venster worden geopend. In beide gevallen blijft LTI 1.3 het integratiemechanisme. De geïntegreerde weergave moet nog binnen de Hanze-omgeving worden gevalideerd.
 
@@ -71,7 +71,7 @@ De applicatie controleert de toegang tot een evenement aan de hand van de geauth
 
 De backend handhaaft de openings- en sluitingstijden, annuleringsdeadlines en capaciteitslimieten en voorkomt dubbele registraties. Wanneer een tijdslotwijziging mislukt, blijft de oorspronkelijke registratie behouden. Medewerkers kunnen na expliciete bevestiging de capaciteit overschrijden.
 
-De applicatie verwerkt alleen persoonsgegevens die nodig zijn voor de planning of registratie. Beoordelingen worden niet in de applicatie geregistreerd. Tijdens het bouwen en testen gebruikt de applicatie fictieve gegevens. Echte gegevens worden pas gebruikt nadat een privacyassessment heeft plaatsgevonden (NF-PS-01, NF-PS-02, NF-PS-03, NF-PS-05). HTTPS, server-side autorisatie, CSRF-tokens en securityheaders maken deel uit van de beoogde implementatie.
+De applicatie verwerkt alleen persoonsgegevens die nodig zijn voor de planning of registratie. Beoordelingen worden niet in de applicatie geregistreerd. Tijdens het bouwen en testen gebruikt de applicatie fictieve gegevens. Echte gegevens worden pas gebruikt nadat een privacyassessment heeft plaatsgevonden (NF-PS-01, NF-PS-02, NF-PS-03, NF-PS-05). HTTPS (Hypertext Transfer Protocol Secure), server-side autorisatie, Cross-Site Request Forgery (CSRF)-tokens en securityheaders maken deel uit van de beoogde implementatie.
 
 ## Open technische punten
 
@@ -81,7 +81,7 @@ De volgende zaken staan nog open of zijn niet bekend:
 
 - Beschikbaarheid van een Brightspace-testomgeving.
 - De exacte Hanze-rolmapping en de set gebruikersclaims die worden gedeeld.
-- Het werkelijke gedrag van iframes, CSP en sessies binnen Hanze Brightspace.
+- Het werkelijke gedrag van iframes, Content Security Policy (CSP) en sessies binnen Hanze Brightspace.
 
 Deze punten worden tijdens de implementatie verder onderzocht.
 
