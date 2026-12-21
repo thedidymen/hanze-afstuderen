@@ -55,9 +55,9 @@ Deze functionaliteit is beschreven in de requirements FN-ETM-01, FN-ETM-02, FN-D
 
 ### Tijdslotbeheer en capaciteitsmanagement
 
-De planningsinterface laat docenten meerdere periodes vastleggen binnen een evenement. De generator verdeelt deze periodes in registratietijdslots van gelijke duur. Hiervoor zijn twee configuratiemodi beschikbaar:
-- Specifieke tijdsduur: de generator maximaliseert het aantal tijdslots.
-- Specifiek aantal tijdslots: de generator maximaliseert de uniforme duur per tijdslot.
+De planningsinterface laat docenten meerdere periodes vastleggen binnen een evenement. De generator verdeelt deze periodes in registratietijdslots van gelijke duur. Hiervoor zijn twee configuratiemodi beschikbaar:  
+- Specifieke tijdsduur: de generator maximaliseert het aantal tijdslots.  
+- Specifiek aantal tijdslots: de generator maximaliseert de uniforme duur per tijdslot.  
 
 De tijdslotduur geldt voor het hele evenement en wordt bepaald in stappen van vijf minuten. De docent stelt een maximumaantal opeenvolgende tijdslots zonder pauze in, met een voorkeursduur en minimum- en maximumduur voor pauzes. De optionele lunchpauze kan per dag worden ingesteld, met een voorkeurstijd en toegestane verschuiving.
 
@@ -75,16 +75,14 @@ Studenten openen de Sign-Up Tool vanuit de relevante Brightspace-course. De appl
 
 Een student selecteert een beschikbaar tijdslot en bevestigt de registratie. Binnen de POC kan een student maximaal één registratie per evenement hebben.
 
-Voor registraties gelden drie onafhankelijke deadlines:
-- Registratieopening: het moment vanaf wanneer studenten zich kunnen registreren voor een evenement.
-- Registratiesluiting: het moment vanaf wanneer studenten zich niet langer kunnen registreren of hun registratie kunnen wijzigen.
-- Annuleringsdeadline: het laatste moment waarop studenten hun registratie kunnen annuleren zonder verplicht een ander tijdslot te kiezen.
+Voor registraties gelden drie onafhankelijke deadlines:  
+- Registratieopening: het moment vanaf wanneer studenten zich kunnen registreren voor een evenement.  
+- Registratiesluiting: het moment vanaf wanneer studenten zich niet langer kunnen registreren of hun registratie kunnen wijzigen.  
+- Annuleringsdeadline: het laatste moment waarop studenten hun registratie kunnen annuleren zonder verplicht een ander tijdslot te kiezen.  
 
 De annuleringsdeadline staat los van de registratiesluiting. Studenten kunnen hun registratie wijzigen zolang de registratie open is, zelfs als annuleren niet meer mogelijk is.
 
-Het wijzigen van een registratie is één operatie. Mocht het gekozen tijdslot niet meer beschikbaar zijn, dan blijft de oorspronkelijke registratie ongewijzigd.
-
-Na een succesvolle registratie kunnen studenten de geselecteerde datum, tijd en locatie inzien. 
+Het wijzigen van een registratie is één operatie. Mocht het gekozen tijdslot niet meer beschikbaar zijn, dan blijft de oorspronkelijke registratie ongewijzigd. Na een succesvolle registratie kunnen studenten de geselecteerde datum, tijd en locatie inzien. 
 
 Deze functionaliteit is een uitwerking van de requirements FN-SR-01, FN-SR-02, FN-SR-04, FN-SR-05 en FN-SR-09.
 
