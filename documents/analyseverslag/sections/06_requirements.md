@@ -153,7 +153,7 @@ Uitleg: In het huidige proces kunnen studenten zich deregistreren als ze zich pe
 
 #### FN-SR-04 - Registratie wijzigen
 
-Requirements: Studenten kunnen hun bestaande registratie binnen de geldende annuleringsregels rechtstreeks wijzigen naar een ander beschikbaar tijdslot, zonder eerst hun registratie te hoeven annuleren.  
+Requirements: Studenten kunnen hun bestaande registratie rechtstreeks wijzigen naar een ander beschikbaar tijdslot zolang de registratieperiode open is, zonder eerst hun registratie te hoeven annuleren. Dit is ook mogelijk nadat de annuleringsdeadline is verstreken.  
 Bron: VI: ~0 min, ~15 min.  
 Stakeholders: Regisseur, docenten, studenten.  
 Uitleg: Binnen de gestelde regels is het wijzigen van een tijdslot toegestaan.  
@@ -181,14 +181,12 @@ Uitleg: Het huidige systeem staat geen opmerkingen toe; dit is als beperking aan
 
 #### FN-SR-09 - Eén registratie per student.
 
-Requirements: Studenten kunnen zich maar één keer registreren, tenzij dit anders is geconfigureerd.  
+Requirements: Studenten kunnen zich maar één keer registreren.  
 Bron: VI: ~0-3 min, ~15 min.  
 Stakeholders: Regisseur, docenten, studenten.  
 Uitleg: Dubbele registraties ondermijnen het capaciteitsmanagement en de planning.  
 
 ### Docent en regisseur Overzicht
-
-TODO: Uitzoeken hoe de structuur binnen Brightspace werkt: Module → course → studenten, Module → course → klas/docent → studenten, of een andere structuur. Op welk niveau werkt de Sign-Up Tool: course- of klasniveau?
 
 #### FN-DRO-02 - Groepsindelingsoverzicht per tijdslot
 
@@ -202,9 +200,7 @@ Uitleg: Docenten moeten weten welke studenten wanneer komen, niet alleen beschik
 Requirements: De tool biedt ruimte voor voorbereidingsinformatie voor studenten, zoals informatie over de activiteit, eisen of andere statusinformatie.  
 Bron: VI: ~3-4 min.  
 Stakeholders: Regisseur, docenten, studenten.  
-Uitleg: Docenten willen weten welk assessment een student doet en of aan de requirements is voldaan, bijvoorbeeld of een vaardighedenkaart is afgetekend.  
-
-TODO: Uitzoeken wie deze informatie aanlevert: gaat het om eisen van de docent of om een invuloefening voor de student?
+Uitleg: Het geven van voorbereidings instructies in het evenment helpt studenten begrijpen wat verwacht wordt, voor dat het assesment begint.   
 
 #### FN-DRO-04 - Een event instellen
 
@@ -215,7 +211,7 @@ Uitleg: Er mag geen externe afhankelijkheid zijn voor het opzetten van events.
 
 #### FN-DRO-05 - Overzicht van alle deelnemers aan een event
 
-Requirements: Geautoriseerde docenten kunnen, wanneer zij betrokken zijn bij de uitvoering van een assessment, ook als deze studenten normaal gesproken door een andere docent worden begeleid.  
+Requirements: Geautoriseerde docenten kunnen alle geregistreerde deelnemers van een evenement inzien wanneer zij betrokken zijn bij de uitvoering ervan, ook als deze studenten normaal gesproken door een andere docent worden begeleid.  
 Bron: VI: ~1 min, ~3-4 min, ~6 min, PSI: ~4 min.  
 Stakeholders: Regisseur, docenten, studenten, privacy & security.  
 Uitleg: Uit het interview met Verpleegkunde blijkt dat docenten ook assessments afnemen bij studenten van collega's. Het deelnemersoverzicht moet daarom gebaseerd zijn op het betreffende evenement en niet beperkt zijn tot de studenten die een docent zelf begeleidt. De toegang tot dit overzicht blijft beperkt tot medewerkers die hiervoor geautoriseerd zijn.  
@@ -234,16 +230,12 @@ Bron: VI: ~3 min, ~10 min.
 Stakeholders: Regisseur, docenten, studenten.  
 Uitleg: Bulksgewijze registratie maakt het proces veel sneller.  
 
-TODO: Uitzoeken hoe dit zou moeten werken: via een Brightspace-quicklist of door een Excel-bestand toe te voegen?
-
 #### FN-DRO-09 - Events bewerken en verwijderen
 
 Requirements: Events moeten kunnen worden bewerkt en verwijderd, met waarborgen voor open registraties.  
-Bron: ? assignment brief.  
+Bron: afgeleid van FN-ETM-01 en FN-SR-01.  
 Stakeholders: Regisseur, docenten, studenten.  
 Uitleg: Regisseurs en docenten moeten een event kunnen opzetten, bewerken en verwijderen. De implementatie moet waarborgen bieden zodra er registraties voor een event zijn.  
-
-TODO: Bron vaststellen en waarborgen uitwerken.
 
 #### FN-DRO-10 - Eventstatus beheren
 
@@ -293,14 +285,19 @@ Bron: VI: ~10-16 min.
 Stakeholders: Regisseur, docenten.  
 Uitleg: Het opzetten van een evenement is repetitief werk. Het instellen van standaardwaarden vermindert handmatige handelingen.  
 
-TO DO: is het uitschrijven van instelbare settings niet handiger? Mist dat niet?
-
 #### FN-CON-04 - Generiek gebruik van de tool ondersteunen
 
 Requirements: De tool moet generiek te gebruiken zijn.  
 Bron: VI: ~2 min, PSI: ~8 min, ~32-33 min.  
 Stakeholders: Regisseur, docenten, studenten.  
 Uitleg: De tool moet niet alleen de Verpleegkunde-specifieke workflow ondersteunen. Het ontwerp is generiek en kan processen binnen de hele Hanze ondersteunen.  
+
+#### FN-CON-05 - Evenementen beperken tot groepen of selecties
+
+Requirements: Medewerkers kunnen de beschikbaarheid van een evenement beperken tot specifieke groupen of selecties studenten binnen een course
+Bron: VI: ~14 min.  
+Stakeholders: Regisseur, docenten, studenten.  
+Uitleg: Dit laat medewerkers evenementen organiseren voor een subset van studenten, zoder deze beschikbaar te maken voor alle studenten binnen een course.   
 
 ## Niet-functionele requirements
 
@@ -373,7 +370,7 @@ Uitleg: De tool verwerkt persoonsgegevens. Er zijn regels nodig om doelbinding t
 
 #### NF-MA-01 - Onderhoudbare en breed gedragen technologie
 
-Requirements: De technische oplossing moet gebruikmaken van breed gedragen technologieën.  
+Requirements: Voor een zelfbouwoplossing moet gebruik worden gemaakt van breed gedragen technologieën. Voor een SaaS-oplossing moet de leverancier het technische onderhoud en de continuïteit van de oplossing waarborgen.   
 Bron: BII: ~6-8 min, TKI: ~7-9 min, HI: ~3-6 min.  
 Stakeholders: BS&IT, technisch manager.  
 Uitleg: De kennis en vaardigheden die nodig zijn om de applicatie te onderhouden, moeten gebaseerd zijn op breed gedragen technologieën. Hierdoor moet de applicatie eenvoudig overdraagbaar zijn en mag het onderhoud geen specialistische kennis vereisen.  
@@ -394,7 +391,7 @@ Uitleg: De scheiding van lagen maakt de applicatie beter onderhoudbaar en veilig
 
 #### NF-MA-05 - Codereviews en kwaliteitsborging
 
-Requirements: Het ontwikkelproces moet codereviews en kwaliteitscontroles faciliteren voordat de applicatie in productie gaat.  
+Requirements: Het ontwikkelproces moet codereviews en kwaliteitscontroles faciliteren voordat de applicatie in productie gaat. Voor een Saas-oplossing ligt de verantwoording voor de kwaliteit bij de leverancier.    
 Bron: BII: ~2-6 min, HI: ~3-5 min.  
 Stakeholders: BS&IT, HIP, technisch manager.  
 Uitleg: Code review en kwaliteitscontrole verkleinen de kans op fouten en zorgen voor technisch verantwoorde keuzes. Daarnaast helpt dit met kennisdeling, consistente code en onderhoudbaarheid.  
@@ -526,7 +523,7 @@ De andere requirements zijn primair ingedeeld in hoofdcategorieën, met de prior
 | MoSCoW-value | Priority-score |
 |---|---|
 | Must | ∞ |
-| Should | 15-20 |
+| Should | 15-25 |
 | Could | 8-12 |
 | Won't | 1-6 |
 
@@ -570,8 +567,9 @@ De classificatie van de requirements richt zich eerst op het kernproces: het cre
 | FN-EXP-03 | Export of afdrukbare versie ondersteunen | Should | 4 | 4 | 16 |
 |  |  |  |  |  |  |
 | FN-CON-01 | Koppelen aan programma- en coursecontext | Must | ∞ | ∞ | ∞ |
-| FN-CON-02 | Evenementen hebben standaardinstellingen | Should | 4 | 3 | 12 |
+| FN-CON-02 | Evenementen hebben standaardinstellingen | Could | 4 | 3 | 12 |
 | FN-CON-04 | Generiek gebruik van de tool ondersteunen | Won't | 4 | 1 | 4 |
+| FN-CON-05 | Evenementen beperken tot groepen of secties | Could | 4 | 3 | 12 |
 |  |  |  |  |  |  |
 | NF-PS-01 | Dataminimalisatie | Must | ∞ | ∞ | ∞ |
 | NF-PS-02 | Alleen eigen registratie zichtbaar | Must | ∞ | ∞ | ∞ |

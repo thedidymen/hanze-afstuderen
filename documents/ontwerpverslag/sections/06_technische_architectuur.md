@@ -85,3 +85,5 @@ De volgende zaken staan nog open of zijn niet bekend:
 
 Deze punten worden tijdens de implementatie verder onderzocht.
 
+
+Brightspace biedt verschillende API's voor het ophalen van groeps- en sectielidmaatschappen. Groepen en secties worden niet als afzonderlijke context meegegeven bij een standaard LTI-launch. Het beperken van evenementen tot specifieke groepen of secties vereist daarom mogelijk aanvullende API-integratie en toegangsrechten binnen de Hanze. Deze functionaliteit vormt een optionele uitbreiding van het bestaande toegangsmodel op basis van de coursecontext [@d2lOrgUnitsRoleMapping; @d2lGroupsApi].
