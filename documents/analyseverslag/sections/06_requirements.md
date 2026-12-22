@@ -479,6 +479,12 @@ Uitleg: Wijzigingen in registraties en eventconfiguraties kunnen gevolgen hebben
 
 De vastgestelde requirements verschillen in belang voor het project. Alle requirements vertegenwoordigen een behoefte, beperking of kwaliteitsdoel. Ze hoeven echter niet allemaal op hetzelfde moment te worden geïmplementeerd. Om onderscheid te maken, worden de requirements geprioriteerd. Daarbij wordt onderscheid gemaakt tussen requirements die noodzakelijk zijn voor de initiële versie en requirements die kunnen worden uitgesteld zonder dat de oplossing onbruikbaar wordt. 
 
+### Productievoorwaarden
+
+Naast de functionele en technische requirements van de Sign-Up Tool, stelt de organisatie ook eisen aan het gebruik. Hieronder vallen de privacy quick scan (NF-PS-05), de verwerkingsovereenkomst (indien van toepassing) (NF-PS-06) en het eigenaarschap en onderhoud (NF-MA-02).
+
+Deze voorwaarden worden afzonderlijk beoordeelt en geen onderdeel van de MoSCoW analyse. De privacyquickscan is bijvoorbeeld geen activiteit die ten tijde van de MCA uitgevoerd kan worden. Wel zal er aan deze voorwaarden moet worden voldaan voordat een oplossing in productie genomen kan worden. 
+
 ### Methode
 
 De MoSCoW-methode is geïntroduceerd door Clegg en Barker in CASE Method Fast-Track: A RAD Approach [@clegg1994]. Hierbij wordt onderscheid gemaakt tussen vier categorieën: Must, Should have, Could have en Won't have.   
