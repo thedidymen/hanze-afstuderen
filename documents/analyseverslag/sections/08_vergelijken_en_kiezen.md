@@ -93,6 +93,12 @@ De berekening van de onder- en bovengrens geldt uitsluitend voor de Should- en C
 
 ## Beoordeling van de oplossingen
 
+### Verantwoording van de beoordeling
+
+#### Academy Attendance
+
+#### RegisterBlast
+
 ## Resultaten van MCA
 
 ## Gevoeligheidsanalyse
