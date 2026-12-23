@@ -15,7 +15,7 @@ De belangrijkste functionele requirements (FN) en niet-functionele requirements 
 | Functionaliteit voor medewerkers | FN-DRO-02, FN-DRO-04, FN-DRO-05 | Geautoriseerde medewerkers moeten evenementen kunnen configureren en deelnemersoverzichten kunnen bekijken. |
 | Coursecontext en overzichten | FN-CON-01, FN-EXP-01, FN-EXP-04 | Evenementen moeten aan een course gekoppeld zijn en deelnemersgegevens mogen alleen toegankelijk zijn voor geautoriseerde gebruikers. |
 | Privacy en beveiliging | NF-PS-01, NF-PS-02, NF-PS-03, NF-PS-07, NF-PS-08 | Persoonsgegevens moeten worden geminimaliseerd en toegang moet worden beperkt op basis van bevoegdheden. |
-| Architectuur en integratie | NF-MA-01, NF-MA-04, NF-INT-01, NF-INT-02 | De applicatie moet onderhoudbaar zijn en geïntegreerd kunnen worden met Brightspace. |
+| Architectuur en integratie | NF-MA-01, NF-MA-04 (maatwerk), NF-INT-01, NF-INT-02 | De applicatie moet onderhoudbaar zijn en geïntegreerd kunnen worden met Brightspace. |
 | Authenticatie en betrouwbaarheid | NF-AUT-01, NF-AUT-02, NF-BDI-01 | Authenticatie, autorisatie en gelijktijdige registraties moeten betrouwbaar worden afgehandeld. |
 
 : Overzicht van relevante requirements {#tbl:ontwerp-requirements}

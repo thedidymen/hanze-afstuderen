@@ -32,6 +32,14 @@ TimeEdit is echter voornamelijk gericht op modules, geplande activiteiten en stu
 Een praktische evaluatie was niet mogelijk door het ontbreken van een testomgeving of een video van de werking.  
 TimeEdit blijft mogelijk relevant omdat de Hanze deze tool al gebruikt [@TimeEditAcademy] [@JaarverslagHanze23].
 
+### Xedule
+
+Xedule biedt ondersteuning voor onderwijsplanning en examenlogistiek. Via My Xedule kunnen studenten zich inschrijven voor geplande lessen en tentamens. Daarnaast ondersteunt het platform groepskeuze, configureerbare inschrijfperioden en deelnemersbeheer [@xdMyXOverview; @xdExamEnrollment; @xdGroupChoice].
+Zowel de tentameninschrijvingen als de groepskeuze zijn onderzocht als mogelijke alternatieven voor de Sign-Up Tool. Hoewel beide workflows zelfregistratie door studenten ondersteunen, blijkt uit de beschikbare documentatie niet of docenten en regisseurs zelfstandig een assessment met meerdere inschrijfbare tijdslots kunnen opzetten en daarbij de vereiste registratieregels kunnen handhaven (FN-ETM-01, FN-ETM-03, FN-SR-09 en FN-DRO-04).
+Saxion beschrijft een integratie tussen Xedule en Brightspace voor het synchroniseren van course- en sectie-inschrijvingen. Deze integratie toont echter niet aan dat een registratie-evenement vanuit de coursecontext van Brightspace toegankelijk kan worden gemaakt (NF-INT-01 en NF-INT-02) [@xdSaxionIntegration].
+Daarnaast is My Xedule afhankelijk van Xedule als onderliggend planningssysteem [@xdSurfDpia, § 3.1.2]. Aangezien de Hanze al gebruikmaakt van TimeEdit, kan de introductie van Xedule leiden tot overlappende functionaliteit, aanvullende integraties en extra beheerwerkzaamheden.
+Ondanks de relevante inschrijffunctionaliteit is er onvoldoende bewijs gevonden om Xedule op te nemen in de shortlist.
+
 ### Zoom LTI Pro / Easy Scheduler
 
 Zoom LTI Pro [@zoom] is een relevant alternatief, omdat Easy Scheduler binnen een LMS werkt. Docenten kunnen beschikbare tijdslots publiceren en studenten kunnen afspraken selecteren en annuleren vanuit de LTI-interface. Hierbij wordt gebruikgemaakt van LTI 1.3, dat kan worden gecombineerd met Brightspace.  
@@ -74,11 +82,12 @@ In de onderstaande @tbl:initial-solution-screening geeft een + voldoende bewijs 
 | SimplyBook.me | + | ? | ? | - | ? | ? | ? |
 | Cal.com | + | ? | ? | - | ? | ? | ? |
 | TimeEdit | ? | + | ? | ? | ? | ? | ? |
+| Xedule | ? | ? | ? | ? | ? | + | ? |
 | Zoom LTI Pro / Easy Scheduler | - | ? | ? | + | ? | ? | ? |
 | Microsoft Bookings | + | ? | ? | - | ? | ? | ? |
 | ConexED | ? | ? | ? | ? | ? | ? | ? |
-| Academy Attendance | ? | + | + | + | ? | ? | ? |
-| RegisterBlast | ? | ? | + | + | ? | ? | ? |
+| Academy Attendance | ? | + | + | + | ? | + | ? |
+| RegisterBlast | ? | ? | + | + | ? | + | ? |
 | Maatwerkoplossing | +* | +* | +* | +* | +* | +* | +* |
 
 : Initiële screening van overwogen oplossingen tegen gegroepeerde Must-requirements {#tbl:initial-solution-screening column-widths="25,10,10,10,10,10,10,10"}
@@ -95,6 +104,7 @@ Op basis van deze criteria blijven er drie alternatieven over voor verdere evalu
 Academy Attendance [@yournextconcepts] is specifiek ontworpen voor het hoger onderwijs en heeft documentatie over Brightspace-integratie. Daarnaast wordt het gehost binnen Europa en biedt het documentatie over de AVG.  
 Academy Attendance heeft een persoonlijk overzicht voor studenten, docenten en administrators. De eigenschappen hiervan sluiten aan bij de requirements van de Sign-Up Tool, waaronder studentenregistratie, capaciteitsmanagement en rolafhankelijke informatie.  
 
+Hoewel Xedule en Your Next Concepts hebben aangekondigd te gaan fuseren, bieden hun producten momenteel verschillende functionaliteiten. Academy Attendance en Xedule worden daarom afzonderlijk beoordeeld, zonder ervan uit te gaan dat functionaliteit van het ene product ook beschikbaar is in het andere [@xdMerger].
 
 ### RegisterBlast
 

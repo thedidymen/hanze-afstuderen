@@ -246,8 +246,6 @@ Uitleg: Expliciete statussen maken de levenscyclus van het event duidelijk en be
 
 ### Exports
 
-TODO: Nagaan of deze eisen overlappen met de vorige groep.
-
 #### FN-EXP-01 - Deelnemerslijst genereren
 
 Requirements: Docenten en regisseurs mogen deelnemerlijsten genereren. Deelnemerlijsten kunnen gefilterd worden op event, datum, tijdslot, docent.
@@ -317,9 +315,9 @@ Bron: VI: ~2 min, ~6 min, PSI: ~4-8 min, HI: ~21 min.
 Stakeholders: Docenten, studenten, privacy & security, functioneel manager.  
 Uitleg: Binnen de huidige tool kunnen studenten de registratiegegevens van andere studenten inzien. Dit is een privacyprobleem.  
 
-#### NF-PS-03 - De tool registreert geen beoordelingsgegevens
+#### NF-PS-03 - Registratie zonder beoordelingsgegevens
 
-Requirements: De tool registreert geen cijfers of beoordelingen.  
+Requirements: De tool is configureerbaar en bruikbaar voor het registratieprocess zonder het verzamelen, opslaan of uitwisselen van resultaten of cijfers.    
 Bron: PSI: ~4-8 min, HI: ~19-21 min.  
 Stakeholders: Regisseur, docenten, studenten, privacy & security, functioneel manager.  
 Uitleg: Beoordeling vindt plaats binnen de bestaande tooling en maakt geen onderdeel uit van deze tool.  
@@ -382,13 +380,6 @@ Bron: BII: ~2-5 min, HI: ~3-6 min.
 Stakeholders: BS&IT, HIP, technisch manager.  
 Uitleg: BS&IT en HIP benoemen continuïteit, eigenaarschap en onderhoud als kritieke punten tijdens de transitie van PoC naar productie.  
 
-#### NF-MA-04 - Scheiding van presentatie, integratie en data
-
-Requirements: De architectuur van de Sign-Up Tool scheidt de presentatie-, integratie- en datalaag.  
-Bron: BII: ~11 min, architectuurkader §2.5 [@hanze2026applicatiekader, pp. 9-10].  
-Stakeholders: BS&IT, HIP, technisch manager.  
-Uitleg: De scheiding van lagen maakt de applicatie beter onderhoudbaar en veiliger. Daarnaast dwingt de scheiding tot expliciete keuzes ten aanzien van verwerking en opslag.  
-
 #### NF-MA-05 - Codereviews en kwaliteitsborging
 
 Requirements: Het ontwikkelproces moet codereviews en kwaliteitscontroles faciliteren voordat de applicatie in productie gaat. Voor een Saas-oplossing ligt de verantwoording voor de kwaliteit bij de leverancier.    
@@ -401,7 +392,7 @@ Uitleg: Code review en kwaliteitscontrole verkleinen de kans op fouten en zorgen
 Requirements: Grote technische keuzes moeten worden gedocumenteerd en onderbouwd.  
 Bron: BII: ~6-8 min.  
 Stakeholders: BS&IT, HIP, technisch manager.  
-Uitleg: Technische keuzes moeten worden onderbouwd.  
+Uitleg: Technische keuzes moeten worden onderbouwd. Voor maatwerk, architectuur en technologische keuzes. Voor Saas, integratie, configuratie en implementatie keuzes.   
 
 #### NF-MA-07 - Interne ontwikkelbaarheid en doorontwikkeling
 
@@ -421,7 +412,7 @@ Uitleg: Brightspace is de LMS vanuit de Hanze die studenten en docenten gebruike
 
 #### NF-INT-02 - Gebruik het Brightspace-integratiemechanisme
 
-Requirements: De oplossing gebruikt een goedgekeurd Brightspace-integratiemechanisme. Indien toepasbaar wordt LTI 1.3/LTI Advantage gebruikt om de geauthenticeerde gebruiker en coursecontext veilig op te halen.  
+Requirements: De oplossing ondersteunt een Brightspace-integratiemechanisme, om de geauthenticeerde gebruiker en coursecontext veilig op te halen. Indien toepasbaar wordt LTI 1.3/LTI Advantage gebruikt.  
 Bron: BI: ~10-14 min, ~19-20 min.  
 Stakeholders: Regisseur, docenten, studenten, Brightspace engineers, technisch manager.  
 Uitleg: LTI is het Brightspace-mechanisme om een externe applicatie binnen Brightspace te integreren.  
@@ -472,13 +463,24 @@ Bron: BII: ~4-5 min, PSI: ~10-11 min.
 Stakeholders: privacy & security, technisch manager.  
 Uitleg: Wijzigingen in registraties en eventconfiguraties kunnen gevolgen hebben voor studenten en de planning. Door deze wijzigingen vast te leggen, kan worden gereconstrueerd wat er is gebeurd.  
 
+## Maatwerkspecifieke requirements
+
+Sommige requirement komen van Hanze richtlijnen en interviews over software ontwikkeling, in plaats van functionele eisen voor het registratie process. Deze requirements zijn van toepassing bij een maatwerk oplossing, maar niet bij de beoordeling van de interne structuur van een Saas product. 
+
+### NF-MA-04 - Scheiding van presentatie, integratie en data
+
+Requirements: De architectuur van de Sign-Up Tool scheidt de presentatie-, integratie- en datalaag, voor een maatwerkoplossing.  
+Bron: BII: ~11 min, architectuurkader §2.5 [@hanze2026applicatiekader, pp. 9-10].  
+Stakeholders: BS&IT, HIP, technisch manager.  
+Uitleg: De scheiding van lagen maakt de applicatie beter onderhoudbaar en veiliger. Daarnaast dwingt de scheiding tot expliciete keuzes ten aanzien van verwerking en opslag.  
+
 ## Prioritering van requirements
 
 De vastgestelde requirements verschillen in belang voor het project. Alle requirements vertegenwoordigen een behoefte, beperking of kwaliteitsdoel. Ze hoeven echter niet allemaal op hetzelfde moment te worden geïmplementeerd. Om onderscheid te maken, worden de requirements geprioriteerd. Daarbij wordt onderscheid gemaakt tussen requirements die noodzakelijk zijn voor de initiële versie en requirements die kunnen worden uitgesteld zonder dat de oplossing onbruikbaar wordt. 
 
 ### Productievoorwaarden
 
-Naast de functionele en technische requirements van de Sign-Up Tool, stelt de organisatie ook eisen aan het gebruik. Hieronder vallen de privacy quick scan (NF-PS-05), de verwerkingsovereenkomst (indien van toepassing) (NF-PS-06) en het eigenaarschap en onderhoud (NF-MA-02).
+Naast de functionele en technische requirements van de Sign-Up Tool, stelt de organisatie ook eisen aan het gebruik. Hieronder vallen de privacy quick scan (NF-PS-05), de verwerkingsovereenkomst (indien van toepassing) (NF-PS-06) en het eigenaarschap en onderhoud (NF-MA-02), documentatie van technische keuzes (NF-MA-06), en het gebruik van een Brightspace integratie.
 
 Deze voorwaarden worden afzonderlijk beoordeelt en geen onderdeel van de MoSCoW analyse. De privacyquickscan is bijvoorbeeld geen activiteit die ten tijde van de MCA uitgevoerd kan worden. Wel zal er aan deze voorwaarden moet worden voldaan voordat een oplossing in productie genomen kan worden. 
 
@@ -573,23 +575,22 @@ De classificatie van de requirements richt zich eerst op het kernproces: het cre
 |  |  |  |  |  |  |
 | NF-PS-01 | Dataminimalisatie | Must | ∞ | ∞ | ∞ |
 | NF-PS-02 | Alleen eigen registratie zichtbaar | Must | ∞ | ∞ | ∞ |
-| NF-PS-03 | Geen beoordelingsgegevens registreren | Must | ∞ | ∞ | ∞ |
+| NF-PS-03 | Registratie zonder beoordelingsgegevens | Must | ∞ | ∞ | ∞ |
 | NF-PS-07 | Security-by-design | Must | ∞ | ∞ | ∞ |
 | NF-PS-08 | Least privilege | Must | ∞ | ∞ | ∞ |
 | NF-PS-09 | Bewaar- en verwijderingsregels voor gegevens | Should | 4 | 4 | 16 |
 | NF-PS-04 | Gegevensstromen documenteren | Could | 4 | 3 | 12 |
-| NF-PS-05 | Privacyquickscan | Could | 4 | 2 | 8 |
-| NF-PS-06 | Verwerkingsovereenkomst met externe partij | Won't | 5 | 1 | 5 |
+| NF-PS-05 | Privacyquickscan | Productievoorwaarde | - | - | - |
+| NF-PS-06 | Verwerkingsovereenkomst met externe partij | Productievoorwaarde | - | - | - |
 |  |  |  |  |  |  |
 | NF-MA-01 | Onderhoudbare en breed gedragen technologie | Must | ∞ | ∞ | ∞ |
-| NF-MA-04 | Scheiding van presentatie, integratie en data | Must | ∞ | ∞ | ∞ |
 | NF-MA-07 | Interne ontwikkelbaarheid en doorontwikkeling | Should | 5 | 4 | 20 |
-| NF-MA-06 | Technische keuzes documenteren | Should | 4 | 5 | 20 |
+| NF-MA-06 | Technische keuzes documenteren | Productievoorwaarde | - | - | - |
 | NF-MA-05 | Codereviews en kwaliteitsborging | Should | 4 | 4 | 16 |
-| NF-MA-02 | Eigenaarschap en onderhoud | Could | 5 | 2 | 10 |
+| NF-MA-02 | Eigenaarschap en onderhoud | Productievoorwaarde | - | - | - |
 |  |  |  |  |  |  |
 | NF-INT-01 | Sign-Up Tool toegankelijk vanuit Brightspace | Must | ∞ | ∞ | ∞ |
-| NF-INT-02 | Brightspace-integratiemechanisme gebruiken | Must | ∞ | ∞ | ∞ |
+| NF-INT-02 | Brightspace-integratiemechanisme ondersteunen | Must | ∞ | ∞ | ∞ |
 |  |  |  |  |  |  |
 | NF-AUT-01 | De Sign-Up Tool gebruikt SSO | Must | ∞ | ∞ | ∞ |
 | NF-AUT-02 | Ondersteuning van RBAC | Must | ∞ | ∞ | ∞ |
@@ -609,4 +610,4 @@ De functionele requirements beschrijven de workflow van het proces, terwijl de n
 
 De prioritering bepaalt de scope voor de eerste implementatie. De Must-haves vormen de basis van wat gerealiseerd moet worden. Aan de Should- en Could-haves kan worden gewerkt als de tijd en technische haalbaarheid dit toelaten. De Won't-haves worden in deze ronde niet gerealiseerd, maar wel gedocumenteerd voor de toekomst. 
 
-Deze requirements vormen de criteria waaraan mogelijke oplossingen worden getoetst. In de volgende hoofdstukken evalueren we de mogelijke oplossingen.  
+De algemene functionele en niet-functionele requirements vormen de criteria voor het vergelijken van de alternatieven. De maatwerkspecifieke requirements en productievoorwaarden blijven van toepassing waar relevant, maar worden afzonderlijk van de MCA behandeld.
