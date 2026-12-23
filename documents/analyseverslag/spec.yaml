@@ -84,6 +84,11 @@ diagrams:
     source: assets/diagrams/mendelow_matrix.mmd
     output: assets/generated/mendelow_matrix.png
     format: png
+  - id: mca-scorebereik
+    type: matplotlib
+    source: assets/diagrams/mca_scorebereik.py
+    output: assets/generated/mca_scorebereik.png
+    format: png
 
 output:
   directory: output

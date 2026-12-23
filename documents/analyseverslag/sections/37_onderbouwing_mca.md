@@ -1,4 +1,4 @@
-# Onderbouwing Multi-Criteria Analyse
+# Onderbouwing Multi-Criteria Analyse {#sec:mca}
 
 Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelingscriterium worden de drie alternatieven beoordeeld, waarbij de score, onderbouwing en gebruikte bronnen worden weergegeven. De beoordelingsmethode is beschreven in hoofdstuk 8.
 

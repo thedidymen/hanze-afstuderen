@@ -93,17 +93,61 @@ De berekening van de onder- en bovengrens geldt uitsluitend voor de Should- en C
 
 ## Beoordeling van de oplossingen
 
-### Verantwoording van de beoordeling
+De drie oplossingen zijn afzonderlijk beoordeeld aan de hand van de criteria. Per criterium zijn de beoordelingsscore, onderbouwing en gebruikte bronnen vastgelegd in de @sec:mca. Wanneer functionaliteit niet volledig kon worden geverifieerd, zijn de resterende onzekerheden gedocumenteerd.
 
-#### Academy Attendance
+### Academy Attendance
 
-#### RegisterBlast
+Voor de beoordeling van Academy Attendance is gebruikgemaakt van productdocumentatie, demonstraties en een interview (zie @sec:aa) met de functioneel beheerder van Academy Attendance bij de Hanze. De beoordeling richt zich op de mate waarin de beschikbare functionaliteit de beoogde workflow ondersteunt, inclusief afhankelijkheden van aanvullende systemen en modules.
+
+### RegisterBlast
+
+Voor de beoordeling van RegisterBlast is gebruikgemaakt van productdocumentatie en gebruikershandleidingen van onderwijsinstellingen die het product gebruiken. Deze bronnen geven inzicht in de beschikbare functionaliteit en het praktische gebruik van de applicatie. Verschillen in configuratie tussen onderwijsinstellingen maken het onzeker of dezelfde functionaliteit binnen de Hanze beschikbaar zal zijn.
+
+### Maatwerk
+
+De maatwerkoplossing is beoordeeld op basis van de technische haalbaarheid van het realiseren van de requirements. Deze beoordeling is onderbouwd met technische documentatie en informatie over de bestaande Hanzeomgeving. Voor requirements die afhankelijk zijn van nog niet bevestigde integraties of organisatorische afspraken blijft onzekerheid bestaan.
 
 ## Resultaten van MCA
 
+### Must-requirements
+
+Tabel @tbl:mca-must-results geeft de beoordeling van de 25 `Must`-criteria weer. De resultaten maken onderscheid tussen volledige ondersteuning, gedeeltelijk geverifieerde ondersteuning en criteria waarvoor onvoldoende bewijs beschikbaar is.
+
+| Oplossing          | 3  | 2–3 | 1–3 | ? | Totaal |
+|--------------------|---:|----:|----:|--:|-------:|
+| Maatwerk           | 25 | 0   | 0   | 0 | 25     |
+| Academy Attendance | 14 | 6   | 2   | 3 | 25     |
+| RegisterBlast      | 11 | 5   | 5   | 4 | 25     |
+
+: Beoordeling van de Must-criteria {#tbl:mca-must-results}
+
+De beoordeling laat zien dat alle `Must`-criteria technisch haalbaar zijn voor de maatwerkoplossing. Voor Academy Attendance en RegisterBlast is bij respectievelijk 11 en 14 criteria nog geen volledige ondersteuning aangetoond.
+
+Van geen van de alternatieven is aangetoond dat deze niet aan een `Must`-criterium kunnen voldoen. Door de resterende onzekerheden kan echter nog niet worden vastgesteld of Academy Attendance en RegisterBlast aan alle `Must`-criteria voldoen.
+
+### Gewogen beoordeling
+
+De gewogen beoordeling bestaat uit 13 `Should`- en zeven `Could`-criteria, met een gezamenlijk gewicht van 305. Op basis van de beoordelingsschaal bedraagt de maximaal haalbare gewogen score 915 punten. Tabel @tbl:mca-weighted-results geeft de onder- en bovengrens voor iedere oplossing weer. @fig:mca-scorebereik geeft de bandbreedtes van de gewogen scores per oplossing grafisch weer.
+
+![Bandbreedtes van de gewogen MCA-scores](assets/generated/mca_scorebereik.png){#fig:mca-scorebereik width=95%}
+
+| Oplossing          | Ondergrens (punten) | Bovengrens (punten) | Ondergrens (%) | Bovengrens (%) |
+|--------------------|--------------------:|--------------------:|---------------:|---------------:|
+| Maatwerk           | 835                 | 915                 | 91,3           | 100,0          |
+| Academy Attendance | 433                 | 875                 | 47,3           | 95,6           |
+| RegisterBlast      | 517                 | 875                 | 56,5           | 95,6           |
+
+: Resultaten van de gewogen MCA {#tbl:mca-weighted-results}
+
+De maatwerkoplossing heeft de hoogste onder- en bovengrens. De bandbreedtes van de scores overlappen echter, waardoor de gewogen beoordeling op zichzelf geen definitieve rangschikking oplevert. De bredere bandbreedtes van Academy Attendance en RegisterBlast weerspiegelen de resterende onzekerheden in de beoordeling.
+
 ## Gevoeligheidsanalyse
 
+
+
 ## Praktische en organisatorische afwegingen
+
+
 
 ## Conclusie
 
