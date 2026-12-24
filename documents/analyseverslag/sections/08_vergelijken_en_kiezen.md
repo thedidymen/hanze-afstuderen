@@ -227,19 +227,38 @@ Bij de verdere vergelijking spelen ook de praktische en organisatorische gevolge
 
 ## Praktische en organisatorische afwegingen
 
-
+De MCA geeft inzicht tot in hoe verre de oplossingen matchen op de requirements. Echter geeft het matchen op de requirements niet noodzakelijk weer of de beschikbare functionaliteit ook de beoogde workflow ondersteunt als geheel. De vergelijking tussen de oplossingen reflecteerd daarom ook op de praktische en organisatorische implicaties voor elk van de oplossingen.
 
 ### Workflow en integratie
 
+Academy Attendance wordt mometeel al gebruikt binnen de Hanze voor aanwezigheid registraties. Dit geeft een bestaande organistorische en technische basis. Echter is de registratie module momenteel niet in gebruik en heeft de Hanze niet een active Brightspace integratie ten tijde van het interview (see @sec:AA). De leverancier beschrijft een assessment workflow waarin EduTasQ een schema genereert en deze overzet naar Academy Attendance. Momenteel is het onduidelijk of Academy Attendance onafhankelijk tijdslots kan genereren zonder EduTasQ [@aaAssessmentPlanning; @edutasqAssessmentPlanning].
 
+De onderzochte workflows van RegisterBlast zijn primaire georganiseerd rond examinatie en tentamenlocaties. Capaciteit, beschikbaarheid en examinatie toestemming zijn gedeeltelijk gemanaged op locatie niveau in plaats van individueel assessment level [@rbUCSDInstructor; @rbMississippiProcurement; @rbUNLVFaculty].
+Het blijft onduidelijk of medewerkers onafhankelijk tijdslots kunnen genereren, capaciteit en pauze kunnen configureren en bestaande assessment planning kunnen aanpassen. 
+Deze verschillen doen de vraag rijzen of RegisterBlast de bedoelde workflow kan maken, zonder extra administratie of aan passen van het process. 
+
+De maatwerkoplossing kan specifiek rond de beoogde registratieworkflow worden ontworpen. Dit vermindert de noodzaak om het onderwijsproces aan te passen aan een bestaand product. Daar staat tegenover dat de Hanze de vereiste functionaliteit en Brightspace-integratie nog moet ontwikkelen en valideren. Daarnaast brengt maatwerk aanvullende verantwoordelijkheden met zich mee op het gebied van eigenaarschap, technisch onderhoud en doorontwikkeling.
 
 ### Implementatie, beheer en kosten
 
+Bij beide bestaande producten verzorgt de leverancier het technische onderhoud en de productontwikkeling. Academy Attendance heeft daarnaast als voordeel dat de Hanze het product al afneemt. De implementatie van aanvullende modules en integraties vereist echter nog configuratie, testen en organisatorische afstemming.
 
+De maatwerkoplossing vereist in eerste instantie softwareontwikkeling, met daaraan gekoppeld hosting, technisch onderhoud en doorontwikkeling. De Hanze heeft de verantwoordelijkheden voor deze activiteiten nog niet vastgesteld.
+
+Betrouwbare kostenramingen voor de drie alternatieven zijn niet beschikbaar. Een financiële vergelijking vereist informatie over licenties, implementatie, infrastructuur, ontwikkeling en onderhoudskosten op lange termijn. Het huidige onderzoek kan daarom niet vaststellen welke oplossing financieel de voorkeur heeft.
 
 ### Organisatorische kaders
 
+Het architectuurkader van de Hanze geeft de voorkeur aan SaaS-oplossingen. De Hanze moet afwijkingen van deze voorkeur per implementatie beoordelen en onderbouwen [@hanze2026applicatiekader, pp. 5-6].
 
+Voor deze opdracht bestaat echter ook de expliciete wens om, naast het oplossen van het huidige vraagstuk, de mogelijkheden van interne softwareontwikkeling binnen de Hanze te onderzoeken en de bijbehorende beperkingen en uitdagingen in kaart te brengen (@sec:bsit).
+
+Een maatwerkoplossing moet daarom voldoende meerwaarde bieden ten opzichte van de bestaande producten om de aanvullende ontwikkel- en beheerinspanningen te rechtvaardigen.
+
+Voordat een oplossing kan worden gedeployt in productie, moet er worden voldaan aan een aantal productie voorwaarden. Hieronder vallen o.a. een privacyquickscan, verwerkingsovereenkomst indien van toepassing, eigenaarschap en onderhoud en documentatie van technische besluiten. Het assesment van deze punten is te vinden in @sec:mca.
 
 ## Conclusie
 
+De vergelijking laat zien dat de maatwerkoplossing technisch haalbaar is en de hoogste ondergrens in de MCA behaalt. Academy Attendance en RegisterBlast blijven potentiële alternatieven, maar hun geschiktheid hangt af van de verificatie van de resterende `Must`-criteria en de mate waarin zij de beoogde workflow ondersteunen.
+
+Bij de selectie van een oplossing spelen ook de implementatie-inspanning, het onderhoud op lange termijn, de financiële gevolgen en de organisatorische doelstellingen van de Hanze een rol.
