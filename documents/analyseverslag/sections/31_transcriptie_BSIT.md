@@ -1,4 +1,4 @@
-# Transcriptie interview – BS&IT {sec:bsit}
+# Transcriptie interview – BS&IT {#sec:bsit}
 
 ## Transcriptieproces
 
