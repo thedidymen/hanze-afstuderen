@@ -500,9 +500,9 @@ De categorie Must bevat de requirements die essentieel zijn voor het project. Zo
 
 : Criteria-tabel {#tbl:criteria}
 
-De MoSCoW-methode is handig om onderscheid te maken tussen de hoofdcategorieën, maar biedt geen houvast voor een verdere verdeling. Daarom krijgen requirements een score. Deze score is het product van het belang en de noodzaak van een requirement. Beide worden zo goed mogelijk ingeschat op een schaal van 1 tot 5, zie tabel @tbl:criteria.
+De MoSCoW-methode is handig om onderscheid te maken tussen de hoofdcategorieën, maar biedt geen houvast voor een verdere verdeling. Daarom krijgen requirements een score. Deze score is het product van het belang en de noodzaak van een requirement. Beide worden zo goed mogelijk ingeschat op een schaal van 1 tot 5, zie @tbl:criteria.
 
-De numerieke prioriteit volgt uit de onderstaande functie:  
+De numerieke prioriteit volgt uit de functie @eq:req-prioriteit.
 
 $$
 Priority(r)=
@@ -510,7 +510,7 @@ Priority(r)=
 \infty, & \text{if } r \text{ is a Must Have}\\
 Importance(r)\times Necessity(r), & \text{otherwise}
 \end{cases}
-$$  
+$$  {#eq:req-prioriteit}
 
 waarbij $P$ de prioriteit, $I$ het belang en $N$ de noodzaak van requirement $r$ voorstellen.
 
@@ -520,7 +520,7 @@ De prioriteitsscore wordt berekend voor de categorieën buiten Must. Aan de Must
 
 Voor de Must-have-requirements is het oneindigheidssymbool (∞) gebruikt. Aan elke Must-have moet worden voldaan om tot een oplossing te komen. Er is dus geen onderling verschil in het belang van deze requirements. 
 
-De andere requirements zijn primair ingedeeld in hoofdcategorieën, met de prioriteitsscore als verdere verdeling. Hoewel is geprobeerd een zo objectief mogelijke lijst op te stellen, blijft de uiteindelijke score subjectief. In tabel @tbl:moscowpriority wordt de relatie tussen de MoSCoW-categorieën en de prioriteitsscore weergegeven. 
+De andere requirements zijn primair ingedeeld in hoofdcategorieën, met de prioriteitsscore als verdere verdeling. Hoewel is geprobeerd een zo objectief mogelijke lijst op te stellen, blijft de uiteindelijke score subjectief. In @tbl:moscowpriority wordt de relatie tussen de MoSCoW-categorieën en de prioriteitsscore weergegeven. 
 
 | MoSCoW-value | Priority-score |
 |---|---|

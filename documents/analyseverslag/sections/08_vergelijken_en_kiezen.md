@@ -111,7 +111,7 @@ De maatwerkoplossing is beoordeeld op basis van de technische haalbaarheid van h
 
 ### Must-requirements
 
-Tabel @tbl:mca-must-results geeft de beoordeling van de 25 `Must`-criteria weer. De resultaten maken onderscheid tussen volledige ondersteuning, gedeeltelijk geverifieerde ondersteuning en criteria waarvoor onvoldoende bewijs beschikbaar is.
+@tbl:mca-must-results geeft de beoordeling van de 25 `Must`-criteria weer. De resultaten maken onderscheid tussen volledige ondersteuning, gedeeltelijk geverifieerde ondersteuning en criteria waarvoor onvoldoende bewijs beschikbaar is.
 
 | Oplossing          | 3  | 2–3 | 1–3 | ? | Totaal |
 |--------------------|---:|----:|----:|--:|-------:|
@@ -127,7 +127,7 @@ Van geen van de alternatieven is aangetoond dat deze niet aan een `Must`-criteri
 
 ### Gewogen beoordeling
 
-De gewogen beoordeling bestaat uit 13 `Should`- en zeven `Could`-criteria, met een gezamenlijk gewicht van 305. Op basis van de beoordelingsschaal bedraagt de maximaal haalbare gewogen score 915 punten. Tabel @tbl:mca-weighted-results geeft de onder- en bovengrens voor iedere oplossing weer. @fig:mca-scorebereik geeft de bandbreedtes van de gewogen scores per oplossing grafisch weer.
+De gewogen beoordeling bestaat uit 13 `Should`- en zeven `Could`-criteria, met een gezamenlijk gewicht van 305. Op basis van de beoordelingsschaal bedraagt de maximaal haalbare gewogen score 915 punten. @tbl:mca-weighted-results geeft de onder- en bovengrens voor iedere oplossing weer. @fig:mca-scorebereik geeft de bandbreedtes van de gewogen scores per oplossing grafisch weer.
 
 ![Bandbreedtes van de gewogen MCA-scores](assets/generated/mca_scorebereik.png){#fig:mca-scorebereik width=95%}
 
@@ -139,13 +139,105 @@ De gewogen beoordeling bestaat uit 13 `Should`- en zeven `Could`-criteria, met e
 
 : Resultaten van de gewogen MCA {#tbl:mca-weighted-results}
 
+De bovengrens van beide Saas producten is gelimiteerd tot 875 punten door NF-MA-07, deze requirement gaat over onafhankelijke modificatie en verder ontwikkeling. Beide producten hebben een score 1 punt voor dit criteria, dit resulteerd in een reductie van 40 punten van de maximum score. 
+
 De maatwerkoplossing heeft de hoogste onder- en bovengrens. De bandbreedtes van de scores overlappen echter, waardoor de gewogen beoordeling op zichzelf geen definitieve rangschikking oplevert. De bredere bandbreedtes van Academy Attendance en RegisterBlast weerspiegelen de resterende onzekerheden in de beoordeling.
 
 ## Gevoeligheidsanalyse
 
+De gevoeligheidsanalyse onderzoekt in hoeverre de resterende onzekerheden en de gekozen gewichten de resultaten van de MCA beïnvloeden en of veranderingen in deze factoren de positie van de oplossingen veranderen.
 
+### Gevoeligheid voor onzekerheden
+
+De bandbreedtes van de scores van de oplossingen overlappen. Om de invloed van de resterende onzekerheden vast te stellen, gebruikt de analyse de ondergrens van de maatwerkoplossing als referentie. @tbl:mca-sensitivity-uncertainty laat zien hoeveel aanvullende punten Academy Attendance en RegisterBlast nodig hebben om deze ondergrens van 835 punten te evenaren.
+
+| Oplossing | Ondergrens | Bovengrens | Benodigde aanvullende punten | Benodigd deel van onzekere punten |
+|---|---:|---:|---:|---:|
+| Academy Attendance | 433 | 875 | 402 | 91,0% |
+| RegisterBlast | 517 | 875 | 318 | 88,8% |
+
+: Benodigde aanvullende punten om de ondergrens van maatwerk te evenaren {#tbl:mca-sensitivity-uncertainty}
+
+Academy Attendance moet 91,0% en RegisterBlast 88,8% van de resterende mogelijke punten behalen om de ondergrens van de maatwerkoplossing te evenaren. Beide oplossingen moeten dus vrijwel alle resterende mogelijke punten behalen.
+
+Ook de beoordeling van de maatwerkoplossing bevat onzekerheden. @tbl:mca-sensitivity-custom geeft de criteria weer die bijdragen aan de bandbreedte van de score.
+
+| ID | Criterium | Score | Gewicht | Extra punten |
+|---|---|---:|---:|---:|
+| FN-DRO-07 | Studenten handmatig registreren | 2–3 | 16 | 16 |
+| FN-CON-05 | Evenementen beperken tot groepen of selecties | 1–3 | 12 | 24 |
+| NF-MA-07 | Interne ontwikkelbaarheid en doorontwikkeling | 1–3 | 20 | 40 |
+| | **Totaal** | | | **80** |
+
+: Onzekerheden in de gewogen beoordeling van maatwerk {#tbl:mca-sensitivity-custom column-widths="18,43,10,13,16"}
+
+De bovengrens van beide SaaS-oplossingen bedraagt 875 punten doordat beide een score van 1 hebben gekregen voor NF-MA-07. Bij een gewicht van 20 resulteert dit in een verschil van 40 punten ten opzichte van de maximaal haalbare score van 915 punten. Zodra de maatwerkoplossing minimaal 40 aanvullende punten behaalt, kunnen beide SaaS-oplossingen binnen de huidige beoordeling en weging geen hogere score behalen.
+
+Omdat NF-MA-07 het enige criterium is dat de bovengrens van beide SaaS-oplossingen beperkt, onderzoekt de analyse ook een scenario waarin dit criterium buiten beschouwing blijft. Het maximaal haalbare puntenaantal bedraagt in dit scenario 855 punten. @tbl:mca-sensitivity-ma07 geeft de resultaten weer.
+
+| Oplossing | Oorspronkelijke score | Score zonder NF-MA-07 |
+|---|---:|---:|
+| Maatwerk | 91,3–100% | 95,3–100% |
+| Academy Attendance | 47,3–95,6% | 48,3–100% |
+| RegisterBlast | 56,5–95,6% | 58,1–100% |
+
+: Gevoeligheid van de MCA-resultaten voor NF-MA-07 {#tbl:mca-sensitivity-ma07}
+
+In dit scenario hebben alle drie de oplossingen een bovengrens van 100%. Het verschil tussen de oorspronkelijke bovengrenzen is daarmee volledig toe te schrijven aan NF-MA-07. De maatwerkoplossing behoudt echter ook zonder dit criterium de hoogste ondergrens.
+
+### Gevoeligheid voor gewichten
+
+De oorspronkelijke gewichten van de criteria zijn gebaseerd op het ingeschatte belang en de noodzaak van ieder requirement. Omdat dit subjectieve inschattingen zijn, onderzoekt de analyse twee alternatieve wegingsscenario's om de invloed hiervan op de resultaten vast te stellen.
+
+- Gelijke gewichten: alle gewogen criteria krijgen een gewicht van 1. Dit neemt de verschillen tussen de oorspronkelijke prioriteitsscores weg en maakt inzichtelijk welke invloed deze verschillen hebben op de resultaten.
+- Zwaardere `Should`-criteria: de oorspronkelijke gewichten van de `Should`-criteria verdubbelen, terwijl de gewichten van de `Could`-criteria gelijk blijven. Dit scenario onderzoekt het effect van een groter gewicht voor requirements met een hogere prioriteit.
+
+In beide scenario's veranderen alleen de gewichten van de criteria. De beoordelingsscores blijven ongewijzigd. Hierdoor kan de analyse de invloed van de gewichten afzonderlijk onderzoeken.  @tbl:mca-sensitivity-weights geeft de resultaten weer.
+
+| | Oorspronkelijk | Gelijk | Should × 2 |
+|---|---:|---:|---:|
+| **Totaalgewicht** | 305 | 20 | 533 |
+| **Max. punten** | 915 | 60 | 1599 |
+| Maatwerk (punten) | 835–915 | 55–60 | 1463–1599 |
+| Maatwerk (%) | 91,3–100% | 91,7–100% | 91,5–100% |
+| Academy Attendance (punten) | 433–875 | 28–58 | 773–1519 |
+| Academy Attendance (%) | 47,3–95,6% | 46,7–96,7% | 48,3–95,0% |
+| RegisterBlast (punten) | 517–875 | 35–58 | 893–1519 |
+| RegisterBlast (%) | 56,5–95,6% | 58,3–96,7% | 55,8–95,0% |
+
+: MCA-resultaten per wegingsscenario {#tbl:mca-sensitivity-weights column-widths="40,20,20,20"}
+
+De alternatieve wegingsscenario's leiden tot kleine veranderingen in de bandbreedtes van de scores. Geen enkele onder- of bovengrens verandert met meer dan 1,9 procentpunt. De maatwerkoplossing behoudt in beide scenario's de hoogste onder- en bovengrens.
+
+### Invloed van openstaande Must-criteria
+
+Veranderingen in de weging van de `Should`- en `Could`-criteria hebben geen invloed op de beoordeling van de `Must`-criteria. Deze blijven harde voorwaarden voor het bepalen van de geschiktheid van een oplossing.
+
+Voor Academy Attendance en RegisterBlast bestaan nog onzekerheden over verschillende `Must`-criteria. Deze hebben onder andere betrekking op het aanmaken en beheren van tijdslots, deelnemersoverzichten, dataminimalisatie, autorisatie en gelijktijdige registraties.
+
+Een hogere gewogen score kan niet compenseren voor een `Must`-criterium waaraan een oplossing niet voldoet. De verificatie van deze criteria heeft daarom voorrang op de verificatie van de gewogen criteria.
+
+### Conclusie gevoeligheidsanalyse
+
+De maatwerkoplossing behoudt in alle onderzochte scenario's de hoogste ondergrens. Hoewel dit de maatwerkoplossing een sterke positie geeft, verhindert de overlap tussen de bandbreedtes een definitieve rangschikking van de oplossingen.
+
+De beperkte invloed van de onderzochte wegingsscenario's laat zien dat de resultaten niet sterk afhankelijk zijn van de oorspronkelijke prioriteitsscores. Dit valideert echter niet de requirements of hun prioritering. De resterende onzekerheden in de beoordeling van de individuele criteria hebben een grotere invloed op de resultaten. Vervolgonderzoek kan zich daarom beter richten op het verifiëren van functionaliteit dan op het verder verfijnen van de gewichten.
+
+Bij de verdere vergelijking spelen ook de praktische en organisatorische gevolgen van iedere oplossing een rol. Daarnaast blijft het onderscheid tussen de technische haalbaarheid van maatwerk en de beschikbare functionaliteit van bestaande producten van belang.
 
 ## Praktische en organisatorische afwegingen
+
+
+
+### Workflow en integratie
+
+
+
+### Implementatie, beheer en kosten
+
+
+
+### Organisatorische kaders
 
 
 

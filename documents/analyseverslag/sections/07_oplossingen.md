@@ -88,7 +88,7 @@ In de onderstaande @tbl:initial-solution-screening geeft een + voldoende bewijs 
 | ConexED | ? | ? | ? | ? | ? | ? | ? |
 | Academy Attendance | ? | + | + | + | ? | + | ? |
 | RegisterBlast | ? | ? | + | + | ? | + | ? |
-| Maatwerkoplossing | +* | +* | +* | +* | +* | +* | +* |
+| Maatwerkoplossing* | + | + | + | + | + | + | + |
 
 : Initiële screening van overwogen oplossingen tegen gegroepeerde Must-requirements {#tbl:initial-solution-screening column-widths="25,10,10,10,10,10,10,10"}
 
