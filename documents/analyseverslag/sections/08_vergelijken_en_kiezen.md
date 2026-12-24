@@ -251,7 +251,7 @@ Betrouwbare kostenramingen voor de drie alternatieven zijn niet beschikbaar. Een
 
 Het architectuurkader van de Hanze geeft de voorkeur aan SaaS-oplossingen. De Hanze moet afwijkingen van deze voorkeur per implementatie beoordelen en onderbouwen [@hanze2026applicatiekader, pp. 5-6].
 
-Voor deze opdracht bestaat echter ook de expliciete wens om, naast het oplossen van het huidige vraagstuk, de mogelijkheden van interne softwareontwikkeling binnen de Hanze te onderzoeken en de bijbehorende beperkingen en uitdagingen in kaart te brengen (@sec:bsit).
+Vanuit BS&IT bestaat daarnaast belangstelling voor de mogelijkheden van interne softwareontwikkeling binnen de Hanze. Dit vormt een aanvullende organisatorische afweging bij de oplossingskeuze, maar is geen afzonderlijke doelstelling van deze afstudeeropdracht (@sec:bsit).
 
 Een maatwerkoplossing moet daarom voldoende meerwaarde bieden ten opzichte van de bestaande producten om de aanvullende ontwikkel- en beheerinspanningen te rechtvaardigen.
 

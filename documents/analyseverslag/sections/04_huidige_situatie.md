@@ -32,7 +32,7 @@ De belangrijkste problemen zijn:
 - Privacy 
 - Beperkte herbruikbaarheid 
 
-Deze problemen maken het proces tijdrovend. Het personeel maakt momenteel creatief gebruik van de beschikbare tools, maar dit kost extra tijd en risico.  
+De organisatie van assessmentregistraties is een repeterende taak binnen het onderwijsproces. De huidige workaround creëert herhalend administratief werk voor regisseurs en docenten. Medewerkers maken handmatig registratiemogelijkheden aan en inspecteren losse groepen binnen Brightspace om tot een overzicht te komen. Dit limiteert de werkbaarheid van het registratieproces en introduceert onnodige privacyrisico's. Het bedrijfsprobleem is dus niet de afwezigheid van de registratiefunctionaliteit, maar de extra effort en gelimiteerde controle over het proces.
 
 ## Praktische beperkingen
 
