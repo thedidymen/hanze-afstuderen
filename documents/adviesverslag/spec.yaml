@@ -40,7 +40,7 @@ metadata:
 document:
   input_root: sections
   front_matter:
-    - file: 00_voorwoord.md
+    - file: 00_begrippen.md
     - file: 01_samenvatting.md
     - generated: toc
       title: Inhoudsopgave
@@ -48,12 +48,11 @@ document:
       listed: false
   main_matter:
     - 03_inleiding.md
-    - 04_requirements.md
-    - 05_oplossingen.md
-    - 10_conclusie_en_aanbevelingen.md
+    - 04_resultaten.md
+    - 05_aanbevelingen.md
+    - 06_implementatie.md
+    - 10_conclusie.md
   back_matter: []
-  appendices:
-    - 30_bijlage_a_interviewleidraad.md
   bibliography:
     enabled: true
     title: Literatuurlijst
