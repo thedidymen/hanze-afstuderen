@@ -1,14 +1,14 @@
 # Resultaten van de analyse
 
-Dit hoofdstuk geeft een samenvatting van de resultaten van het onderzoek die relevant zijn voor de selectie van een oplossing. 
+Dit hoofdstuk geeft een samenvatting van de resultaten van het onderzoek die relevant zijn voor de selectie van een oplossing [@vanderzande2026analyse]. 
 
 ## Behoefte en beoogde meerwaarde
 
-De analyse laat zien dat het probleem verder dan studenten voorzien van een registratie optie. De opleiding verpleegkunde verlangt ondersteuning van het hele registratieproces, inclusief de creatie en beheer van de tijdslots, studentregistraties en deelnemer overzichten. 
+De analyse laat zien dat het probleem verder gaat dan het aanbieden van een registratiemogelijkheid aan studenten. De opleiding Verpleegkunde heeft behoefte aan ondersteuning van het volledige registratieproces, inclusief het aanmaken en beheren van tijdslots, studentenregistraties en deelnemersoverzichten.
 
-Een geschikte oplossing is de verwachting dat het administratief werk vermindert, verbeterde flexibliteit en meer controle geeft over het registratie proces en beschikbare tijdslots. Integratie met Brightspace geeft studenten en medewerkers toegang to de registratie functionaliteit vanuit hun bestaande Learning Management System (LMS). 
+Een geschikte oplossing moet het administratieve werk verminderen, de flexibiliteit verbeteren en meer inzicht en controle bieden over het registratieproces en de beschikbare tijdslots. Integratie met Brightspace biedt studenten en medewerkers toegang tot de registratiefunctionaliteit vanuit hun bestaande Learning Management System (LMS).
 
-Hoewel de requirements richten op een breder gebruik binnen de Hanze, is hun toepasbaarheid voor andere opleidingen nog niet gevalideerd. 
+Hoewel de requirements gericht zijn op breder gebruik binnen de Hanze, is de toepasbaarheid ervan bij andere opleidingen nog niet gevalideerd.
 
 ## Evaluatie van de alternatieven
 
@@ -38,4 +38,12 @@ Naast de resultaten van de MCA speelt de mate waarin de oplossingen de beoogde w
 
 ## Praktische en organisatorische overwegingen
 
+Het architectuurkader van de Hanze geeft de voorkeur aan oplossingen op basis van Software as a Service (SaaS). Afwijkingen van deze voorkeur moeten worden onderbouwd [@hanze2026applicatiekader, pp. 5-6]. Tegelijkertijd onderzoekt Business Support & IT (BS&IT) de mogelijkheden en organisatorische voorwaarden voor interne softwareontwikkeling binnen de Hanze. De Sign-Up Tool biedt een praktische usecase voor dit onderzoek [@vanderzande2026analyse]. Dit vormt een organisatorische afweging, maar is geen afzonderlijke doelstelling van dit afstudeerproject.
 
+Academy Attendance is momenteel binnen de Hanze in gebruik voor aanwezigheidsregistratie. Dit biedt een bestaande organisatorische en technische basis. De registratiefunctionaliteit en de integratie met Brightspace vereisen echter verder onderzoek.
+
+Bij Academy Attendance en RegisterBlast ligt het technisch onderhoud bij de leverancier. De Hanze blijft verantwoordelijk voor onder andere het functioneel beheer en de integratie met de bestaande digitale omgeving.
+
+Een maatwerkoplossing biedt meer controle over de functionaliteit en de verdere ontwikkeling van de oplossing. De verantwoordelijkheden voor ontwikkeling, eigenaarschap en onderhoud zijn echter nog niet vastgesteld.
+
+Betrouwbare inschattingen van de implementatiekosten en de onderhoudskosten op lange termijn zijn voor de drie oplossingen niet beschikbaar. Het huidige onderzoek kan daarom niet vaststellen welke oplossing financieel de voorkeur heeft.

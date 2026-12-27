@@ -2,7 +2,7 @@
 
 ## Begrippen {.unnumbered}
 
-| Begrip | Betekenis in dit ontwerp |
+| Begrip | Betekenis |
 |---|---|
 | Brightspace-course | Cursusomgeving in Brightspace van waaruit studenten en medewerkers de Sign-Up Tool openen. |
 | Coursecontext | De cursuscontext die Brightspace via de gevalideerde LTI-launch meegeeft en die de tool gebruikt voor toegang tot evenementen. |
@@ -19,7 +19,7 @@
 \newpage
 ## Afkortingen {.unnumbered}
 
-| Afkorting | Volledige benaming |
+| Afkorting | Volledige benaming en betekenis |
 |---|---|
 | AC | Acceptatiecriterium (prefix van acceptatiecriteria zoals `AC-01`). |
 | API | Application Programming Interface. |

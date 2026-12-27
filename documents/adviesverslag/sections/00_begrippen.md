@@ -1,2 +1,0 @@
-# Begrippen en afkortingen {.unnumbered}
-

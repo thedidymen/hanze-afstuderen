@@ -1,3 +1,0 @@
-# Samenvatting {.unnumbered}
-
-samenvatting

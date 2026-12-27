@@ -40,8 +40,8 @@ metadata:
 document:
   input_root: sections
   front_matter:
-    - file: 00_begrippen.md
-    - file: 01_samenvatting.md
+    - file: 00_samenvatting.md
+    - file: 01_begrippen.md
     - generated: toc
       title: Inhoudsopgave
       numbered: false
