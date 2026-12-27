@@ -2,11 +2,11 @@
 
 ## Transcriptieproces
 
-Voor het uitwerken van de interviews is gebruikgemaakt van een Python-script dat automatisch spraak omzet naar tekst. Hierbij is het audiobestand ingelezen met de Python-library `speech_recognition`. Vervolgens is via de Google Speech Recognition API een Nederlandse transcriptie (`nl-NL`) gegenereerd.
+Voor het uitwerken van het interview is gebruikgemaakt van een Python-script dat automatisch spraak omzet naar tekst. Het script leest het audiobestand in met de Python-library `speech_recognition` en genereert via de Google Speech Recognition API een Nederlandse transcriptie (`nl-NL`).
 
-De gegenereerde tekst is daarna opgeslagen in een tekstbestand en handmatig gecontroleerd en waar nodig gecorrigeerd op fouten in interpunctie, naamgeving en herkenning van gesproken woorden. 
+De transcriptie is vervolgens handmatig gecontroleerd en waar nodig gecorrigeerd op fouten in interpunctie, naamgeving en herkenning van gesproken woorden.
 
-## Algemene Informatie
+## Algemene informatie
 
 | | |
 |---|---|

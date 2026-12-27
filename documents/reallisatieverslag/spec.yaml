@@ -3,6 +3,7 @@ project:
   template: ../../templates/hanze_thesis
 
 metadata:
+  lang: nl-NL
   title: Sign-Up Tool voor de Hanze
   subtitle: Realisatieverslag
   author: Reijer van der Zande
@@ -56,6 +57,7 @@ document:
     enabled: true
     title: Literatuurlijst
     zone: back_matter
+    numbered: false
 
 citations:
   bibliography: ../references.bib

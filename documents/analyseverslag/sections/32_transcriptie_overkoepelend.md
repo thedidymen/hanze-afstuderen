@@ -1,12 +1,12 @@
-# Transcriptie interview – Technische Kaders
+# Transcriptie interview – Technische Kaders {#sec:technische-kaders}
 
 ## Transcriptieproces
 
-Voor het uitwerken van de interviews is gebruikgemaakt van de transcribe tool van teams dat automatisch spraak omzet naar tekst.
+Voor het uitwerken van het interview is gebruikgemaakt van de transcriptiefunctie van Microsoft Teams, die automatisch spraak omzet naar tekst.
 
-De gegenereerde tekst is daarna opgeslagen in een tekstbestand en handmatig gecontroleerd en waar nodig gecorrigeerd op fouten in interpunctie, naamgeving en herkenning van gesproken woorden. 
+De transcriptie is vervolgens handmatig gecontroleerd en waar nodig gecorrigeerd op fouten in interpunctie, naamgeving en herkenning van gesproken woorden.
 
-## Algemene Informatie
+## Algemene informatie
 
 | | |
 |---|---|

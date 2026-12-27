@@ -1,181 +1,194 @@
-# Stakeholders
+# Stakeholders {#sec:stakeholders}
 
 ## Inleiding
 
-Dit hoofdstuk indentificeert de stakeholders binnen het Sign-Up Tool project en hun relevantie tot het onderzoek en ontwerpproces. De analyse is gebaseerd op de opdracht, de huidige situatie en de stakeholder interviews (zie bijlages). Het doel is om tot een zo compleet mogelijk overzicht te komen van de stakeholders. 
+Dit hoofdstuk identificeert de stakeholders van het Sign-Up Tool-project en hun relevantie voor het onderzoek en het ontwerpproces. De analyse is gebaseerd op de oorspronkelijke opdracht, de huidige situatie en de stakeholderinterviews.
 
-De stakeholder analyse evalueert de stakeholders op basis van de invloed op het project en de interesse in uitkomst. Het doel is om niet alleen vast te stellen wie er betrokken zijn, maar ook hoe elke stakeholder kan bijdragen aan het succes van het project. 
+De stakeholderanalyse beoordeelt de stakeholders op basis van hun invloed op het project en hun interesse in de uitkomst. Hiervoor maken we gebruik van de invloed-interessematrix van Mendelow [@mendelow1981; @pmi2021].
 
-De analyse is gebaseerd op de Mendelow's stakeholder matrix [@mendelow1981]. In deze analyse wordt gebruik gemaakt van de Invloed-Interesse matrix [@pmi2021]. Stakeholders met een hoge invloed en een hoge interesse worden continu betrokken bij het proces, terwijl stakeholders met een lage invloed gebruikt worden voor domeinkennis. 
+De Sign-Up Tool raakt verschillende organisatorische lagen. Naast de directe eindgebruikers binnen Verpleegkunde zijn ook businessarchitectuur, platformintegratie, informatiemanagement, privacy en security relevant. Beslissingen zijn daarom niet uitsluitend gebaseerd op de functionele eisen van eindgebruikers. De oplossing moet ook voldoen aan Hanzebrede architectuurprincipes, technische standaarden en organisatorische randvoorwaarden [@hanze2026applicatiekader, pp. 5-6].
 
-De Sign-Up Tool raakt verschillende organisatorische lagen. Naast de directe eindgebruikers binnen Verpleegkunde, raakt de tool ook business architectuur, platform integratie informatie management, privacy, security, etc. Als gevolg hier van kunnen beslissingen niet alleen gebaseerd zijn op de functionele vereisten van de eindgebruikers. De oplossing zal ook moeten voldoen aan Hanze-brede architectuur principes, technisch standarden en organisatorische verantwoordelijkheden [@hanze2026applicatiekader, pp. 5-6]. 
+Het doel van deze analyse is:
 
-Het doel van deze analyse is drievoudig:  
-- identificatie van stakeholders  
-- inzichtelijk krijgen van de verschillende interesses en verantwoordelijkheiden van de stakeholders  
-- vaststellen hoe stakeholders betrokken moeten blijven bij de rest van het project.  
+- Het identificeren van de stakeholders.
+- Het inzichtelijk maken van hun belangen en verantwoordelijkheden.
+- Het vaststellen hoe zij bij het verdere project betrokken moeten worden.
 
-Het resultaat van deze analyse vormt de basis voor de requirement analyse en voor de latere oplossings richting. 
+Het resultaat vormt de basis voor de requirementsanalyse en de vergelijking van mogelijke oplossingen.
 
-## Overzicht Stakeholders 
+## Overzicht stakeholders
 
-De stakeholders (@tbl:stakeholder-overview) zijn geindentificeert op basis van 3 bronnen: de oorspronkelijke opdracht, de huidige situatie en de stakeholder interviews. De directe stakeholders zijn de gebruikers van de Sign-Up Tool. Een tweede groep bestaat uit de organisatorische en technisch stakeholders. De laatste groep bestaat uit betroken/getroffen stakeholders die niet direct geinterviewd zijn. 
+De stakeholders in @tbl:stakeholder-overview zijn geïdentificeerd op basis van de oorspronkelijke opdracht, de huidige situatie en de stakeholderinterviews. Het overzicht omvat directe gebruikers, organisatorische en technische stakeholders en overige belanghebbenden.
 
-| Stakeholders | Rol | Geinterviewd | Relevantie |
+| Stakeholder | Rol | Geïnterviewd | Relevantie |
 |---|---|---|---|
-| regisseur | Bereid voor en coordineerd registratiemomenten | Ja | Business stakeholder en proces eigenaar |
-| Docenten | Gebruikers van registratie overzicht ter voorbereiding en uitvoering assessments | Gedeeltelijk | Directe gebruikers van Sign-Up Tool |
-| Studenten | Gebruikers van de tool | Nee | Eindgebruikers van de Sign-Up Tool |
-| IT instructeur | Begrip van huidige workaround | Ja | Kennis van technisch praktise beperkingen |
-| Collabspace | Development | Ja/Nee | Project supervisie |
-| BS&IT Business architectuur | Stelt achtectuur kaders voor software development vast | Ja | Standaarden, eigenaarschap continuteit |
-| Informatie management | Verbindt Verpleegkunde behoefte aan Hanze-breede informatie | Ja |  |
-| Hanze Integratie Platform | integratie kennis, technisch standarden, onderhoud | Ja | Mogelijke landigsplaats applicatie |
-| Privacy | Advies over persoonsdata | Ja | Essentieel omdat de tool persoonsgegeven verwerkt |
-| Security | Advies over security en risk assessments | Ja | Essentieel voor access control, security design en operationele risico |
-| Brightspace engineers | Advies over LMS mogelijkheden, beperkingen en mogelijke integratie zoals LTI | Ja | De tool wordt gebruikt vanuit Brightspace |
-| Webroom | Geeft informatie over lokalen, datums, tijden en docenten | Nee | Informatie bron van basis data voor de applicatie |
-| School Verpleegkunde | Huidig afnemer van de tool | Gedeeltelijk | Overkoeplende organisatie van initele gebruikers |
-| Andere Schools | Toekomstige afnemers van de tool | Nee | Mogelijk toekomstige doelgroep |
+| Regisseur | Bereidt registratiemomenten voor en coördineert deze | Ja | Belanghebbende bij het registratieproces |
+| Docenten | Gebruiken deelnemersoverzichten bij de voorbereiding en uitvoering van assessments | Gedeeltelijk | Directe gebruikers |
+| Studenten | Registreren zich voor evenementen | Nee | Directe gebruikers |
+| IT-instructeur | Ondersteunt het gebruik van Brightspace | Ja | Kennis van de huidige werkwijze en technische beperkingen |
+| CollabSpace | Projectbegeleiding en softwareontwikkeling | Deelgenomen aan interviews | Haalbaarheid, documentatie en overdraagbaarheid |
+| Businessarchitectuur (BS&IT) | Stelt architectuurkaders vast | Ja | Standaarden, eigenaarschap en continuïteit |
+| Informatiemanagement | Verbindt de behoeften van Verpleegkunde met Hanzebrede behoeften | Ja | Scope en herbruikbaarheid |
+| Cloudengineer | Brengt technische kennis in | Ja | Technische uitvoerbaarheid en infrastructuur |
+| Hanze Integratie Platform (HIP) | Ondersteunt technische integraties | Ja | Integratie en mogelijk technisch beheer |
+| Privacy | Adviseert over de verwerking van persoonsgegevens | Ja | Privacyrequirements |
+| Security | Adviseert over informatiebeveiliging en risico's | Ja | Securityrequirements |
+| Functioneel beheer Brightspace | Adviseert over LMS-functionaliteit en integratiemogelijkheden | Ja | Toegang en integratie vanuit Brightspace |
+| Webroom | Levert planningsgegevens | Nee | Informatiebron voor het registratieproces |
+| Opleiding Verpleegkunde | Beoogde afnemer | Gedeeltelijk | Organisatorische context van de initiële gebruikers |
+| Andere opleidingen | Mogelijke toekomstige afnemers | Nee | Mogelijke toekomstige gebruikersgroepen |
 
-: Stakeholder overview for the Sign-Up Tool project {#tbl:stakeholder-overview}
+: Overzicht van stakeholders van het Sign-Up Tool-project {#tbl:stakeholder-overview}
 
-## Geinterviewde stakeholders
+## Geïnterviewde stakeholders
 
-### regisseur Verpleegkunde / Mirjam Veenstra
+### Regisseur Verpleegkunde / Mirjam Veenstra
 
-De regisseur van verpleegkunde is de primare business stakeholder. Binnen het huidige proces, vertaald de regisseur de beschikbare planning in registratiemomenten en bereid deze voor in Brightspace. Vanuit het interview wordt duidelijk dat deze rol graag een gebruiksvriendelijker en meer herbruikbare proces wil, bijvoorkeur waar de regisseur niet of zo min mogelijk afhankelijke is van externe partijen. 
+De regisseur van Verpleegkunde is een primaire stakeholder. Binnen het huidige proces vertaalt de regisseur de beschikbare planning naar registratiemomenten en bereidt deze voor in Brightspace.
 
-Deze stakeholder heeft veel praktische invloed op de de requirements, omdat de tool de manier van voorbereiden van de assessments ondersteunt. 
+Uit het interview (zie @sec:verpleegkunde) blijkt dat de regisseur behoefte heeft aan een gebruiksvriendelijker en beter herbruikbaar proces, waarbij zo min mogelijk afhankelijkheid van externe partijen bestaat.
+
+Deze stakeholder heeft veel invloed op de functionele requirements, omdat de tool de voorbereiding van assessments ondersteunt.
 
 ### Docenten Verpleegkunde / Mirjam Veenstra
 
-De docenten zijn directe gebruikers van de tool. Ze moeten zien welke studenten geregistreerd zijn voor een assessment, ook is er behoefte aan een overview van alle assessments binnen vak/module. Docenten beijken momenteel de afzonderlijke groepen binnen Brightspace om tot een complete lijst te komen van de registreerde studenten. 
+Docenten zijn directe gebruikers van de tool. Zij moeten kunnen zien welke studenten zich voor een assessment hebben geregistreerd. Ook hebben zij behoefte aan een overzicht van alle assessments binnen een vak of module. Momenteel bekijken docenten de afzonderlijke groepen binnen Brightspace om een volledige deelnemerslijst samen te stellen.
 
-De docenten zijn niet als seperate groep geinterviewd. Mevr. Veenstra is naast haar rol als docent ook regisseur binnen verpleegkunde. 
+De docenten zijn niet als afzonderlijke groep geïnterviewd. Mevrouw Veenstra is naast regisseur ook docent binnen Verpleegkunde.
 
 ### BS&IT / Arno de Boer
 
-Vanuit de business architectuur is het maken van de Sign-Up Tool een praktische usecase om te kijken hoe de Hanze zelf software kan gaan ontwikkelen. Wie is de eigenaar? Wie onderhoudt het? Welke standaarden zijn van toepassing?
+Vanuit Business Support & IT (BS&IT) bestaat belangstelling voor de Sign-Up Tool als praktische usecase voor interne softwareontwikkeling binnen de Hanze. Hierbij spelen vragen over eigenaarschap, onderhoud en toepasselijke standaarden een rol (zie @sec:bsit).
 
-Deze stakeholder heeft veel invloed op het project omdat architectuur principes, plaatsing binnen de organisatie en technnische standaarden een sterke invloed hebben op de richting van de oplossing. De interresse in het project is ook hoogl, omdat het project de input geeft voor richtlijnen voor bredere software ontwikkeling binnen de Hanze. 
+Deze stakeholder heeft veel invloed op het project, omdat architectuurprincipes, technische standaarden en organisatorische randvoorwaarden mede de oplossingsrichting bepalen. Daarnaast bestaat interesse in de ervaringen die dit project oplevert voor toekomstige interne softwareontwikkeling.
 
-### IT instructor / Jos Ensing
+### IT-instructeur / Jos Ensing
 
-De IT instructor is de bron voor het begrijpen van de huidige werkwijze. Hoe de huidige groepstool oneigenlijk wordt gebruikt voor het oplossen van huidige probleem. Dit is een belangrijk perspectief omdat het functionele probleem wordt gekoppeld aan de beperking van de het huidige LMS. 
+De IT-instructeur heeft kennis van de huidige werkwijze en de manier waarop Verpleegkunde de groepsfunctionaliteit van Brightspace inzet voor assessmentregistratie. Dit perspectief verbindt de functionele behoeften met de beperkingen van het huidige LMS.
 
-Deze stakeholder benoemt ook de privacy risicos van de huidige werkwijze, studenten kunnen van iedereen zien wie er geregistreerd hebben. 
+Deze stakeholder benoemt ook de privacyrisico's van de huidige werkwijze. Studenten kunnen momenteel zien wie zich voor andere tijdslots heeft geregistreerd.
 
 ### Brightspace / Maurits Hoogerwerf
 
-De Sign-Up Tool moet beschikbaar zijn vanuit de LMS-context (Brightspace). Met de functioneel beheerder van Brightspace binnen de Hanze is er gekeken naar in hoeverre de huidige functionaliteit, plugins of integratie technieken de huidige usecase kunnen ondersteunen. 
+De Sign-Up Tool moet toegankelijk zijn vanuit Brightspace. Met de functioneel beheerder van Brightspace is onderzocht in hoeverre bestaande functionaliteit en integratiemogelijkheden de usecase kunnen ondersteunen (zie @sec:brightspace).
 
-Deze stakeholder heeft een grote invloed op de integratie mogelijkheden. De functioneel beheerders zijn niet de eigenaar van het bedrijfsproces, maar beheren wel de omgeving waar mee docenten en leerlingen toegang krijgen de applicatie. 
+Deze stakeholder heeft veel invloed op de integratiemogelijkheden. Het functioneel beheer van Brightspace beheert de omgeving van waaruit studenten en docenten toegang krijgen tot de tool, maar is geen eigenaar van het registratieproces.
 
 ### HIP / Henk Hoekstra
 
-Het Hanze Integratie Platform is binnen de Hanze een logische plek waar een mogelijke applicatie zou kunnen landen. Binnen dit interview is er gekeken naar integratie, onderhoudbaarheid en technisch eigenaarschap. 
+Het Hanze Integratie Platform (HIP) is een mogelijke partij bij het toekomstige technische beheer van de applicatie. Tijdens het interview zijn integratie, onderhoudbaarheid en technisch eigenaarschap besproken (zie @sec:hip).
 
-Het HIP heeft een grote invloed op de integratie en onderhoudbaarheid van de applicatie, zeker als op langere termijn (voorbij de mvp) de applicatie binnen het HIP zou landen. 
+Het HIP heeft invloed op de technische integratie en onderhoudbaarheid van de applicatie, zeker bij eventuele productie-inzet.
 
-### Informatie management / Ronald Steenstra
+### Informatiemanagement / Ronald Steenstra
 
-Informatie managemant is relevant voor de Sign-Up Tool zodat het niet een oplossing wordt die past binnen Verpleegkunde, maar niet meer toepasbaar is binnen de andere Schools binnen de Hanze. Informatie management bewaakt de grens dat het een generieke tool wordt. 
+Voor informatiemanagement is het van belang dat de Sign-Up Tool waar mogelijk breder inzetbaar is dan alleen binnen Verpleegkunde. Dit perspectief is relevant voor de scope, herbruikbaarheid, aansluiting op bestaande processen en mogelijke implementatie.
 
-Deze stakeholder heeft een grote interrese in de scope, herbruikbaarheid, procesuitlijning en implementatie. De invloed is groot, zeker zodra dit een Hanze-brede oplosing wordt ipv van een lokaal prototype. 
+De invloed van deze stakeholder neemt toe wanneer andere opleidingen de oplossing ook gaan gebruiken (zie @sec:technische-kaders).
+
+### Cloudengineering / Nils van der Deen
+
+Tijdens het interview over de technische kaders heeft de cloudengineer vanuit een technisch perspectief bijgedragen aan het onderzoek (zie @sec:technische-kaders). Dit perspectief is relevant voor de technische uitvoerbaarheid en de aansluiting op de bestaande ICT-omgeving.
 
 ### Privacy / Wouter Knevelbaard
 
-Privacy zijn van groot belang voor de Sign-Up Tool, door dat de requirements de scope van oplossingen sterk kunnen beperken. Ook is er een groot belang omdat de huidige werkwijze privacy problemen met zich mee brengt, de nieuwe tool moet deze problemen voorkomen. 
+Privacyrequirements bepalen mede welke oplossingen geschikt zijn. De huidige werkwijze brengt privacyrisico's met zich mee die de nieuwe oplossing moet beperken.
+
+Deze stakeholder adviseert over de verwerking en bescherming van persoonsgegevens (zie @sec:privacy-security).
 
 ### Security / Arjen Sterenborg
 
-Voor security gelden vergelijkbare belangen, maar dan vooral gericht op de security aspecten. 
+De securitystakeholder adviseert over informatiebeveiliging en de risico's die samenhangen met het gebruik en beheer van de oplossing (zie @sec:privacy-security).
 
 ### CollabSpace / Cor Blom / Reijer van der Zande
 
-Vanuit CollabSpace is het huidige project ontwikkelt. Het huidige project gelt als pilot project om te kijken hoe studenten aan de Hanze software kunnen ontwikkelen voor de Hanze. CollabSpace heeft hierbij dus een belandt voor haalbaarheid, educative waarde, goede documentatie en overdraagbaarheid. 
+Het project komt voort uit CollabSpace. Binnen de organisatie dient het project ook als praktische usecase om te onderzoeken hoe studenten software kunnen ontwikkelen voor de Hanze. CollabSpace heeft hierbij belang bij de haalbaarheid, educatieve waarde, documentatie en overdraagbaarheid van het project.
 
-CollabSpace is niet een eindgebruiker van de Sign-Up Tool, maar heeft een sterke invloed op hoe het project wordt uitgevoerd en gedocumenteerd. 
+CollabSpace is geen eindgebruiker van de Sign-Up Tool, maar heeft veel invloed op de uitvoering en documentatie van het project.
 
-## Niet geinterviewde stakeholders
+## Niet-geïnterviewde stakeholders
 
 ### Studenten
 
-Studenten zijn niet direct geinterviewd binnen het huidige onderzoek. Dit is een beperking omdat studenten primare eindgebruikers zijn. Echter zijn er duidelijke beschrijvingen van docenten hoe studenten de applictatie gebruiken. 
+Studenten zijn niet rechtstreeks geïnterviewd. Dit vormt een beperking van het onderzoek, omdat zij primaire eindgebruikers zijn.
 
-Binnen de huidige fase, zijn de behoeften van de studenten vertegenwoordigt als afgeleide eisen rond duidelijkheid, minimale data oppervlak en simpele registratie mogelijkheden. Idealiter vindt er later in het proces nog een evalutatie plaats over de user interface. 
+Hun behoeften zijn voornamelijk afgeleid uit gesprekken met andere stakeholders. Deze leiden tot requirements op het gebied van duidelijkheid, privacy en eenvoudige registratiemogelijkheden. Een evaluatie met studenten kan later meer inzicht geven in hun gebruikerservaring.
 
 ### Bredere groep docenten
 
-Er is geen interview gedaan met een bredere groep docenten. Vanuit het verpleegkunde interview is al een duidelijk persectief van de regisseur en docenten verkregen. Op dit moment wordt er niet veel gewonnen door hier nog veel tijd in te steken. Net als bij de studenten kan het handig zijn deze groep te betreken bij een evaluatie van de user interface. 
+Een bredere groep docenten is niet geïnterviewd. Het interview met Verpleegkunde geeft inzicht in het perspectief van de regisseur en docenten. Aanvullende evaluatie met docenten kan helpen om de bruikbaarheid van de oplossing verder te beoordelen.
 
-### Andere schools
+### Andere opleidingen
 
-Momenteel wordt de Sign-Up Tool toe gespist op het gebruik door Verpleegkunde, waar mogelijk wordenn er gekeken om de requerement zo generiek mogelijk te houden. Hiermee wordt getracht om de wijzigingen die nodig zijn voor een generieke tool zo minimaal mogelijk te maken. Binnen deze opdracht wordt hier niet specifiek onderzoek naar gedaan. 
+De Sign-Up Tool richt zich in eerste instantie op het gebruik binnen Verpleegkunde. Waar mogelijk houden we de requirements generiek, zodat de oplossing niet onnodig beperkt blijft tot deze opleiding.
+
+De behoeften van andere opleidingen zijn binnen dit project niet afzonderlijk onderzocht.
 
 ### Webroom
 
-Dit is een operationele afhankelijkheid die gebruikt wordt door verpleegkunde. Vanuit webroom ontvangt verpleegkunde informatie zoals datum, tijd, lokaal en docent doormiddel van het bestaand plannings proces. Dit onderzoek gebruikt de informatie vanuit het verpleegkunde interview. Mocht er in de toekomst een directe link komen tussen de plannings tool en de Sign-Up Tool kan hier verder naar gekeken worden. 
+Verpleegkunde gebruikt planningsgegevens uit Webroom, zoals datum, tijd, lokaal en docent. Het onderzoek is gebaseerd op informatie hierover uit het interview met Verpleegkunde.
+
+Een eventuele integratie tussen het planningssysteem en de Sign-Up Tool valt buiten de huidige scope.
 
 ### Toekomstige technische eigenaar
 
-Momenteel is het nog onduidelijk waar deze tool precies gaat landen. Hiervoor zijn verschillende opties. 
+Het is nog niet vastgesteld waar het technische eigenaarschap en beheer van de applicatie worden belegd bij eventuele productie-inzet.
 
-### Producent bestaande oplossing
+### Leveranciers van bestaande oplossingen
 
-Externe producenten zijn momenteel niet geinterviewd, omdat de huidige stakeholder analyse zich focussed op de interne behoefted en beperkingen. Mogelijk wordt deze partij relevant na de vergelijking tussen oplossingen, zeker als een bestaand SaaS oplossing of een LMS plugin worden overwogen. Op dit moment zijn dit niet primare stakeholders in deze analyse. 
+Tijdens de stakeholderanalyse zijn externe leveranciers niet rechtstreeks geïnterviewd. De analyse richt zich voornamelijk op de interne behoeften en randvoorwaarden van de Hanze. Leveranciers kunnen relevant worden bij de verdere beoordeling en implementatie van een bestaande oplossing.
 
-## Stakeholder relaties
+## Stakeholderrelaties
 
-Hoewel elke stakeholder zijn eigen rol heeft, kan dit project alleen een succes worden door samenwerking tussen edicationele, organisatorisch en technische stakeholders. 
+De Sign-Up Tool vereist samenwerking tussen onderwijskundige, organisatorische en technische stakeholders.
 
-De School van verpleegkunde is verantwoordelijk voor de functionele vereisten. De regisseur, docenten, IT instructeur en studenten direct betroken bij het organiseren van de assessment en bepalen daar mee de functionaliteit van de applicatie. 
+De opleiding Verpleegkunde vertegenwoordigt de functionele behoeften van de initiële gebruikers. De regisseur en docenten brengen de praktische werkwijze in kaart, terwijl de behoeften van studenten voornamelijk indirect zijn vastgesteld.
 
-BS&IT vertalen deze requirements naar organisatorische en architectuur vereisten. Ook evalueert of BS&IT of deze development strategy als basis kan dienen voor verdere ontwikkeling binnen de Hanze. 
+BS&IT brengt de organisatorische en architectuurkaders in. Daarnaast bestaat belangstelling voor de ervaringen met interne softwareontwikkeling die het project kan opleveren.
 
-Het HIP geeft de basis voor de technische integratie en koppelingen van systemen binnen de Hanze. 
+Het HIP levert kennis over technische integraties en koppelingen tussen systemen binnen de Hanze.
 
-Brightspace geeft de operationele omgeving waar binnen de applicatie moet draaien en gebruikt worden. De mogelijkheden en onmogelijkheden van Brightspace zijn van directe invloed op de oplossing. Bestaande API's, authenticatie mechanismes etc. bepalen of de functionaliteit als extensie of als standaalone applicatie geintegreerd kunnen worden. 
+Brightspace vormt de omgeving van waaruit studenten en docenten toegang krijgen tot de tool. De beschikbare integratiemechanismen en authenticatiemogelijkheden hebben invloed op de technische oplossingsrichting.
 
-De Privacy en Security stakeholders bepalen de requirements van de organisatie t.a.v. personlijke data, toegankelijkheid en informatie beveiliging. Deze aanbevelingen bepalen sterk het functionele en technische ontwerp. 
+De privacy- en securitystakeholders adviseren over persoonsgegevens, toegangsbeheer en informatiebeveiliging. Deze randvoorwaarden hebben invloed op zowel de functionele als de technische requirements.
 
 ## Stakeholderanalyse
 
-De Mendelow matrix in @fig:mendelow_matrix groepeerd stakeholder naar hun invloed en interesse in het project. Deze classificatie is gebaseerd op de stakeholders interviews. In de onderstaande @tbl:mendelow-explanation wordt een rationale en een communicatie strategy gegeven. 
+De Mendelow-matrix in @fig:mendelow_matrix groepeert stakeholders op basis van hun invloed en interesse in het project. De classificatie is gebaseerd op de interviews en een inschatting van de belangen van de betrokken stakeholders.
 
-![Mendelow matrix voor de  Sign-Up Tool stakeholder](assets/generated/mendelow_matrix.png){#fig:mendelow_matrix width=90%}
+@tbl:mendelow-explanation geeft per kwadrant de onderbouwing en de bijbehorende communicatiestrategie weer.
 
-| Quadrant | Stakeholders | Rationale | Communicatie |
+![Mendelow-matrix voor de stakeholders van de Sign-Up Tool](assets/generated/mendelow_matrix.png){#fig:mendelow_matrix width=90%}
+
+| Kwadrant | Stakeholders | Onderbouwing | Communicatie |
 |---|---|---|---|
-| Manage | regisseur, BS&IT Architectuur, Informatie Management, Privacy, Security, Brightspace, IT Instructeur, CollabSpace | Deze stakeholder hebben veel invloed op o.a.: haalbaarheid, privacy, security en integratie. Daarnaast hebben ze veel interesse en belang bij de uitkomst. | Frequente afstemming, toetsing van de requirements en ontwerp review. |
-| Tevreden | Technisch Beheerder, HIP | Deze stakeholders hebben veel invloed op onderhoudbaarheid, zelfs zonder dat ze direct betroken zijn bij het dagelijks gebruik. | Betrekken bij overdrachts milestones. Bevestigen van verantwoordelijkheden voor productie besluiten. |
-| Informeren | Docenten, Andere Schools | Dit zijn betrokken stakeholders met interesse in het eindproduct,  | Samenvatting, prototypes en validatie momenten. zonder direct zelf invloed te hebben hierop. |
-| Monitor | Webroom, Studenten | Deze groep heeft een beprekt interesse en invloed op de tool | Volg afhankelijkheden en betrekken bij concrete veranderingen zoals integratie en operationele wijzigingen |
+| Manage | Regisseur, BS&IT, Informatiemanagement, Privacy, Security, Brightspace, IT-instructeur, CollabSpace | Deze stakeholders hebben veel invloed op de requirements, haalbaarheid en integratie. Daarnaast hebben zij belang bij de uitkomst van het project. | Regelmatige afstemming en toetsing van requirements en ontwerp. |
+| Tevreden houden | Technisch beheerder, HIP | Deze stakeholders hebben invloed op de integratie en onderhoudbaarheid, ook wanneer zij niet betrokken zijn bij het dagelijkse gebruik. | Betrekken bij overdracht en afstemming over verantwoordelijkheden. |
+| Informeren | Docenten, andere opleidingen | Deze stakeholders hebben belang bij de functionaliteit en bruikbaarheid, maar hebben binnen het huidige project beperkte directe invloed. | Informeren over de voortgang en betrekken bij evaluatiemomenten. |
+| Monitor | Webroom, studenten | Webroom vormt een operationele afhankelijkheid. Studenten zijn eindgebruikers, maar hebben binnen het afstudeerproject beperkte directe invloed en worden niet als groep actief betrokken. | Afhankelijkheden en gebruikersbehoeften volgen via de betrokken stakeholders. |
 
-: Mendelow matrix {#tbl:mendelow-explanation}
-
+: Onderbouwing Mendelow-matrix {#tbl:mendelow-explanation}
 
 ## Governance en eigenaarschap
 
-Een van de nog openstaande vragen na de interviews is waar de applicatie moet landen an voltooing. De School van verpleegkunde is eigenaar van het business proces en stelt daarmee de functionele requirements vast. BS&IT is verantwoordelijk voor de architectuur standaarden, lifecycle management en de organisatorische continuiteit. Voor de directe technische onderhoud is echter niet meteen een aangewezen partij. Dit zou kunnen landen bij HIP, of mogelijk bij Collabspace. 
+Een van de openstaande vragen is waar het eigenaarschap en onderhoud van de applicatie worden belegd bij eventuele productie-inzet. De opleiding Verpleegkunde vertegenwoordigt de functionele behoeften, terwijl BS&IT de organisatorische en architectuurkaders bewaakt. Het HIP en CollabSpace zijn genoemd als mogelijke betrokken partijen bij het technische beheer. Over de uiteindelijke verdeling van verantwoordelijkheden zijn nog geen definitieve afspraken gemaakt.
 
-## Beperkingen van de stakeholder analyse
+## Beperkingen van de stakeholderanalyse
 
-De stakeholder analyse geeft een breed overzicht van de omgeving van het project, echter zijn er ook beperking van de anaylse.
+De stakeholderanalyse geeft inzicht in de organisatorische en technische omgeving van het project, maar kent enkele beperkingen.
 
-Ten eerst zijn niet alle stakeholders geinterviewd, sommige belangen zijn afgeleid van anders stakeholders die direct bij het proces betrokken zijn. 
+Niet alle stakeholders zijn rechtstreeks geïnterviewd. Sommige belangen en behoeften zijn afgeleid uit gesprekken met andere stakeholders die bij het proces betrokken zijn.
 
-Ten tweede focust het project zich momenteel allen op de implementatie van de tool binnen verpleegkunde. Hoewel de oplossing breed toepasbaar zou moeten zijn binnen de Hanze, zijn deze gebruikers niet mee genomen in de analyse. 
+Daarnaast richt het onderzoek zich op de usecase binnen Verpleegkunde. Hoewel de requirements waar mogelijk rekening houden met bredere inzetbaarheid, zijn andere opleidingen niet afzonderlijk onderzocht.
 
-Het project is een pilot van de organisatie om te kijken of studenten in gezet kunnen worden voor de ontwikkeling van niet kritische software ontwikkeling. Discussies omtrent de eigenaarschap/onderhoud van de applicatie worden nog steeds gevoerd. Als gevolg hiervan zijn de analyses omtrent eigenaarschap not niet definitief, en zouden in de toekomst kunnen veranderen. 
+Ook lopen de discussies over eigenaarschap en onderhoud van intern ontwikkelde applicaties nog. De mogelijke verdeling van deze verantwoordelijkheden is daarom niet definitief.
 
-Ondanks deze beperkingen zijn alle grote groepen belanghebbende voor dit project geinterviewd of meegenomen in de analyse. De verzamelde informatie geeft een goede basis voor de requirements en de evaluatie voor de oplossing. 
+Ondanks deze beperkingen vormt de verzamelde informatie een basis voor het opstellen van de requirements en het evalueren van de mogelijke oplossingen.
 
 ## Conclusie
 
-De stakelholder analysse laat zien dat het Sign-Up Tool project verder gaat dan alleen de implementatie van de registratie tool. Het vereist samenwerking tussen verschillende lagen van de Hanze. 
+De stakeholderanalyse laat zien dat het Sign-Up Tool-project verder gaat dan het aanbieden van registratiefunctionaliteit. Het vereist afstemming tussen verschillende onderdelen van de Hanze.
 
-De school van verpleegkunde stelt de functionele vereisten vast, terwijl BS&IT, HIP, BrightSpace, Privacy en Security geven organisatorisch en technische beperkingen waarbinnen de oplossing moet werken. Deze verschillende perspectieven moeten samen komen to een functioneel en langtermijn oplossing. 
+Verpleegkunde vertegenwoordigt de functionele behoeften. BS&IT, HIP, functioneel beheer Brightspace en de privacy- en securitystakeholders brengen de organisatorische en technische randvoorwaarden in.
 
-Het resultaat van de analyse geeft de basis voor de verdere requirement analysse. 
+Deze perspectieven vormen de basis voor de requirementsanalyse.

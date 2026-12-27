@@ -1,12 +1,12 @@
 # Onderbouwing Multi-Criteria Analyse {#sec:mca}
 
-Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelingscriterium worden de drie alternatieven beoordeeld, waarbij de score, onderbouwing en gebruikte bronnen worden weergegeven. De beoordelingsmethode is beschreven in hoofdstuk 8.
+Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelingscriterium worden de drie alternatieven beoordeeld, waarbij de score, onderbouwing en gebruikte bronnen worden weergegeven. De beoordelingsmethode is beschreven in @sec:mca-vergelijking. Verwijzingen naar het Academy Attendance-interview (AA) betreffen de transcriptie in @sec:aa.
 
 ## Event- en tijdslotbeheer
 
 ### FN-ETM-01 – Creëer sign-upevents
 
-**Requirement:** Het systeem laat geautoriseerde medewerkers sign-upevents creëren.
+**Requirement:** Geautoriseerde medewerkers kunnen evenementen aanmaken.
 
 **Prioriteit:** Must  
 
@@ -20,7 +20,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-02 – Vastleggen van metadata
 
-**Requirement:** Het systeem laat medewerkers basisinformatie vastleggen: naam, datum, tijd, locatie, docent en course of module.
+**Requirement:** Medewerkers kunnen basisinformatie vastleggen: naam, datum, tijd, locatie, docent en course of module.
 
 **Prioriteit:** Must  
 
@@ -34,7 +34,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-03 – Gereserveerde tijd opdelen in tijdslots
 
-**Requirement:** Het systeem laat medewerkers de gereserveerde tijd opdelen in meerdere registratiemomenten.
+**Requirement:** Medewerkers kunnen de gereserveerde tijd opdelen in meerdere registratiemomenten.
 
 **Prioriteit:** Must  
 
@@ -48,7 +48,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-04 – Capaciteit van tijdslots
 
-**Requirement:** Binnen een event moet het mogelijk zijn om de capaciteit van tijdslots te bepalen. De oplossing moet zowel individuele als groepsregistraties ondersteunen, bijvoorbeeld één of meerdere studenten per tijdslot.
+**Requirement:** Medewerkers kunnen binnen een evenement de capaciteit van tijdslots bepalen. De oplossing ondersteunt zowel tijdslots voor individuele studenten als tijdslots voor meerdere studenten.
 
 **Prioriteit:** Must  
 
@@ -62,7 +62,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-06 – Markeer pauzes als niet registreerbaar
 
-**Requirement:** Docenten moeten een pauze kunnen nemen. Tijdens deze momenten kunnen studenten zich niet registreren.
+**Requirement:** Docenten kunnen pauzes inplannen. Tijdens deze momenten kunnen studenten zich niet registreren.
 
 **Prioriteit:** Should  
 **Gewicht:** 20
@@ -70,14 +70,14 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 | Oplossing | Score | Onderbouwing | Bron |
 |---|:---:|---|---|
 | Maatwerk | 3 | Pauzes kunnen als niet-registreerbare perioden worden gemodelleerd. Applicatielogica kan registratie in deze perioden blokkeren. | [@djangoModels] |
-| Academy Attendance | 3 | Een studentenoverzicht bij de assessmentplanning toont afzonderlijk boekbare afspraken met een duur van dertig minuten en een tussenruimte van tien minuten, bijvoorbeeld 09:00–09:30 en 09:40–10:10. Tussen deze afspraken is in het getoonde overzicht geen registratiemoment aangeboden. Beschikbaarheid van docenten wordt meegenomen in de planning. Hiermee is ondersteuning van niet-boekbare tussenperioden in de gedocumenteerde afspraakworkflow aangetoond; een apart pauzeobject is geen requirement. Zelfstandig aanmaken van deze planning is afzonderlijk niet geverifieerd (FN-ETM-03/FN-DRO-04). | [@aaAssessmentSlotsImage; @aaAssessmentPlanning; @edutasqAssessmentPlanning] |
+| Academy Attendance | 3 | Het studentenoverzicht toont boekbare afspraken van dertig minuten met tussenperioden van tien minuten waarin registratie niet mogelijk is. Hiermee zijn niet-boekbare tussenperioden aangetoond. Het zelfstandig genereren van deze planning is niet geverifieerd (FN-ETM-03 en FN-DRO-04). | [@aaAssessmentSlotsImage; @aaAssessmentPlanning; @edutasqAssessmentPlanning] |
 | RegisterBlast | ? | Beheerders kunnen openingstijden en geblokkeerde datums van toetslocaties instellen. Het docentenformulier biedt één dagelijkse tijdrestrictie binnen het toetsvenster. Niet vastgesteld is of een docent of functioneel manager voor één assessment ook afzonderlijke niet-boekbare pauzes binnen dezelfde dag kan instellen zonder andere examens te beïnvloeden. Locatieopeningstijden en geblokkeerde datums zijn geen bewijs voor een pauze binnen een assessmentdag; daarom blijft de ondergrens nul. | [@rbMississippiProcurement; @rbUNLVFaculty; @rbUCSDInstructor] |
 
 : Beoordeling FN-ETM-06 {#tbl:mca-fn-etm-06 column-widths="18,8,50,24"}
 
 ### FN-ETM-07 – De registratie heeft een openings- en sluitingstijd
 
-**Requirement:** De registratie moet op vooraf bepaalde tijdstippen geopend en gesloten kunnen worden.
+**Requirement:** Medewerkers kunnen vooraf instellen wanneer de registratie opent en sluit.
 
 **Prioriteit:** Should  
 **Gewicht:** 20
@@ -92,8 +92,8 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-08 / FN-SR-02 – Configureerbare en gehandhaafde annuleringsdeadline
 
-**Requirement FN-ETM-08:** Er moet een annuleringsdeadline komen die losstaat van de registratiedeadline (FN-SR-02).  
-**Requirement FN-SR-02:** Het systeem staat studenten toe hun registratie te annuleren tot de ingestelde annuleringsdeadline. Na het verstrijken van deze deadline is zelfstandig annuleren niet meer mogelijk (FN-ETM-08).
+**Requirement FN-ETM-08:** Medewerkers kunnen een annuleringsdeadline instellen die losstaat van de registratiedeadline (FN-SR-02).  
+**Requirement FN-SR-02:** Studenten kunnen hun registratie annuleren tot de ingestelde annuleringsdeadline. Na deze deadline is zelfstandig annuleren niet meer mogelijk (FN-ETM-08).
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -108,7 +108,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-09 – Tijdslotstatus tonen
 
-**Requirement:** De status van een tijdslot moet zichtbaar zijn (beschikbaar, gedeeltelijk beschikbaar, vol of niet beschikbaar).
+**Requirement:** De status van een tijdslot moet zichtbaar zijn: beschikbaar, gedeeltelijk beschikbaar, vol of niet beschikbaar.
 
 **Prioriteit:** Must  
 
@@ -122,7 +122,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-11 – Terugkerende of herbruikbare eventstructuren
 
-**Requirement:** Het systeem ondersteunt het hergebruiken, kopiëren of opnieuw aanmaken van eerdere events voor nieuwe studiejaren.
+**Requirement:** Medewerkers kunnen eerdere evenementen hergebruiken, kopiëren of opnieuw aanmaken voor nieuwe studiejaren.
 
 **Prioriteit:** Could  
 **Gewicht:** 12
@@ -137,7 +137,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-ETM-12 – Rollende vrijgave van tijdslots
 
-**Requirement:** Het systeem ondersteunt een rollende vrijgave van tijdslots, zodat er geen of weinig gaten in het rooster van de docent ontstaan.
+**Requirement:** Het systeem ondersteunt een rollende vrijgave van tijdslots, zodat zo min mogelijk gaten in het rooster van de docent ontstaan.
 
 **Prioriteit:** Could  
 **Gewicht:** 12
@@ -154,7 +154,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-SR-01 – Registreren voor een tijdslot
 
-**Requirement:** Studenten moeten zich kunnen registreren voor een tijdslot.
+**Requirement:** Studenten kunnen zich registreren voor een tijdslot.
 
 **Prioriteit:** Must  
 
@@ -183,7 +183,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-SR-05 – Eigen registratie bekijken
 
-**Requirement:** Studenten kunnen de eigen registratie inzien.
+**Requirement:** Studenten kunnen hun eigen registratie bekijken.
 
 **Prioriteit:** Must  
 
@@ -197,7 +197,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-SR-07 – Sign-upevents alleen zichtbaar wanneer relevant
 
-**Requirement:** Een sign-upevent moet alleen zichtbaar zijn voor een student wanneer het relevant is voor de courses of modules die deze student volgt.
+**Requirement:** Studenten kunnen alleen evenementen bekijken die relevant zijn voor de courses of modules die zij volgen.
 
 **Prioriteit:** Should  
 **Gewicht:** 20
@@ -212,7 +212,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-SR-09 – Eén registratie per student.
 
-**Requirement:** Studenten kunnen zich maar één keer registreren.
+**Requirement:** Studenten kunnen maximaal één actieve registratie per evenement hebben.
 
 **Prioriteit:** Must  
 
@@ -228,7 +228,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-DRO-02 – Groepsindelingsoverzicht per tijdslot
 
-**Requirement:** De tool moet een overzicht geven van alle tijdslots, inclusief geregistreerde studenten en de resterende capaciteit.
+**Requirement:** De tool biedt een overzicht van alle tijdslots, inclusief geregistreerde studenten en resterende capaciteit.
 
 **Prioriteit:** Must  
 
@@ -257,7 +257,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-DRO-04 – Een event instellen
 
-**Requirement:** De regisseur, functioneel manager of docent moet een event zonder technische hulp kunnen opzetten.
+**Requirement:** De regisseur, functioneel manager of docent kan zonder technische hulp een evenement opzetten.
 
 **Prioriteit:** Must  
 
@@ -285,7 +285,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-DRO-07 – Studenten handmatig registreren
 
-**Requirement:** Docenten en regisseurs kunnen een student handmatig registreren voor een event of tijdslot.
+**Requirement:** Docenten en regisseurs kunnen een student handmatig registreren voor een evenement of tijdslot.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -294,13 +294,13 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 |---|:---:|---|---|
 | Maatwerk | 2–3 | Voor reeds bekende, geautoriseerde studenten binnen de course kan een medewerker een tijdslot boeken met dezelfde transactionele controles als bij zelfregistratie. Het grootste deel van de functionaliteit is technisch haalbaar. NRPS kan ook studenten beschikbaar stellen die de tool nog niet hebben gebruikt, mits de benodigde extension en classlist-instellingen zijn ingeschakeld. Toegang tot de volledige relevante deelnemerslijst in de Hanzeomgeving is nog niet bevestigd. | [@d2lNrps; @djangoTransactions] |
 | Academy Attendance | ? | Het demonstratieformulier bevat een instelling om studenten van een geroosterde groep in te schrijven. Ook beschrijft de leverancier handmatig toewijzen aan klassen. Individuele aanwezigheidsregistratie is hiervan onderscheiden. Niet geverifieerd is of een bevoegde docent of regisseur één specifieke student rechtstreeks aan een gekozen afspraak of tijdslot kan toevoegen. Groepsinschrijving of handmatig toewijzen aan een klas volstaat niet als bewijs dat een medewerker de individuele boeking in de beoogde workflow kan uitvoeren. | [@aaProductDemo; @aaClassAllocation; @aaExamLogistics] |
-| RegisterBlast | 3 | Binghamton University documenteert dat docenten via RegisterBlast afspraken namens hun studenten kunnen maken op verschillende datums en tijden, en dat docenten in de praktijk afspraken kunnen wijzigen. Studenten kunnen in diezelfde examenworkflow ook zelf een tijd kiezen wanneer dit is toegestaan. De precieze schermstappen en de bevoegdheden in Hanze zijn niet getest. | [@rbBinghamtonFAQ; @rbBinghamtonStudents; @rbBinghamtonFaculty] |
+| RegisterBlast | 3 | Groepsinschrijving en het handmatig toewijzen van studenten aan klassen zijn gedocumenteerd. Niet geverifieerd is of medewerkers individuele studenten rechtstreeks aan een specifiek tijdslot kunnen toevoegen. | [@rbBinghamtonFAQ; @rbBinghamtonStudents; @rbBinghamtonFaculty] |
 
 : Beoordeling FN-DRO-07 {#tbl:mca-fn-dro-07 column-widths="18,8,50,24"}
 
 ### FN-DRO-09 – Events bewerken en verwijderen
 
-**Requirement:** Events moeten kunnen worden bewerkt en verwijderd, met waarborgen voor open registraties.
+**Requirement:** Medewerkers kunnen evenementen bewerken en verwijderen, met waarborgen voor bestaande registraties.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -309,13 +309,13 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 |---|:---:|---|---|
 | Maatwerk | 3 | Bewerken en verwijderen kan via autorisatie, validatie en transactionele wijzigingen. De applicatie kan destructieve handelingen blokkeren of expliciete bevestiging vereisen bij bestaande registraties. | [@djangoAuth; @djangoForms; @djangoTransactions] |
 | Academy Attendance | 1–3 | Het wijzigen van activiteitstijd en capaciteit is gedocumenteerd. Hiermee is een deel van het beheer aangetoond. Een planningsafbeelding toont waarschuwingen bij conflicterende docentplanning, maar geen verwijderprocedure of gevolgen en waarborgen bij reeds bestaande inschrijvingen. Niet vastgesteld is of ook veilig wijzigen en verwijderen van het volledige evenement binnen de afspraakworkflow mogelijk is. | [@aaRegistrations; @aaAssessmentPlanning; @aaAssessmentConflictImage] |
-| RegisterBlast | 1–3 | De docent kan bestaande examenaanvragen wijzigen, maar in diverse configuraties zijn wijzigingen aan toetsvenster en duur na indiening beperkt. Portland State beschrijft dat een gewijzigde duur niet doorwerkt in reeds geboekte afspraken en dat een nieuw examen met herinschrijving nodig kan zijn. Bewerken is daarmee beperkt aantoonbaar; veilig verwijderen en wijzigen met verwerking van actieve registraties is niet aangetoond. De lokale beperkingen bewijzen niet dat een andere inrichting of bevoegde beheerdersrol die functionaliteit niet kan ondersteunen. | [@rbPSUExamSetup; @rbUNLVFaculty; @rbTAMUSAFaculty] |
+| RegisterBlast | 1–3 | Docenten kunnen examenaanvragen wijzigen, maar wijzigingen zijn in sommige configuraties beperkt. Bij Portland State kan een gewijzigde toetsduur herinschrijving vereisen. Veilig bewerken en verwijderen van evenementen met bestaande registraties is niet geverifieerd. | [@rbPSUExamSetup; @rbUNLVFaculty; @rbTAMUSAFaculty] |
 
 : Beoordeling FN-DRO-09 {#tbl:mca-fn-dro-09 column-widths="18,8,50,24"}
 
 ### FN-DRO-10 – Eventstatus beheren
 
-**Requirement:** Regisseurs en docenten moeten de status van een event kunnen wijzigen, bijvoorbeeld naar concept, open, gesloten of gearchiveerd.
+**Requirement:** Regisseurs en docenten kunnen de status van een evenement wijzigen, bijvoorbeeld naar concept, open, gesloten of gearchiveerd.
 
 **Prioriteit:** Could  
 **Gewicht:** 9
@@ -332,7 +332,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-EXP-01 – Deelnemerslijst genereren
 
-**Requirement:** Docenten en regisseurs mogen deelnemerlijsten genereren. Deelnemerlijsten kunnen gefilterd worden op event, datum, tijdslot, docent.
+**Requirement:** Docenten en regisseurs kunnen deelnemerslijsten genereren en filteren op evenement, datum, tijdslot en docent.
 
 **Prioriteit:** Must  
 
@@ -346,7 +346,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-EXP-03 – Export of afdrukbare versie ondersteunen
 
-**Requirement:** Er moet een export of afdrukbare versie van de lijst gemaakt kunnen worden.
+**Requirement:** Medewerkers kunnen een deelnemerslijst exporteren of een afdrukbare versie genereren.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -361,7 +361,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-EXP-04 – Data-export beperken tot het minimum
 
-**Requirement:** De geëxporteerde data moet volledig en functioneel zijn en beperkt blijven tot wat noodzakelijk is voor het beoogde gebruik.
+**Requirement:** Geëxporteerde gegevens bevatten alle noodzakelijke informatie voor het beoogde gebruik, maar geen overbodige gegevens.
 
 **Prioriteit:** Must  
 
@@ -377,7 +377,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-CON-01 – Koppelen aan programma- en coursecontext
 
-**Requirement:** Events moeten gekoppeld kunnen worden aan een programma, course, klas of andere relevante context.
+**Requirement:** Medewerkers kunnen evenementen koppelen aan een programma, course, klas of andere relevante context.
 
 **Prioriteit:** Must  
 
@@ -391,7 +391,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-CON-02 – Evenementen hebben standaardinstellingen
 
-**Requirement:** Een evenement heeft configureerbare standaardinstellingen, zoals slotlengte, capaciteit, annuleringsdeadline en zichtbaarheid.
+**Requirement:** Een evenement heeft configureerbare standaardinstellingen, zoals tijdslotlengte, capaciteit, annuleringsdeadline en zichtbaarheid.
 
 **Prioriteit:** Could  
 **Gewicht:** 12
@@ -406,7 +406,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### FN-CON-05 – Evenementen beperken tot groepen of selecties
 
-**Requirement:** Medewerkers kunnen de beschikbaarheid van een evenement beperken tot specifieke groupen of selecties studenten binnen een course
+**Requirement:** Medewerkers kunnen de beschikbaarheid van een evenement beperken tot specifieke groepen of selecties van studenten binnen een course.
 
 **Prioriteit:** Could  
 **Gewicht:** 12
@@ -423,7 +423,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-01 – Dataminimalisatie
 
-**Requirement:** De tool moet alleen data verwerken en opvragen die noodzakelijk is voor het sign-up proces.
+**Requirement:** De tool vraagt uitsluitend gegevens op en verwerkt uitsluitend gegevens die noodzakelijk zijn voor het registratieproces.
 
 **Prioriteit:** Must  
 
@@ -437,7 +437,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-02 – Alleen eigen registratie zichtbaar
 
-**Requirement:** Student kan registratie/identiteit van andere studenten niet zien.
+**Requirement:** Studenten kunnen alleen hun eigen registratie inzien. De identiteit en registratiegegevens van andere studenten zijn niet zichtbaar.
 
 **Prioriteit:** Must  
 
@@ -451,7 +451,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-03 – De tool registreert geen beoordelingsgegevens
 
-**Requirement:** De gekozen oplossing moet zo kunnen worden ingericht en gebruikt dat voor het registratieproces geen cijfers of beoordelingen worden verzameld, opgeslagen of uitgewisseld.
+**Requirement:** De tool kan worden ingericht en gebruikt voor het registratieproces zonder cijfers of resultaten te verzamelen, op te slaan of uit te wisselen.
 
 **Prioriteit:** Must  
 
@@ -465,7 +465,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-04 – Gegevensstromen documenteren
 
-**Requirement:** De voor het gekozen registratieproces relevante persoonsgegevensstromen moeten voldoende worden gedocumenteerd, waaronder de gegevensuitwisseling tussen Brightspace, de registratieoplossing en eventuele andere betrokken systemen of partijen.
+**Requirement:** De voor het registratieproces relevante persoonsgegevensstromen moeten worden gedocumenteerd, inclusief de gegevensuitwisseling met andere systemen en partijen.
 
 **Prioriteit:** Could  
 **Gewicht:** 12
@@ -494,7 +494,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-08 – Least privilege
 
-**Requirement:** De tool geeft gebruikers alleen permissies die nodig zijn voor het uitvoeren van hun rol en taak.
+**Requirement:** De tool geeft gebruikers uitsluitend de toegangsrechten die noodzakelijk zijn voor het uitvoeren van hun rol en taken.
 
 **Prioriteit:** Must  
 
@@ -508,7 +508,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-PS-09 – Bewaar- en verwijderingsregels voor gegevens
 
-**Requirement:** De Sign-Up Tool moet vastleggen hoelang registratiegegevens worden bewaard en wanneer ze worden verwijderd of gearchiveerd.
+**Requirement:** Er moet worden vastgelegd hoelang de Sign-Up Tool registratiegegevens bewaart en wanneer deze worden verwijderd of gearchiveerd.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -525,21 +525,21 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-MA-01 – Onderhoudbare en breed gedragen technologie
 
-**Requirement:** Voor een zelfbouwoplossing moet gebruik worden gemaakt van breed gedragen technologieën. Voor een SaaS-oplossing moet de leverancier het technische onderhoud en de continuïteit van de oplossing waarborgen.
+**Requirement:** Een maatwerkoplossing maakt gebruik van breed gedragen technologieën. Bij een Software as a Service-oplossing (SaaS) waarborgt de leverancier het technische onderhoud en de continuïteit van de oplossing.
 
 **Prioriteit:** Must  
 
 | Oplossing | Score | Onderbouwing | Bron |
 |---|:---:|---|---|
 | Maatwerk | 3 | Ondersteunde, gedocumenteerde open technologieën met onderhoudsbeleid zijn beschikbaar, bijvoorbeeld Django en PostgreSQL. De uiteindelijke technologiekeuze en aansluiting bij beschikbare kennis moeten nog worden beoordeeld. | [@djangoReleasePolicy; @postgresqlVersionPolicy]; interviews BII (ca. 6–8 min), TKI (ca. 7–9 min) en HI (ca. 3–6 min) |
-| Academy Attendance | 3 | De leverancier onderhoudt en ondersteunt de SaaS-oplossing en beschrijft generieke doorontwikkeling en een supportproces. Xedule meldt dat Academy Attendance na de aangekondigde fusie per 1 januari 2027 wordt voortgezet. Contractuele continuïteits- en serviceafspraken moeten nog worden gecontroleerd. | [@aaProductAbout; @aaSupport; @aaXeduleMerger; @aaTrustCentre] |
+| Academy Attendance | 3 | De leverancier onderhoudt en ondersteunt de SaaS-oplossing en beschrijft generieke doorontwikkeling en een supportproces. Xedule meldt dat Academy Attendance na de aangekondigde fusie per 1 januari 2027 wordt voortgezet. Contractuele continuïteits- en serviceafspraken moeten nog worden gecontroleerd. | [@aaProductAbout; @aaSupport; @xdMerger; @aaTrustCentre] |
 | RegisterBlast | 3 | RegisterBlast biedt Exam Scheduling als beheerde SaaS-oplossing met productondersteuning. Het eigen Trust Center vermeldt continuiteits-, herstel- en backupmaatregelen. De specifieke serviceafspraken moeten contractueel worden gecontroleerd. | [@rbExams; @rbTrustCenter; @rbMinnState] |
 
 : Beoordeling NF-MA-01 {#tbl:mca-nf-ma-01 column-widths="18,8,50,24"}
 
 ### NF-MA-05 – Codereviews en kwaliteitsborging
 
-**Requirement:** Het ontwikkelproces moet codereviews en kwaliteitscontroles faciliteren voordat de applicatie in productie gaat. Voor een Saas-oplossing ligt de verantwoording voor de kwaliteit bij de leverancier.
+**Requirement:** Het ontwikkelproces ondersteunt codereviews en kwaliteitscontroles voordat de applicatie in productie gaat. Bij een SaaS-oplossing ligt de verantwoordelijkheid voor de kwaliteit bij de leverancier.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -571,7 +571,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-INT-01 – Sign-Up Tool toegankelijk vanuit Brightspace
 
-**Requirement:** De Sign-Up Tool moet toegankelijk zijn vanuit de relevante Brightspace content.
+**Requirement:** De Sign-Up Tool moet toegankelijk zijn vanuit de relevante Brightspace-content.
 
 **Prioriteit:** Must  
 
@@ -585,7 +585,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-INT-02 – Gebruik het Brightspace-integratiemechanisme
 
-**Requirement:** De oplossing ondersteunt een Brightspace-integratiemechanisme om de geauthenticeerde gebruiker en coursecontext veilig op te halen. Indien toepasbaar wordt LTI 1.3/LTI Advantage gebruikt.
+**Requirement:** De oplossing ondersteunt een Brightspace-integratiemechanisme om de geauthenticeerde gebruiker en coursecontext veilig op te halen. Indien toepasbaar maakt de oplossing gebruik van Learning Tools Interoperability (LTI) 1.3/LTI Advantage.
 
 **Prioriteit:** Must  
 
@@ -601,7 +601,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-AUT-01 – De Sign-Up Tool gebruikt SSO
 
-**Requirement:** De tool moet gebruikmaken van de beschikbare SSO binnen de Hanze. Als de tool vanuit een geauthenticeerde Hanzeomgeving wordt gebruikt, moet deze context worden hergebruikt.
+**Requirement:** De tool maakt gebruik van de beschikbare single sign-on (SSO) binnen de Hanze. Wanneer gebruikers de tool vanuit een geauthenticeerde Hanzeomgeving openen, moet de oplossing deze context hergebruiken.
 
 **Prioriteit:** Must  
 
@@ -631,7 +631,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-BDI-01 – De tool moet overweg kunnen met gelijktijdig gebruik
 
-**Requirement:** Twee gelijktijdige acties mogen capaciteit niet overschrijden en een mislukte transactie mag geen gedeeltelijke toestand achterlaten.
+**Requirement:** Gelijktijdige acties mogen de capaciteit niet overschrijden. Een mislukte transactie mag geen gedeeltelijke of inconsistente toestand achterlaten.
 
 **Prioriteit:** Must  
 
@@ -645,7 +645,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-BDI-02 – Technische monitoring en logging
 
-**Requirement:** De oplossing moet technische monitoring en logging ondersteunen. De werking en beschikbaarheid van de applicatie kan gemonitord worden en technische fouten kunnen worden onderzocht.
+**Requirement:** De oplossing ondersteunt technische monitoring en logging, zodat het technisch beheer de werking en beschikbaarheid van de applicatie kan bewaken en technische fouten kan onderzoeken.
 
 **Prioriteit:** Should  
 **Gewicht:** 20
@@ -660,7 +660,7 @@ Deze bijlage bevat de onderbouwing van de Multi-Criteria Analyse. Per beoordelin
 
 ### NF-BDI-03 – Audittrail van gebruikershandelingen
 
-**Requirement:** De tool registreert aanmeldingen en administratieve wijzigingen, waaronder de actor, de actie en het tijdstip, zodat deze acties kunnen worden gecontroleerd. Hierbij moet minimaal worden vastgelegd welke handeling is uitgevoerd, door wie, op welk onderdeel en op welk tijdstip.
+**Requirement:** De tool registreert aanmeldingen en administratieve wijzigingen in een audittrail. Hierbij legt de tool minimaal vast welke handeling is uitgevoerd, door wie, op welk onderdeel en op welk tijdstip.
 
 **Prioriteit:** Should  
 **Gewicht:** 16
@@ -679,28 +679,28 @@ Deze voorwaarden maken geen onderdeel uit van de gewogen vergelijking. Per oplos
 
 **Requirement NF-PS-05:** Het project moet een privacyquickscan uitvoeren.
 
-**Requirement NF-PS-06:** Als een externe partij persoonsgegevens verwerkt, moet er een verwerkingsovereenkomst worden opgesteld.
+**Requirement NF-PS-06:** Als een externe partij namens de Hanze optreedt als verwerker van persoonsgegevens, moet een verwerkersovereenkomst worden opgesteld.
 
-**Requirement NF-MA-02:** Voordat de oplossing operationeel wordt, is duidelijk waar het eigenaarschap en het onderhoud van de applicatie ligt.
+**Requirement NF-MA-02:** Voordat de oplossing in productie wordt genomen, moet duidelijk zijn waar het eigenaarschap en onderhoud van de applicatie worden belegd.
 
 | Productievoorwaarde | Maatwerk | Academy Attendance | RegisterBlast |
 |---|---|---|---|
 | NF-PS-05 – Privacyquickscan | Nog te beoordelen | Bestaande productinzet bij Hanze is bekend. Hosting, verwerkers en beveiligingskader zijn gedocumenteerd; de quickscan voor de nieuwe module en gegevensstromen moet nog worden uitgevoerd of de bestaande toetsing worden herbevestigd. [@aaTrustCentre]; interview AA (2:28–5:18, 7:21–8:17) | Het Trust Center vermeldt beveiligingsrapporten en subverwerkers. De privacyquickscan moet de specifieke module, gegevensstromen, hostingregio, eventuele internationale doorgifte en verwerkers toetsen. [@rbTrustCenter; @rbPrivacy] |
 | NF-PS-06 – Verwerkersovereenkomst (indien van toepassing) | Nog te beoordelen | Leverancier treedt volgens de privacyverklaring als verwerker op. Toepasselijkheid en reikwijdte van de bestaande of nieuwe verwerkersovereenkomst voor inschrijvingen, hosting en subverwerkers moeten worden bevestigd. [@aaPrivacy2021; @aaTrustCentre] | De algemene privacyverklaring vermeldt dat overeenkomsten met instellingen voorgaan. Een toepasselijke verwerkersovereenkomst en actuele subverwerkerslijst zijn niet ingezien. [@rbPrivacy; @rbTrustCenter] |
-| NF-MA-02 – Eigenaarschap en onderhoud | Nog te beoordelen | Functioneel beheer voor de huidige aanwezigheidsmodule is aanwezig; technisch onderhoud ligt bij de leverancier. Eigenaarschap, functioneel beheer, licentie en support voor de inschrijfmodule en Brightspace-koppeling moeten nog worden belegd. [@aaSupport; @aaXeduleMerger]; interview AA (2:28–5:18, 11:29–11:38, 22:39–23:23) | De leverancier verzorgt de SaaS-dienst en support. Hanze moet eigenaarschap, functioneel beheer, licentie, supportafspraken en de Brightspace-integratie beleggen. [@rbMinnState; @rbTrustCenter] |
+| NF-MA-02 – Eigenaarschap en onderhoud | Nog te beoordelen | Functioneel beheer voor de huidige aanwezigheidsmodule is aanwezig; technisch onderhoud ligt bij de leverancier. Eigenaarschap, functioneel beheer, licentie en support voor de inschrijfmodule en Brightspace-koppeling moeten nog worden belegd. [@aaSupport; @xdMerger]; interview AA (2:28–5:18, 11:29–11:38, 22:39–23:23) | De leverancier verzorgt de SaaS-dienst en support. Hanze moet eigenaarschap, functioneel beheer, licentie, supportafspraken en de Brightspace-integratie beleggen. [@rbMinnState; @rbTrustCenter] |
 | Goedkeuring Brightspace-integratie (NF-INT-02) | LTI-deployment, permissies en beveiligingstoets afstemmen met de Hanze. | Beoogde LTI-deployment en daarbij beschikbare claims, koppelingen en rechten lokaal afstemmen. | LTI-deployment, rostersynchronisatie, gegevensuitwisseling en rechten lokaal afstemmen. |
 
 : Beoordeling productievoorwaarden {#tbl:mca-productievoorwaarden column-widths="20,14,33,33"}
 
-## Maatwerkspecifieke requirement en projectvoorwaarde
+## Maatwerkspecifiek requirement en aanvullende productievoorwaarde
 
-**Requirement NF-MA-04:** Voor een maatwerkoplossing moet de architectuur de presentatie-, integratie- en dataverantwoordelijkheden scheiden.
+**Requirement NF-MA-04:** De architectuur van een maatwerkoplossing scheidt de presentatie-, integratie- en datalaag.
 
-**Requirement NF-MA-06:** Belangrijke technische keuzes voor de implementatie en integratie van de gekozen oplossing moeten worden gedocumenteerd en onderbouwd.
+**Requirement NF-MA-06:** Belangrijke technische keuzes moeten worden gedocumenteerd en onderbouwd.
 
 | Voorwaarde | Toepassing | Onderbouwing |
 |---|---|---|
 | NF-MA-04 – Scheiding van presentatie, integratie en data | Alleen maatwerk; ontwerp- en realisatievoorwaarde | BII (ca. 11–12 min) bespreekt gelaagde softwarearchitectuur voor eigen ontwikkeling. Het Hanze-architectuurkader §2.5 vereist gedocumenteerde integraties en gegevensbeheer, niet een specifieke interne architectuur van een SaaS-product. [@hanze2026applicatiekader, pp. 9-10] |
-| NF-MA-06 – Technische keuzes documenteren | Alle alternatieven; algemene projectvoorwaarde | Grote technische keuzes voor de implementatie en integratie van de geselecteerde oplossing worden gedocumenteerd en gemotiveerd. Voor maatwerk omvat dit ook eigen ontwerpkeuzes; voor SaaS niet de motivering van interne ontwerpkeuzes van de leverancier. BII (ca. 6–8 min). |
+| NF-MA-06 – Technische keuzes documenteren | Alle alternatieven; projectvoorwaarde | Grote technische keuzes voor de implementatie en integratie van de geselecteerde oplossing worden gedocumenteerd en gemotiveerd. Voor maatwerk omvat dit ook eigen ontwerpkeuzes; voor SaaS niet de motivering van interne ontwerpkeuzes van de leverancier. BII (ca. 6–8 min). |
 
 : Afzonderlijk beoordeelde voorwaarden {#tbl:mca-aanvullende-voorwaarden column-widths="27,21,52"}

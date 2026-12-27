@@ -1,14 +1,14 @@
-# Vergelijken van oplossingen
+# Vergelijken van oplossingen {#sec:mca-vergelijking}
 
 ## Inleiding
 
-In het voorgaande hoofdstuk zijn verschillende oplossingen voor de Sign-Up Tool onderzocht. Op basis van de initiële toetsing aan de Must-requirements zijn drie oplossingen geselecteerd voor verder onderzoek: Academy Attendance, RegisterBlast en een maatwerkoplossing.
+In @sec:oplossingen zijn verschillende oplossingen voor de Sign-Up Tool onderzocht. Op basis van de initiële screening zijn drie oplossingen geselecteerd voor verder onderzoek: Academy Attendance, RegisterBlast en een maatwerkoplossing.
 
-In dit hoofdstuk worden de drie oplossingen in meer detail vergeleken. Waar eerder een brede selectie van mogelijke oplossingen is onderzocht, worden de geselecteerde oplossingen nu beoordeeld aan de hand van de relevante requirements. Het doel van de vergelijking is om de sterke kanten, beperkingen en onzekerheden in kaart te brengen en tot een onderbouwde voorkeursoplossing te komen.
+Dit hoofdstuk vergelijkt de drie oplossingen aan de hand van de relevante requirements. Het doel is om hun sterke punten, beperkingen en onzekerheden in kaart te brengen en een basis te bieden voor een onderbouwde oplossingskeuze.
 
 ## Criteria voor de vergelijking
 
-De requirements uit het requirementhoofdstuk vormen de primaire basis voor het vergelijken van de oplossingen. Hiermee blijft de uiteindelijke keuze herleidbaar tot de behoeften van de stakeholders.
+De requirements uit @sec:requirements vormen de primaire basis voor het vergelijken van de oplossingen. Hiermee blijft de oplossingskeuze herleidbaar tot de behoeften van de stakeholders en de organisatorische en technische randvoorwaarden.
 
 De Must-requirements vormen het minimum waaraan een oplossing moet voldoen. De beoordeling geeft inzicht in de mate waarin een oplossing een requirement ondersteunt. Bij gedeeltelijke ondersteuning of onvoldoende bewijs blijft het onzeker of aan de volledige requirement kan worden voldaan. Een oplossing die aantoonbaar niet aan een Must-requirement kan voldoen, valt af als geschikte eindoplossing.
 
@@ -32,9 +32,9 @@ Voor de gewogen vergelijking wordt een lineair additief model gebruikt, waarbij 
 
 Naast de vergelijking op basis van requirements worden ook praktische en organisatorische verschillen tussen de oplossingen meegenomen in het uiteindelijke oordeel. Hierbij gaat het onder andere om implementatie-inspanning, benodigde integraties, technisch onderhoud, functioneel beheer en eigenaarschap op de lange termijn. Voor zover deze aspecten al door requirements worden afgedekt, worden ze niet opnieuw als afzonderlijk criterium meegewogen. De overige praktische en organisatorische aspecten worden aanvullend kwalitatief beoordeeld.
 
-### Beoordelinsschaal
+### Beoordelingsschaal
 
-Elk requirement wordt beoordeeld op een vierpuntsschaal. De score geeft aan in welke mate de oplossing het requirement ondersteunt. Bij onvoldoende bewijs om een requirement te beoordelen, wordt deze gemarkeerd als Niet geverifieerd en krijgt deze geen numerieke score. De gehanteerde beoordelingsschaal is weergegeven in @tbl:mca-beoordelingsschaal.  
+Elk criterium wordt beoordeeld op een vierpuntsschaal. De score geeft aan in welke mate de oplossing de betreffende requirement ondersteunt. Bij onvoldoende bewijs krijgt het criterium de status Niet geverifieerd en geen numerieke score. @tbl:mca-beoordelingsschaal geeft de gehanteerde beoordelingsschaal weer.
 
 | Score | Beoordeling      | Betekenis |
 |:-----:|------------------|-----------|
@@ -46,7 +46,7 @@ Elk requirement wordt beoordeeld op een vierpuntsschaal. De score geeft aan in w
 | 2–3 | Grotendeels geverifieerd | Het grootste deel is aangetoond, volledige ondersteuning is nog onzeker. |
 | 1–3 | Gedeeltelijk geverifieerd | Een deel is aangetoond, volledige ondersteuning is nog onzeker. |
 
-: Beoordelingsschaal voor de Multi-Criteria Analyse {#tbl:mca-beoordelingsschaal}
+: Beoordelingsschaal voor de multicriteria-analyse {#tbl:mca-beoordelingsschaal}
 
 ### Weging en berekening
 
@@ -83,9 +83,9 @@ Na samenvoeging en het uitsluiten van productievoorwaarden en maatwerkspecifieke
 
 ### Omgaan met onzekerheden
 
-Bij onvoldoende bewijs krijgt een requirement de status `Niet geverifieerd`. Wanneer gedeeltelijke ondersteuning is aangetoond, wordt een deelinterval gebruikt. Dit interval geeft de laagst onderbouwde en de hoogst mogelijk score weer. 
+De drie oplossingen zijn afzonderlijk beoordeeld aan de hand van de criteria. Per criterium zijn de beoordelingsscore, onderbouwing en gebruikte bronnen vastgelegd in @sec:mca. Wanneer functionaliteit niet volledig kon worden geverifieerd, zijn de resterende onzekerheden gedocumenteerd.
 
-Het uitsluiten van deze criteria uit de berekening zou betekenen dat de vergelijking voor iedere oplossing andere criteria hanteert.Om dit te voorkomen, hanteert de MCA een onder- en bovengrens per oplossing. De ondergrens gaat uit van de laagst mogelijke score voor alle niet-geverifieerde criteria en de bovengrens van de hoogst mogelijke score. De reeds vastgestelde scores blijven hierbij ongewijzigd. Deze grenzen geven de bandbreedte van mogelijke uitkomsten weer, in plaats van één definitieve totaalscore.
+Het uitsluiten van deze criteria uit de berekening zou betekenen dat de vergelijking voor iedere oplossing andere criteria hanteert. Om dit te voorkomen, hanteert de MCA een onder- en bovengrens per oplossing. De ondergrens gaat uit van de laagst mogelijke score voor alle niet-geverifieerde criteria en de bovengrens van de hoogst mogelijke score. De reeds vastgestelde scores blijven hierbij ongewijzigd. Deze grenzen geven de bandbreedte van mogelijke uitkomsten weer, in plaats van één definitieve totaalscore.
 
 Aanvullend onderzoek richt zich op onzekerheden die de oplossingskeuze kunnen beïnvloeden. Het onderzoek documenteert de resterende onzekerheden als beperkingen.
 
@@ -121,7 +121,7 @@ De maatwerkoplossing is beoordeeld op basis van de technische haalbaarheid van h
 
 : Beoordeling van de Must-criteria {#tbl:mca-must-results}
 
-De beoordeling laat zien dat alle `Must`-criteria technisch haalbaar zijn voor de maatwerkoplossing. Voor Academy Attendance en RegisterBlast is bij respectievelijk 11 en 14 criteria nog geen volledige ondersteuning aangetoond.
+Op basis van de beschikbare informatie worden alle `Must`-criteria voor de maatwerkoplossing als technisch haalbaar beoordeeld. Voor Academy Attendance en RegisterBlast is bij respectievelijk 11 en 14 criteria nog geen volledige ondersteuning aangetoond.
 
 Van geen van de alternatieven is aangetoond dat deze niet aan een `Must`-criterium kunnen voldoen. Door de resterende onzekerheden kan echter nog niet worden vastgesteld of Academy Attendance en RegisterBlast aan alle `Must`-criteria voldoen.
 
@@ -139,7 +139,7 @@ De gewogen beoordeling bestaat uit 13 `Should`- en zeven `Could`-criteria, met e
 
 : Resultaten van de gewogen MCA {#tbl:mca-weighted-results}
 
-De bovengrens van beide Saas producten is gelimiteerd tot 875 punten door NF-MA-07, deze requirement gaat over onafhankelijke modificatie en verder ontwikkeling. Beide producten hebben een score 1 punt voor dit criteria, dit resulteerd in een reductie van 40 punten van de maximum score. 
+De bovengrens van beide SaaS-oplossingen is beperkt tot 875 punten door NF-MA-07, dat betrekking heeft op zelfstandige aanpassing en doorontwikkeling. Beide producten krijgen een score van 1 voor dit criterium. Bij een gewicht van 20 resulteert dit in een verschil van 40 punten ten opzichte van de maximaal haalbare score.
 
 De maatwerkoplossing heeft de hoogste onder- en bovengrens. De bandbreedtes van de scores overlappen echter, waardoor de gewogen beoordeling op zichzelf geen definitieve rangschikking oplevert. De bredere bandbreedtes van Academy Attendance en RegisterBlast weerspiegelen de resterende onzekerheden in de beoordeling.
 
@@ -227,38 +227,40 @@ Bij de verdere vergelijking spelen ook de praktische en organisatorische gevolge
 
 ## Praktische en organisatorische afwegingen
 
-De MCA geeft inzicht tot in hoe verre de oplossingen matchen op de requirements. Echter geeft het matchen op de requirements niet noodzakelijk weer of de beschikbare functionaliteit ook de beoogde workflow ondersteunt als geheel. De vergelijking tussen de oplossingen reflecteerd daarom ook op de praktische en organisatorische implicaties voor elk van de oplossingen.
+De MCA geeft inzicht in de mate waarin de oplossingen aansluiten op de requirements. Ondersteuning van afzonderlijke requirements betekent echter niet automatisch dat een oplossing de beoogde workflow als geheel ondersteunt. Daarom kijken we ook naar de praktische en organisatorische gevolgen van iedere oplossing.
 
 ### Workflow en integratie
 
-Academy Attendance wordt mometeel al gebruikt binnen de Hanze voor aanwezigheid registraties. Dit geeft een bestaande organistorische en technische basis. Echter is de registratie module momenteel niet in gebruik en heeft de Hanze niet een active Brightspace integratie ten tijde van het interview (see @sec:aa). De leverancier beschrijft een assessment workflow waarin EduTasQ een schema genereert en deze overzet naar Academy Attendance. Momenteel is het onduidelijk of Academy Attendance onafhankelijk tijdslots kan genereren zonder EduTasQ [@aaAssessmentPlanning; @edutasqAssessmentPlanning].
+Academy Attendance wordt momenteel binnen de Hanze gebruikt voor aanwezigheidsregistratie. Dit biedt een bestaande organisatorische en technische basis. De registratiemodule was ten tijde van het interview echter niet in gebruik en er was geen actieve Brightspace-integratie (zie @sec:aa).
 
-De onderzochte workflows van RegisterBlast zijn primaire georganiseerd rond examinatie en tentamenlocaties. Capaciteit, beschikbaarheid en examinatie toestemming zijn gedeeltelijk gemanaged op locatie niveau in plaats van individueel assessment level [@rbUCSDInstructor; @rbMississippiProcurement; @rbUNLVFaculty].
-Het blijft onduidelijk of medewerkers onafhankelijk tijdslots kunnen genereren, capaciteit en pauze kunnen configureren en bestaande assessment planning kunnen aanpassen. 
-Deze verschillen doen de vraag rijzen of RegisterBlast de bedoelde workflow kan maken, zonder extra administratie of aan passen van het process. 
+De leverancier beschrijft een assessmentworkflow waarbij EduTasQ een planning genereert en deze overzet naar Academy Attendance. Het is nog onduidelijk of Academy Attendance zelfstandig tijdslots kan genereren zonder EduTasQ [@aaAssessmentPlanning; @edutasqAssessmentPlanning].
 
-De maatwerkoplossing kan specifiek rond de beoogde registratieworkflow worden ontworpen. Dit vermindert de noodzaak om het onderwijsproces aan te passen aan een bestaand product. Daar staat tegenover dat de Hanze de vereiste functionaliteit en Brightspace-integratie nog moet ontwikkelen en valideren. Daarnaast brengt maatwerk aanvullende verantwoordelijkheden met zich mee op het gebied van eigenaarschap, technisch onderhoud en doorontwikkeling.
+De onderzochte workflows van RegisterBlast richten zich voornamelijk op examinering en toetscentra. Capaciteit, beschikbaarheid en toestemming voor deelname aan examens worden gedeeltelijk op locatieniveau beheerd in plaats van per assessment [@rbUCSDInstructor; @rbMississippiProcurement; @rbUNLVFaculty].
+
+Het blijft onduidelijk of medewerkers zelfstandig tijdslots kunnen genereren, capaciteit en pauzes kunnen configureren en bestaande assessmentplanningen kunnen aanpassen. Hierdoor is nog niet vastgesteld of RegisterBlast de beoogde workflow kan ondersteunen zonder aanvullende administratieve handelingen of aanpassingen aan het onderwijsproces.
+
+Een maatwerkoplossing kan specifiek rond de beoogde registratieworkflow worden ontworpen. Dit vermindert de noodzaak om het onderwijsproces aan te passen aan een bestaand product. Daar staat tegenover dat de Hanze de vereiste functionaliteit en Brightspace-integratie nog moet ontwikkelen en valideren. Daarnaast brengt maatwerk aanvullende verantwoordelijkheden met zich mee op het gebied van eigenaarschap, technisch onderhoud en doorontwikkeling.
 
 ### Implementatie, beheer en kosten
 
 Bij beide bestaande producten verzorgt de leverancier het technische onderhoud en de productontwikkeling. Academy Attendance heeft daarnaast als voordeel dat de Hanze het product al afneemt. De implementatie van aanvullende modules en integraties vereist echter nog configuratie, testen en organisatorische afstemming.
 
-De maatwerkoplossing vereist in eerste instantie softwareontwikkeling, met daaraan gekoppeld hosting, technisch onderhoud en doorontwikkeling. De Hanze heeft de verantwoordelijkheden voor deze activiteiten nog niet vastgesteld.
+De maatwerkoplossing vereist in eerste instantie softwareontwikkeling, gevolgd door hosting, technisch onderhoud en doorontwikkeling. De Hanze heeft de verantwoordelijkheden voor deze activiteiten nog niet vastgesteld.
 
 Betrouwbare kostenramingen voor de drie alternatieven zijn niet beschikbaar. Een financiële vergelijking vereist informatie over licenties, implementatie, infrastructuur, ontwikkeling en onderhoudskosten op lange termijn. Het huidige onderzoek kan daarom niet vaststellen welke oplossing financieel de voorkeur heeft.
 
 ### Organisatorische kaders
 
-Het architectuurkader van de Hanze geeft de voorkeur aan SaaS-oplossingen. De Hanze moet afwijkingen van deze voorkeur per implementatie beoordelen en onderbouwen [@hanze2026applicatiekader, pp. 5-6].
+Het architectuurkader van de Hanze geeft de voorkeur aan SaaS-oplossingen. De Hanze moet afwijkingen van deze voorkeur per implementatietraject beoordelen en onderbouwen [@hanze2026applicatiekader, pp. 5-6].
 
-Vanuit BS&IT bestaat daarnaast belangstelling voor de mogelijkheden van interne softwareontwikkeling binnen de Hanze. Dit vormt een aanvullende organisatorische afweging bij de oplossingskeuze, maar is geen afzonderlijke doelstelling van deze afstudeeropdracht (@sec:bsit).
+Vanuit BS&IT bestaat daarnaast belangstelling voor de mogelijkheden van interne softwareontwikkeling binnen de Hanze. Dit vormt een aanvullende organisatorische afweging bij de oplossingskeuze, maar is geen afzonderlijke doelstelling van deze afstudeeropdracht (zie @sec:bsit).
 
-Een maatwerkoplossing moet daarom voldoende meerwaarde bieden ten opzichte van de bestaande producten om de aanvullende ontwikkel- en beheerinspanningen te rechtvaardigen.
+Een maatwerkoplossing moet daarom voldoende meerwaarde bieden ten opzichte van bestaande producten om de aanvullende ontwikkel- en beheerinspanningen te rechtvaardigen.
 
-Voordat een oplossing kan worden gedeployt in productie, moet er worden voldaan aan een aantal productie voorwaarden. Hieronder vallen o.a. een privacyquickscan, verwerkingsovereenkomst indien van toepassing, eigenaarschap en onderhoud en documentatie van technische besluiten. Het assesment van deze punten is te vinden in @sec:mca.
+Voordat een oplossing in productie kan worden genomen, moet deze voldoen aan de toepasselijke productievoorwaarden. Hieronder vallen de privacyquickscan, een eventuele verwerkersovereenkomst, eigenaarschap en onderhoud, documentatie van technische keuzes en goedkeuring van de Brightspace-integratie. De afzonderlijke beoordeling van deze voorwaarden is opgenomen in @sec:mca.
 
 ## Conclusie
 
-De vergelijking laat zien dat de maatwerkoplossing technisch haalbaar is en de hoogste ondergrens in de MCA behaalt. Academy Attendance en RegisterBlast blijven potentiële alternatieven, maar hun geschiktheid hangt af van de verificatie van de resterende `Must`-criteria en de mate waarin zij de beoogde workflow ondersteunen.
+De vergelijking geeft voldoende aanleiding om maatwerk als haalbare oplossingsrichting te beschouwen. De maatwerkoplossing behaalt daarnaast de hoogste ondergrens in de MCA. Academy Attendance en RegisterBlast blijven potentiële alternatieven, maar hun geschiktheid hangt af van de verificatie van de resterende `Must`-criteria en de mate waarin zij de beoogde workflow ondersteunen.
 
 Bij de selectie van een oplossing spelen ook de implementatie-inspanning, het onderhoud op lange termijn, de financiële gevolgen en de organisatorische doelstellingen van de Hanze een rol.

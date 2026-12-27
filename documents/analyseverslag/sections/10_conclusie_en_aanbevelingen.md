@@ -1,8 +1,8 @@
-# Conclusie
+# Conclusie {#sec:conclusie}
 
 ## Probleem en requirements
 
-Uit de analyse blijkt dat de behoefte verder gaat dan het aanbieden van een registratiemogelijkheid voor studenten. De belangrijkste uitdaging ligt in het ondersteunen van het registratieproces als geheel.
+Uit de analyse blijkt dat het huidige registratieproces uitvoerbaar is, maar extra administratief werk met zich meebrengt, beperkt flexibel is en onvoldoende inzicht biedt in registraties. De behoefte gaat daarom verder dan het aanbieden van een registratiemogelijkheid voor studenten. De belangrijkste uitdaging ligt in het ondersteunen van het registratieproces als geheel.
 
 Een geschikte oplossing moet medewerkers in staat stellen tijdslotgebonden evenementen aan te maken en te beheren, registratieregels te configureren en deelnemersoverzichten te genereren. Studenten moeten binnen de geldende regels hun eigen registratie kunnen beheren. Naast deze functionele requirements moet de oplossing voldoen aan niet-functionele requirements op het gebied van privacy, security, Brightspace-integratie, onderhoudbaarheid en data-integriteit.
 
@@ -12,9 +12,9 @@ Het ondersteunen van deze requirements kan de hoeveelheid handmatig werk vermind
 
 Uit het marktonderzoek en de initiële beoordeling zijn drie potentiële oplossingen naar voren gekomen: Academy Attendance, RegisterBlast en een maatwerkoplossing.
 
-De MCA laat zien dat alle `Must`-criteria technisch haalbaar zijn voor de maatwerkoplossing. Voor beide SaaS-oplossingen is nog niet vastgesteld of zij aan alle `Must`-criteria voldoen. De maatwerkoplossing behaalt daarnaast de hoogste ondergrens in de gewogen beoordeling, ook onder de onderzochte alternatieve wegingsscenario's.
+De beoordeling van de maatwerkoplossing wijst niet op technische belemmeringen voor het realiseren van de `Must`-criteria. De daadwerkelijke technische haalbaarheid is echter nog niet volledig gevalideerd. Voor beide SaaS-oplossingen is nog niet vastgesteld of zij aan alle `Must`-criteria voldoen. De maatwerkoplossing behaalt daarnaast de hoogste ondergrens in de gewogen beoordeling, ook onder de onderzochte alternatieve wegingsscenario's.
 
-De resultaten geven echter geen definitieve rangschikking. Academy Attendance en RegisterBlast blijven potentiële alternatieven. Hun geschiktheid hangt af van de verificatie van de openstaande requirements en de mate waarin zij het beoogde registratieproces ondersteunen.
+De onderlinge vergelijking biedt daarmee voldoende basis om een oplossingsrichting voor verdere uitwerking te selecteren, maar niet om een definitieve productiebeslissing te nemen.
 
 ## Discussie en vervolg
 
@@ -28,4 +28,6 @@ De gevoeligheidsanalyse laat zien dat de onderzochte wegingsscenario's een beper
 
 Tot slot ontbreekt betrouwbare informatie over de implementatiekosten en onderhoudskosten op lange termijn. Ook vereisen de organisatorische verantwoordelijkheden en productievoorwaarden verdere uitwerking. Het onderzoek biedt daarmee een basis voor een onderbouwde oplossingskeuze, maar stelt niet vast of een oplossing klaar is voor productie.
 
-Het adviesrapport bouwt voort op deze bevindingen. De daaropvolgende ontwerp- en realisatieactiviteiten richten zich op het uitwerken van de gekozen oplossing en het onderzoeken van de technische haalbaarheid door middel van een proof of concept.
+Het adviesrapport bouwt voort op deze bevindingen en behandelt de keuze voor een oplossingsrichting. De vierde en vijfde deelvraag worden verder behandeld in de ontwerp- en realisatieverslagen. Deze richten zich op het uitwerken van de gekozen oplossing en het onderzoeken van de technische haalbaarheid binnen de scope van de POC.
+
+Een volledige validatie van de Brightspace-integratie en de daaraan gekoppelde authenticatie en autorisatie kan niet binnen de beschikbare projecttijd plaatsvinden.
