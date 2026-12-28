@@ -64,7 +64,7 @@ Het configuratiemodel staat in @fig:planning-erd. Een `Event` bevat de gedeelde 
 
 : Planningsgegevens en verantwoordelijkheden {#tbl:h7-schedule-entities}
 
-De `max_capacity` staat zowel op `Event` als op `TimeSlot`. De waarde van het evenement wordt gebruikt tijdens het genereren. De waarde van het tijdslot is de effectieve limiet voor dat slot. Het wijzigen van de standaardwaarde mag de bestaande capaciteiten niet stilzwijgend overschrijven. De precieze werkwijze voor het aanpassen van capaciteiten nadat registraties bestaan, valt onder de geautoriseerde beheerregels en niet onder automatische regeneratie. De minimale groepsgrootte is optioneel (FN-ETM-04).
+De default_max_capacity op Event bepaalt de standaardcapaciteit tijdens het genereren. De max_capacity op TimeSlot is de effectieve limiet voor het betreffende tijdslot. De waarde van het evenement wordt gebruikt tijdens het genereren. De waarde van het tijdslot is de effectieve limiet voor dat slot. Het wijzigen van de standaardwaarde mag de bestaande capaciteiten niet stilzwijgend overschrijven. De precieze werkwijze voor het aanpassen van capaciteiten nadat registraties bestaan, valt onder de geautoriseerde beheerregels en niet onder automatische regeneratie. De minimale groepsgrootte is optioneel (FN-ETM-04).
 
 De planning beschrijft alleen de opgegeven beschikbaarheidsperiodes. Een docent kan tussen twee periodes andere activiteiten hebben. Als twee periodes direct op elkaar aansluiten, vraagt de applicatie of ze samengevoegd moeten worden. Ze worden niet automatisch samengevoegd, omdat verschillende docenten mogelijk verschillende tijdsblokken beoordelen.
 
@@ -96,7 +96,7 @@ Deze prioriteit vormt het uitgangspunt voor het planningsbeleid. De haalbaarheid
 
 ![Planningsvoorstel, validatie, review en bevestiging](assets/generated/generatieproces.png){#fig:generator-flow width=78%}
 
-De generator berekent een voorlopig schema. Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel maken. Na bevestiging van het schema kunnen zij individuele tijdslots blokkeren of weer beschikbaar maken.
+De generator berekent een voorlopig schema. Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel maken. Na bevestiging van het schema kunnen zij individuele tijdslots zonder actieve registraties blokkeren of weer beschikbaar maken.
 Dit kan het aantal beschikbare tijdslots onder het ingestelde aantal brengen. Handmatig tijdslots aanmaken, verwijderen of verplaatsen valt buiten de POC. Veranderingen in de planning zelf vereisen regeneratie.
 
 ## Registraties en capaciteitsmanagement
@@ -116,9 +116,9 @@ Dit model richt zich op het vastleggen van de actuele registratiestatus. Eerdere
 ### Gelijktijdigheidsprotocol
 
 Om de dataconsistentie te waarborgen bij gelijktijdige bewerkingen, gebruikt de POC een vergrendelingsmechanisme. Elke operatie verkrijgt een rijvergrendeling op het bijbehorende `Event`-record voordat gegevens worden gewijzigd.
-Binnen een `transaction.atomic()`-transactie controleert de applicatie de autorisatie van de gebruiker. Daarbij controleert ze de publicatie- en registratiestatus, deadlines, het tijdslot, bestaande registraties en de beschikbare capaciteit. Deze werkwijze voorkomt conflicterende registraties en zorgt dat reguliere registratiehandelingen worden geblokkeerd tijdens het regenereren van de planning. Een bevestigde regeneratie mag bestaande registraties verwijderen. @fig:registration-sequence illustreert het registratieproces [@djangoDocumentation].
+Binnen een `transaction.atomic()`-transactie controleert de applicatie de autorisatie van de gebruiker. Daarbij controleert ze de publicatie- en registratiestatus, deadlines, bestaande registraties en, indien van toepassing, het gekozen tijdslot en de beschikbare capaciteit. Deze werkwijze voorkomt conflicterende registraties en zorgt dat reguliere registratiehandelingen worden geblokkeerd tijdens het regenereren van de planning. Een bevestigde regeneratie mag bestaande registraties verwijderen. @fig:registration-sequence illustreert het registratieproces [@djangoDocumentation].
 
-![Sequentiediagram van een registratie of tijdslotwijziging](assets/generated/registratie_transactie.png){#fig:registration-sequence width=93%}
+![Sequentiediagram van registreren, wijzigen of annuleren](assets/generated/registratietransactie.png){#fig:registration-sequence width=93%}
 
 Het vergrendelingsmechanisme werkt op evenementniveau, ook voor aanvragen voor verschillende tijdslots. Dit is voor de POC eenvoudiger te implementeren dan verschillende onafhankelijke vergrendelingen. PostgreSQL-rijvergrendeling zorgt voor de vereiste coördinatie, mits alle schrijfpaden hetzelfde protocol gebruiken. `transaction.atomic()` alleen is niet voldoende.
 Daarnaast voorkomt de unieke registratieconstraint dat dezelfde student meerdere registratierecords voor één evenement krijgt. Voor deze scenario's worden tests gemaakt [@djangoDocumentation].

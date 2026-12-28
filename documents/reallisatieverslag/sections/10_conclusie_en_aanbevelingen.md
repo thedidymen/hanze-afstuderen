@@ -1,3 +1,0 @@
-# Conclusie en aanbevelingen
-
-conclusie

@@ -76,16 +76,10 @@ diagrams:
     output: assets/generated/lti_launch_sequence.png
     format: png
 
-  - id: datamodel_erd
+  - id: registratietransactie
     type: mermaid
-    source: assets/diagrams/datamodel_erd.mmd
-    output: assets/generated/datamodel_erd.png
-    format: png
-
-  - id: registratie_transactie
-    type: mermaid
-    source: assets/diagrams/registratie_transactie.mmd
-    output: assets/generated/registratie_transactie.png
+    source: assets/diagrams/registratietransactie.mmd
+    output: assets/generated/registratietransactie.png
     format: png
 
   - id: domeinoverzicht
@@ -116,12 +110,6 @@ diagrams:
     type: mermaid
     source: assets/diagrams/registratie_erd.mmd
     output: assets/generated/registratie_erd.png
-    format: png
-
-  - id: registratie_transactie
-    type: mermaid
-    source: assets/diagrams/registratie_transactie.mmd
-    output: assets/generated/registratie_transactie.png
     format: png
 
   - id: regeneratie

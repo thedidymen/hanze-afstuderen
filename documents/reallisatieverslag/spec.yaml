@@ -41,18 +41,19 @@ metadata:
 document:
   input_root: sections
   front_matter:
-    - file: 00_voorwoord.md
-    - file: 01_samenvatting.md
+    - file: 00_begrippen.md
     - generated: toc
       title: Inhoudsopgave
       numbered: false
       listed: false
   main_matter:
     - 03_inleiding.md
-    - 10_conclusie_en_aanbevelingen.md
+    - 04_realisatieaanpak.md
+    - 05_implementatie.md
+    - 06_testen.md
+    - 07_requirements.md
+    - 08_conclusie.md
   back_matter: []
-  appendices:
-    - 30_bijlage_a_interviewleidraad.md
   bibliography:
     enabled: true
     title: Literatuurlijst

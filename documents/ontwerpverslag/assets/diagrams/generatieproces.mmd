@@ -1,15 +1,15 @@
 %% Hoofdlijnen van generatie: daadwerkelijke zoekstrategie wordt tijdens realisatie getoetst.
 flowchart TD
-    A["Docent stelt beschikbaarheid en regels in"] --> B["Controleer harde invoervoorwaarden"]
+    A["Medewerker stelt beschikbaarheid en regels in"] --> B["Controleer harde invoervoorwaarden"]
     B --> C{"Invoer geldig?"}
     C -- "Nee" --> F["Toon configuratiefout"]
     C -- "Ja" --> D["Bereken kandidaten binnen harde grenzen"]
     D --> E{"Geldige planning gevonden?"}
     E -- "Nee" --> F
-    E -- "Ja" --> G["Kies primair optimum:<br/>meeste tijdslots óf langste uniforme duur"]
-    G --> H["Beoordeel pauzeverdeling en lunchvoorkeur"]
+    E -- "Ja" --> G["Bepaal optimale kandidaten:<br/>maximaal aantal tijdslots of maximale uniforme duur"]
+    G --> H["Beoordeel gelijkwaardige kandidaten op:<br/>verdeling over dagen, pauzeverdeling<br/>en pauze- en lunchvoorkeuren"]
     H --> I["Verdeel resttijd volgens bufferstrategie"]
     I --> J["Toon preview en waarschuwingen"]
-    J --> K{"Docent akkoord?"}
+    J --> K{"Medewerker akkoord?"}
     K -- "Nee, aanpassen" --> A
     K -- "Ja" --> L["Sla bevestigde planning op"]

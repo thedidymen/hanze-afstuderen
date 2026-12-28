@@ -96,7 +96,7 @@ Het plannen van een evenement bestaat uit twee delen. Eerst kunnen medewerkers b
 +-----------------------------------------------------------------------------+
 ```
 
-Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel genereren voordat ze de planning bevestigen. Na bevestiging kunnen ze individuele tijdslots blokkeren of weer vrijgeven zonder de rest van de planning te wijzigen. Als er al registraties bestaan, kunnen medewerkers de planning alleen via de afgesproken regeneratieprocedure vervangen. De applicatie blokkeert dan tijdelijk de registratiehandelingen en vraagt expliciete bevestiging voordat zij de bestaande planning en registraties vervangt (FN-DRO-09).
+Medewerkers kunnen de instellingen aanpassen en een nieuw voorstel genereren voordat ze de planning bevestigen. Na bevestiging kunnen ze individuele tijdslots zonder actieve registraties blokkeren of weer vrijgeven zonder de rest van de planning te wijzigen. Medewerkers kunnen een bevestigde planning alleen via de afgesproken regeneratieprocedure vervangen. De applicatie blokkeert dan tijdelijk de registratiehandelingen en vraagt expliciete bevestiging voordat zij de bestaande planning en registraties vervangt (FN-DRO-09).
 
 Deelnemersbeheer:
 

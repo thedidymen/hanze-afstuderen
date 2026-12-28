@@ -1,3 +1,0 @@
-# Voorwoord {.unnumbered}
-
-voorwoord

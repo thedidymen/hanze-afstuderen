@@ -49,7 +49,7 @@ Geautoriseerde gebruikers kunnen een nieuw evenement aanmaken binnen hun Brights
 
 Een evenement bevat informatie zoals een naam, beschrijving, coursecontext, locatie en docent. De docent/regisseur stelt ook een openingstijd voor de registratie, een sluitingstijd en een annuleringsdeadline in. Evenementen hebben één of meer beschikbaarheidsperiodes. Deze periodes geven de beschikbare tijd aan waarbinnen tijdslots en pauzes worden gepland.
 
-De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat het beschikbaar wordt voor studenten. Een evenement kan worden gepubliceerd zodra de configuratie compleet is. Een evenement zonder registraties kan worden verwijderd of bewerkt. Wanneer registraties bestaan, verloopt het vervangen van de bevestigde planning via de regeneratieprocedure, met een waarschuwing en expliciete bevestiging.
+De tool laat docenten/regisseurs een evenement aanmaken en instellen voordat het beschikbaar wordt voor studenten. Een evenement kan worden gepubliceerd zodra de configuratie compleet is. Een evenement zonder registraties kan worden verwijderd of bewerkt. Het vervangen van een bevestigde planning verloopt via de regeneratieprocedure, ongeacht of er registraties bestaan. Dit vereist een waarschuwing en expliciete bevestiging.
 
 Deze functionaliteit is beschreven in de requirements FN-ETM-01, FN-ETM-02, FN-DRO-04 en FN-DRO-09.
 
