@@ -17,3 +17,15 @@ De POC is beoordeeld aan de hand van de oorspronkelijke requirements en priorite
 
 Alle Must-requirements zijn ten minste gedeeltelijk gerealiseerd. De resterende beperkingen hebben voornamelijk betrekking op de integratie binnen de bestaande Hanze-omgeving, privacy en security, en validatie door eindgebruikers.
 
+## Gedeeltelijk gerealiseerde en openstaande requirements {#sec:openstaande-requirements}
+
+De lokale LTI-integratie toont aan dat de applicatie een geverifieerde gebruikersidentiteit, rol en coursecontext kan verkrijgen en gebruiken. De daadwerkelijke integratie met Brightspace en de SSO-omgeving van de Hanze is nog niet gevalideerd. NRPS is niet geïmplementeerd, waardoor het deelnemersbeheer beperkt blijft tot bekende courseleden.
+
+De applicatie bevat privacy- en securitymaatregelen, waaronder coursegebonden toegangsbeperkingen en dataminimalisatie. Deze maatregelen zijn lokaal getest, maar moeten nog worden beoordeeld bij het gebruik van daadwerkelijke persoonsgegevens en de integratie met externe systemen. Daarnaast blijven de bevindingen uit @sec:technische-reviews aandachtspunten voor verdere ontwikkeling.
+
+Medewerkers kunnen evenementen configureren en publiceren via de gebruikersinterface, zonder technische interventie. Deze workflow is handmatig getest. Of medewerkers deze taken ook zelfstandig kunnen uitvoeren, is nog niet geëvalueerd met eindgebruikers.
+
+Technische fouten, zoals fouten tijdens een LTI-launch, worden vastgelegd in de applicatielogs. Daarnaast houdt de applicatie een audittrail bij van wijzigingen aan registraties en evenementen. Hierbij wordt vastgelegd wie welke handeling heeft uitgevoerd, op welk onderdeel en op welk moment. Aanmeldingen worden nog niet opgenomen in deze audittrail. Monitoring en alarmering voor het bewaken van de werking en beschikbaarheid van de applicatie zijn nog niet geïmplementeerd.
+
+Drie `Could`-requirements zijn niet geïmplementeerd: herbruikbare evenementstructuren, het gefaseerd vrijgeven van tijdslots en het beperken van evenementen tot specifieke groepen of secties. Deze functionaliteit heeft tijdens de ontwikkeling van de POC geen prioriteit gekregen.
+
