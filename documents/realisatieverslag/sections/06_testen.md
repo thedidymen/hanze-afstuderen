@@ -49,13 +49,13 @@ Op 2 januari 2027 zijn aanvullende kwaliteitsmetingen uitgevoerd. De resultaten 
 
 De coverage- en complexiteitsmetingen sluiten testcode en databasemigraties uit.
 
-Met coverage wordt inzicht verkregen in welke delen van de applicatie door de tests worden uitgevoerd. Statementdekking geeft aan welk percentage van de uitvoerbare statements is bereikt. Branchdekking kijkt daarnaast naar de verschillende vertakkingen in de code, bijvoorbeeld beide uitkomsten van een conditionele controle.
+Met coverage wordt inzicht verkregen in welke delen van de applicatie door de tests worden uitgevoerd. Statementdekking geeft aan welk percentage van de uitvoerbare statements is bereikt. Branchdekking kijkt daarnaast naar de verschillende vertakkingen in de code, bijvoorbeeld beide uitkomsten van een conditionele controle [@coverageBranchMeasurement].
 
-Het verschil tussen beide percentages geeft aan dat niet alle vertakkingen in de uitgevoerde code zijn getest. Een hoge coverage betekent overigens niet dat de uitgevoerde code ook correct functioneert. Dit hangt mede af van wat de tests daadwerkelijk controleren.
+Het verschil tussen beide percentages geeft aan dat niet alle vertakkingen in de uitgevoerde code zijn getest. Een hoge coverage betekent overigens niet dat de uitgevoerde code ook correct functioneert. Dit hangt mede af van wat de tests daadwerkelijk controleren [@bender2020testing].
 
-Cyclomatische complexiteit geeft inzicht in het aantal onafhankelijke uitvoeringspaden binnen een functie. Naarmate een functie meer beslispunten bevat, neemt ook het aantal te begrijpen en te testen scenario's toe. De meting helpt daarmee functies te identificeren die extra aandacht verdienen bij het testen en onderhouden van de applicatie.
+Cyclomatische complexiteit geeft inzicht in het aantal onafhankelijke uitvoeringspaden binnen een functie. Naarmate een functie meer beslispunten bevat, neemt ook het aantal te begrijpen en te testen scenario's toe. De meting helpt daarmee functies te identificeren die extra aandacht verdienen bij het testen en onderhouden van de applicatie [@radonCodeMetrics].
 
-Radon gebruikt een classificatie van A tot en met F, waarbij A de laagste complexiteit vertegenwoordigt. Van de 396 geanalyseerde functies, methoden en klassen hebben er 14 een C-classificatie gekregen. Er zijn geen D-, E- of F-classificaties gevonden.
+Radon gebruikt een classificatie van A tot en met F, waarbij A de laagste complexiteit vertegenwoordigt [@radonClassification]. Van de 396 geanalyseerde functies, methoden en klassen hebben er 14 een C-classificatie gekregen. Er zijn geen D-, E- of F-classificaties gevonden.
 
 De hoogste complexiteit komt voornamelijk voor bij autorisatie- en validatiefuncties, waarin meerdere voorwaarden worden gecontroleerd. Een hogere complexiteit is daarmee niet automatisch een indicatie van een slechte implementatie.
 
