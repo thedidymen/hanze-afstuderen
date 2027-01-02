@@ -65,7 +65,7 @@ De metingen geven aanvullend inzicht in de implementatie, maar bewijzen op zichz
 
 ## Technische reviews {#sec:technische-reviews}
 
-Vijf technische reviews zijn uitgevoerd met behulp van Codex in afzonderlijke sessies. Naast het toetsen van de implementatie aan het technisch ontwerp is de bestaande testsuite uitgevoerd en zijn aanvullende tests uitgevoerd.
+Vijf technische reviews zijn uitgevoerd met behulp van Codex in afzonderlijke sessies. Naast het toetsen van de implementatie aan het technisch ontwerp zijn de bestaande testsuite en aanvullende tests uitgevoerd.
 
 De review van het evenementbeheer bracht een defect in de detailpagina van een evenement aan het licht. Eerder opgeslagen beschikbaarheidsperioden werden niet getoond, waardoor de bijbehorende beheeracties niet toegankelijk waren. De bestaande HTTP-tests hadden dit niet gedetecteerd omdat deze rechtstreeks gebruikmaakten van de URL's van de beheeracties. Er zijn regressietests toegevoegd om te controleren of de opgeslagen perioden en bijbehorende beheeracties zichtbaar zijn.
 
@@ -94,7 +94,7 @@ Andere bevindingen hebben voornamelijk betrekking op omstandigheden die binnen d
 
 ## Functionele validatie {#sec:functionele-validatie}
 
-De dertien acceptatie criteria geven de middelen om de functionele ontwikkeling tijdens het programmeren te volgen. @tbl:voortgang-validatie laat de progressie zien aan het einde van elke ontwikkel blok. 
+De dertien acceptatiecriteria zijn gebruikt om de voortgang van de functionele validatie tijdens de ontwikkeling te volgen. @tbl:voortgang-validatie laat de voortgang aan het einde van elk realisatieblok zien.
 
 | Realisatieblok | Geslaagd | Gedeeltelijk | Niet volledig getest |
 |---|---:|---:|---:|
@@ -105,9 +105,9 @@ De dertien acceptatie criteria geven de middelen om de functionele ontwikkeling 
 
 : Voortgang van de lokale technische validatie {#tbl:voortgang-validatie}
 
-Naast de geautomatiseerde testen, is de applicatie handmatig gestest in de browser. Een evenement met meerdere beschikbaarheids periodes is gecreeerd en gepubliseert, hierna konden studenten zich registreren voor de verschillende tijdslots. Deelnemer beheer, printen, regeneratie en toegang restricties zijn ook hier getest. 
+Naast de geautomatiseerde tests is de applicatie handmatig getest in de browser. Een evenement met meerdere beschikbaarheidsperioden is aangemaakt en gepubliceerd. Hierna konden studenten zich registreren voor verschillende tijdslots. Ook deelnemersbeheer, afdrukken, regeneratie en toegangsbeperkingen zijn in de browser getest.
 
-De laatste validatie resultaten staan in @tbl:acceptatiecriteria-resultaten.
+De uiteindelijke validatieresultaten staan in @tbl:acceptatiecriteria-resultaten.
 
 | ID | Acceptatiecriterium (verkort) | Validatiemethode | Resultaat |
 |---|---|---|---|
@@ -127,6 +127,6 @@ De laatste validatie resultaten staan in @tbl:acceptatiecriteria-resultaten.
 
 : Resultaten van de lokale technische validatie {#tbl:acceptatiecriteria-resultaten}
 
-AC-10 blijft gedeeltelijk gevalideert om dat de eigenlijke course contex en rollen binnen de Brightspace omgeving van de Hanze niet geverifieert kan worden. Een reguliere transactie kan nog worden afgerond wanneer de toegangsrechten na de laatste autorisatiecontrole worden ingetrokken.
+AC-10 blijft gedeeltelijk gevalideerd omdat de daadwerkelijke coursecontext en rollen binnen de Brightspace-omgeving van de Hanze nog niet konden worden geverifieerd. Een reguliere transactie kan nog worden afgerond wanneer de toegangsrechten na de laatste autorisatiecontrole worden ingetrokken.
 
-De acceptatie resultaten relateren to de validatie van de lokale POC. Er is nog geen acceptatie of evaluatie door de eindgebruikers gedaan. Het acceptatie- en demonstratiedraaiboek in @sec:acceptatie-en-demonstratiedraaiboek beschrijft de testscenario's en vormt de basis voor verdere validatie. 
+De acceptatieresultaten hebben betrekking op de technische validatie van de lokale POC. Eindgebruikers hebben de applicatie nog niet geëvalueerd en er heeft nog geen formele acceptatie plaatsgevonden. Het acceptatie- en demonstratiedraaiboek in @sec:acceptatie-en-demonstratiedraaiboek beschrijft de testscenario's en vormt de basis voor verdere validatie.
