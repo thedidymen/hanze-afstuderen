@@ -33,3 +33,24 @@ Omdat er geen Brightspace-testomgeving van de Hanze beschikbaar was, is een loka
 Een aparte demonstratielogin maakt het mogelijk de applicatie onafhankelijk van de LTI-integratie te testen. Deze login creëert een fictieve gebruikers- en coursecontext zonder gebruik te maken van het LTI-protocol.
 
 De integratie binnen de Brightspace-omgeving van de Hanze en de bijbehorende browserbeperkingen zijn nog niet gevalideerd. NRPS-synchronisatie is niet geïmplementeerd.
+
+## Registratie en gegevensintegriteit {#sec:registratie-en-gegevensintegriteit}
+
+Een belangrijke voorwaarde voor het registratieproces is dat een student maximaal één actieve registratie per evenement kan hebben. Om dit te waarborgen, dwingt een databaseconstraint een unieke combinatie van gebruiker en evenement af [@postgresqlConstraints]. Geannuleerde registraties blijven in de database en worden opnieuw geactiveerd wanneer een student zich opnieuw registreert.
+
+Het evenement is via de relaties tussen het tijdslot, de beschikbaarheidsperiode en de evenementdag te achterhalen. Door het evenement ook rechtstreeks in de registratie vast te leggen, kan de database de unieke combinatie van gebruiker en evenement afdwingen. Deze redundantie vereist wel een aanvullende controle in de registratieservice om vast te stellen dat het geselecteerde tijdslot daadwerkelijk bij hetzelfde evenement hoort.
+
+Databaseconstraints alleen voorkomen niet dat twee studenten zich gelijktijdig registreren voor de laatste beschikbare plaats. De applicatie combineert hiervoor atomaire transacties met rijvergrendeling in PostgreSQL [@djangoTransactions; @postgresqlLocking]. Elke registratietransactie vergrendelt het bijbehorende evenement voordat de applicatie de actuele autorisatie, deadlines, beschikbaarheid en capaciteit controleert.
+
+@fig:gelijktijdige-registratie illustreert hoe een tweede transactie wacht totdat de eerste is afgerond, voordat deze de actuele capaciteit controleert.
+
+![Gelijktijdige registratie voor de laatste beschikbare plaats](assets/generated/gelijktijdige_registratie.png){#fig:gelijktijdige-registratie width=95%}
+
+Het vergrendelen van het evenement in plaats van individuele tijdslots vermindert de complexiteit van handelingen die meerdere tijdslots beïnvloeden, zoals het wijzigen van een registratie of het regenereren van een planning. Een nadeel is dat wijzigingen binnen hetzelfde evenement sequentieel worden verwerkt.
+
+Wanneer een student van tijdslot verandert, wijzigt de applicatie de bestaande registratie in plaats van deze te annuleren en een nieuwe aan te maken. Als de handeling mislukt, blijft de oorspronkelijke registratie intact. De applicatie legt relevante auditr egels binnen dezelfde transactie vast.
+
+De applicatie controleert de actuele autorisatie opnieuw nadat de evenementvergrendeling is verkregen. Een lopende transactie kan echter nog afronden wanneer de autorisatie na deze laatste controle wordt ingetrokken. Bij het annuleren van een registratie controleert de applicatie bovendien of het ingediende formulier nog overeenkomt met de actuele registratie. Niet alle handelingen beschikken over deze aanvullende controle.
+
+De studentselectors retourneren data transfer objects (DTO's) met uitsluitend de gegevens die nodig zijn voor de studenteninterface, waaronder de geaggregeerde bezetting van tijdslots en de eigen registratie. Individuele registratierecords van andere studenten worden niet aan de presentatie doorgegeven.
+

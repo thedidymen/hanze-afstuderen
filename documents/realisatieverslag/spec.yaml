@@ -77,6 +77,12 @@ diagrams:
     output: assets/generated/gerealiseerde_lti_launch.png
     format: png
 
+  - id: gelijktijdige_registratie
+    type: mermaid
+    source: assets/diagrams/gelijktijdige_registratie.mmd
+    output: assets/generated/gelijktijdige_registratie.png
+    format: png
+
 output:
   directory: output
   basename: realisatieverslag

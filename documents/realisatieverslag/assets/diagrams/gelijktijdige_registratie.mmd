@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant A as Transactie A
+    participant B as Transactie B
+    participant D as PostgreSQL
+
+    Note over A,B: Twee studenten willen de laatste beschikbare plaats
+
+    A->>D: Start transactie en vergrendel Event
+    D-->>A: Vergrendeling verkregen
+
+    B->>D: Start transactie en vergrendel Event
+    Note over B,D: Transactie B wacht
+
+    A->>D: Lees actuele bezetting
+    D-->>A: Eén plaats beschikbaar
+    A->>D: Sla registratie en auditregel op
+    A->>D: Commit
+
+    D-->>B: Vergrendeling verkregen
+    B->>D: Lees actuele bezetting
+    D-->>B: Geen plaats beschikbaar
+    B->>D: Rollback
+
+    Note over A: Registratie geslaagd
+    Note over B: Registratie geweigerd
