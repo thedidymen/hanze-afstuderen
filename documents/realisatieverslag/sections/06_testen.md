@@ -62,3 +62,32 @@ De hoogste complexiteit komt voornamelijk voor bij autorisatie- en validatiefunc
 De meting van de codeomvang omvat ook HTML en CSS. De testcode is ongeveer anderhalf keer zo omvangrijk als de applicatiecode.
 
 De metingen geven aanvullend inzicht in de implementatie, maar bewijzen op zichzelf niet dat de code correct of veilig is.
+
+## Technische reviews {#sec:technische-reviews}
+
+Vijf technische reviews zijn uitgevoerd met behulp van Codex in afzonderlijke sessies. Naast het toetsen van de implementatie aan het technisch ontwerp is de bestaande testsuite uitgevoerd en zijn aanvullende tests uitgevoerd.
+
+De review van het evenementbeheer bracht een defect in de detailpagina van een evenement aan het licht. Eerder opgeslagen beschikbaarheidsperioden werden niet getoond, waardoor de bijbehorende beheeracties niet toegankelijk waren. De bestaande HTTP-tests hadden dit niet gedetecteerd omdat deze rechtstreeks gebruikmaakten van de URL's van de beheeracties. Er zijn regressietests toegevoegd om te controleren of de opgeslagen perioden en bijbehorende beheeracties zichtbaar zijn.
+
+Een andere bevinding betrof de bevestiging van destructieve handelingen. Ongeldige bevestigingswaarden, zoals `0` en `no`, werden geaccepteerd bij het verwijderen van een evenement en het regenereren van een planning. Hierdoor konden gegevens onbedoeld worden verwijderd. De bevestigingsvalidatie is aangescherpt en met regressietests voor ontbrekende, ongeldige en dubbele bevestigingswaarden gecontroleerd.
+
+Ook bij de LTI-integratie zijn tekortkomingen vastgesteld, waaronder het hergebruik van een eerder gevalideerde launch en het accepteren van tokens die naast de geregistreerde ontvanger ook een onbekende ontvanger bevatten. Beide bevindingen zijn opgelost. De aangescherpte tokenvalidatie is na de laatste review met aanvullende regressietests gecontroleerd, maar niet opnieuw afzonderlijk gereviewd.
+
+Niet alle bevindingen zijn opgelost. @tbl:open-reviewbevindingen geeft een overzicht van de belangrijkste resterende bevindingen en mogelijke vervolgmaatregelen.
+
+| Bevinding | Gevolg | Vervolgmaatregel |
+|---|---|---|
+| Verouderd registratieformulier | Een student kan een recentere eigen registratie overschrijven. | Aanvullende versiecontrole. |
+| Verouderd annuleringsformulier bij regeneratie | Recentere kandidaatwijzigingen kunnen verloren gaan. De oorspronkelijke planning blijft intact. | Controle van de kandidaatrevisie. |
+| Gelijktijdige intrekking van autorisatie | Een reeds toegelaten reguliere transactie kan nog worden afgerond. | Heroverwegen van de autorisatiegrens. |
+| Externe browserintegratie | Een LTI-launch vanuit een externe site kan mislukken door browserbeveiliging. | Configuratie en validatie binnen Brightspace. |
+| Gelijktijdige instroom van studenten | De deelnemersselectie kan tijdelijk een fout geven. | Consistent ophalen van gegevens. |
+| Gelijke of ontbrekende docentnamen | Medewerkers kunnen docenten niet altijd onderscheiden. | Onderscheidende labels in de gebruikersinterface. |
+| Vooraf inconsistente registratiegegevens | Het verwijderen van een evenement kan een serverfout veroorzaken. De transactie wordt teruggedraaid. | Aanvullende validatie en foutafhandeling. |
+| Toegankelijkheid van beheeracties | Herhaalde actieknoppen zijn zonder tabelcontext niet altijd onderscheidbaar. | Beschrijvende toegankelijke namen toevoegen. |
+
+: Resterende bevindingen uit de technische reviews {#tbl:open-reviewbevindingen}
+
+De gevolgen van de verouderde formulieren zijn begrensd. De autorisatie- en capaciteitscontroles blijven van toepassing en de oorspronkelijke planning blijft bij annulering van regeneratie behouden. Er is daarom voor gekozen om tijdens de afronding van de POC geen verdere wijzigingen aan de kernservices door te voeren. Voor de demonstratie wordt per gebruiker met één actuele bewerkingspagina gewerkt.
+
+Andere bevindingen hebben voornamelijk betrekking op omstandigheden die binnen de lokale POC met fictieve gebruikers niet of beperkt voorkomen. Deze vormen aandachtspunten bij verdere ontwikkeling en integratie binnen de Hanze.
