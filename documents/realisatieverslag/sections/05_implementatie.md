@@ -105,7 +105,9 @@ Bij de bevestiging controleert de applicatie binnen de registratietransactie de 
 
 De applicatie maakt onderscheid tussen wijzigingen aan de metadata, zoals de locatie en registratiedeadlines, en wijzigingen aan het schema. Metadata kan worden gewijzigd zonder de bestaande registratierecords aan te passen. Het verwijderen van een evenement is alleen toegestaan als er geen registratierecords bestaan, inclusief geannuleerde registraties.
 
-Regeneratie van een schema volgt een afzonderlijke procedure. Bestaande registraties kunnen niet noodzakelijkerwijs worden overgezet naar het nieuwe schema. Zodra de regeneratie start, blokkeert de applicatie alle registratiehandelingen. De medewerker bewerkt vervolgens een afzonderlijke kandidaatconfiguratie, terwijl het oorspronkelijke schema en de registraties intact blijven. Dit voorkomt dat een databasetransactie open blijft staan terwijl de medewerker wijzigingen aanbrengt.
+Regeneratie van een schema volgt een afzonderlijke procedure. @fig:gerealiseerde-regeneratie illustreert het regeneratieproces en de mogelijke uitkomsten. Bestaande registraties kunnen niet noodzakelijkerwijs worden overgezet naar het nieuwe schema. Zodra de regeneratie start, blokkeert de applicatie alle registratiehandelingen. De medewerker bewerkt vervolgens een afzonderlijke kandidaatconfiguratie, terwijl het oorspronkelijke schema en de registraties intact blijven. Dit voorkomt dat een databasetransactie open blijft staan terwijl de medewerker wijzigingen aanbrengt.
+
+![Gerealiseerde regeneratieprocedure met transactiegrenzen](assets/generated/gerealiseerde_regeneratie.png){#fig:gerealiseerde-regeneratie width=95%}
 
 Voor de bevestiging toont de applicatie het voorgestelde schema en het aantal registraties dat bij bevestiging wordt verwijderd. Tijdens de bevestiging controleert de applicatie opnieuw de kandidaatconfiguratie, de autorisatie en de actuele toestand.
 
@@ -113,6 +115,20 @@ Na expliciete bevestiging verwijdert de applicatie alle bestaande registraties, 
 
 Wanneer de transactie mislukt, blijven het oorspronkelijke schema en de registraties intact. De registratieschorsing blijft actief totdat de regeneratie succesvol is afgerond, geannuleerd of hersteld. Een geautoriseerde medewerker kan een verlopen of verlaten regeneratiepoging herstellen.
 
-@fig:gerealiseerde-regeneratie illustreert het regeneratieproces en de mogelijke uitkomsten.
+## Gebruikersinterface en ontwerpafwijkingen {#sec:gebruikersinterface-en-ontwerpafwijkingen}
 
-![Gerealiseerde regeneratieprocedure met transactiegrenzen](assets/generated/gerealiseerde_regeneratie.png){#fig:gerealiseerde-regeneratie width=95%}
+De applicatie biedt afzonderlijke interfaces voor studenten en medewerkers. Beide interfaces tonen de huidige course, gebruiker en rol. Daarnaast gebruiken ze dezelfde regels voor het bepalen van de beschikbaarheid van tijdslots.
+
+De handmatige browsertests tijdens de ontwikkeling hebben geleid tot verschillende verbeteringen, waaronder duidelijkere actieknoppen, extra feedback bij ongeldige invoer en het bij elkaar plaatsen van de waarschuwing en bevestigingsknop voor regeneratie. Deze verbeteringen zijn gebaseerd op observaties tijdens de ontwikkeling. Eindgebruikers hebben de gerealiseerde interface nog niet geëvalueerd.
+
+De interface bevat basismaatregelen voor toegankelijkheid, zoals zichtbare toetsenbordfocus, beschrijvende formulierlabels, tabelkoppen en tekstuele statusindicatoren naast kleurgebruik.
+
+Het ontwerp beschrijft het gebruik van Brightspace UI Web Components en een interactieve planningspreview. Tijdens de implementatie is gekozen voor het behouden van de bestaande Django-templates, HTML en CSS om de implementatiecomplexiteit binnen de beschikbare tijd te beperken.
+
+De applicatie genereert de preview van het schema op de server. Medewerkers kunnen de configuratie aanpassen en een nieuwe preview genereren, maar kunnen individuele tijdslots niet interactief aanpassen binnen de preview.
+
+@fig:studenteninterface en @fig:medewerkersinterface tonen de gerealiseerde interfaces voor studenten en medewerkers.
+
+![Gerealiseerde studenteninterface](assets/images/student.png){#fig:studenteninterface width=95%}
+
+![Gerealiseerde medewerkersinterface](assets/images/medewerker.png){#fig:medewerkersinterface width=95%}
