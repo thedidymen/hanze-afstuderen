@@ -1,0 +1,33 @@
+sequenceDiagram
+    participant P as Platformsimulator
+    participant B as Browser
+    participant S as Sign-Up Tool
+    participant D as PostgreSQL
+
+    P->>B: Start LTI-launch
+    B->>S: OIDC-logininitiatie
+    S->>D: Registreer loginpoging
+    Note over S,D: State, nonce, browserbinding en geldigheid
+    S-->>B: OIDC-redirect
+    B->>P: Autorisatieverzoek
+    P-->>B: Ondertekend ID-token
+    B->>S: State en ID-token
+    S->>S: Valideer token en claims
+
+    alt Ongeldig token
+        S-->>B: Toegang geweigerd
+    else Geldig token
+        S->>D: Start transactie en vergrendel loginpoging
+        D-->>S: Actuele loginpoging
+        S->>S: Controleer binding, geldigheid en gebruik
+
+        alt Geldige, ongebruikte loginpoging
+            S->>D: Registreer gebruik en commit
+            S->>D: Synchroniseer gebruiker, course en rol
+            S->>S: Maak geverifieerde sessie
+            S-->>B: Redirect naar applicatie
+        else Ongeldige of gebruikte loginpoging
+            S->>D: Rollback
+            S-->>B: Toegang geweigerd
+        end
+    end

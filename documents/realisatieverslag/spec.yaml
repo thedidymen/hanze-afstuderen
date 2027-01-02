@@ -70,6 +70,12 @@ diagrams:
     source: assets/diagrams/gerealiseerde_architectuur.mmd
     output: assets/generated/gerealiseerde_architectuur.png
     format: png
+  
+  - id: gerealiseerde_lti_launch
+    type: mermaid
+    source: assets/diagrams/gerealiseerde_lti_launch.mmd
+    output: assets/generated/gerealiseerde_lti_launch.png
+    format: png
 
 output:
   directory: output
