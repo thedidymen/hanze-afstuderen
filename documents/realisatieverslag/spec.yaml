@@ -54,6 +54,8 @@ document:
     - 07_requirements.md
     - 08_conclusie.md
   back_matter: []
+  appendices:
+    - 30_demonstratiedraaiboek.md
   bibliography:
     enabled: true
     title: Literatuurlijst

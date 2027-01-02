@@ -91,3 +91,42 @@ Niet alle bevindingen zijn opgelost. @tbl:open-reviewbevindingen geeft een overz
 De gevolgen van de verouderde formulieren zijn begrensd. De autorisatie- en capaciteitscontroles blijven van toepassing en de oorspronkelijke planning blijft bij annulering van regeneratie behouden. Er is daarom voor gekozen om tijdens de afronding van de POC geen verdere wijzigingen aan de kernservices door te voeren. Voor de demonstratie wordt per gebruiker met één actuele bewerkingspagina gewerkt.
 
 Andere bevindingen hebben voornamelijk betrekking op omstandigheden die binnen de lokale POC met fictieve gebruikers niet of beperkt voorkomen. Deze vormen aandachtspunten bij verdere ontwikkeling en integratie binnen de Hanze.
+
+## Functionele validatie {#sec:functionele-validatie}
+
+De dertien acceptatie criteria geven de middelen om de functionele ontwikkeling tijdens het programmeren te volgen. @tbl:voortgang-validatie laat de progressie zien aan het einde van elke ontwikkel blok. 
+
+| Realisatieblok | Geslaagd | Gedeeltelijk | Niet volledig getest |
+|---|---:|---:|---:|
+| 3 | 6 | 1 | 6 |
+| 4 | 9 | 1 | 3 |
+| 5 | 12 | 1 | 0 |
+| 6 | 12 | 1 | 0 |
+
+: Voortgang van de lokale technische validatie {#tbl:voortgang-validatie}
+
+Naast de geautomatiseerde testen, is de applicatie handmatig gestest in de browser. Een evenement met meerdere beschikbaarheids periodes is gecreeerd en gepubliseert, hierna konden studenten zich registreren voor de verschillende tijdslots. Deelnemer beheer, printen, regeneratie en toegang restricties zijn ook hier getest. 
+
+De laatste validatie resultaten staan in @tbl:acceptatiecriteria-resultaten.
+
+| ID | Acceptatiecriterium (verkort) | Validatiemethode | Resultaat |
+|---|---|---|---|
+| AC-01 | Evenement en beschikbaarheidsperioden aanmaken | Service-, HTTP- en browsertests | Geslaagd |
+| AC-02 | Tijdslots genereren | Generator- en integratietests | Geslaagd |
+| AC-03 | Registreren binnen capaciteit | Service-, HTTP- en browsertests | Geslaagd |
+| AC-04 | Eén actieve registratie per evenement | Model- en servicetests | Geslaagd |
+| AC-05 | Privacy van studenten | Selector- en HTTP-tests | Geslaagd |
+| AC-06 | Registratie wijzigen | Service- en HTTP-tests | Geslaagd |
+| AC-07 | Deelnemerslijsten bekijken | Selector-, HTTP- en browsertests | Geslaagd |
+| AC-08 | Expliciete capaciteitsoverschrijding | Service-, HTTP- en concurrencytests | Geslaagd |
+| AC-09 | Gegevensintegriteit bij gelijktijdige registraties | PostgreSQL-concurrencytests | Geslaagd |
+| AC-10 | Course- en rolgebonden toegang | Autorisatie-, LTI- en browsertests | Gedeeltelijk |
+| AC-11 | Annuleringsdeadline | Service- en HTTP-tests | Geslaagd |
+| AC-12 | Veilige regeneratie | Service-, HTTP-, concurrency- en browsertests | Geslaagd |
+| AC-13 | Tijdslots blokkeren en vrijgeven | Service-, HTTP- en concurrencytests | Geslaagd |
+
+: Resultaten van de lokale technische validatie {#tbl:acceptatiecriteria-resultaten}
+
+AC-10 blijft gedeeltelijk gevalideert om dat de eigenlijke course contex en rollen binnen de Brightspace omgeving van de Hanze niet geverifieert kan worden. Een reguliere transactie kan nog worden afgerond wanneer de toegangsrechten na de laatste autorisatiecontrole worden ingetrokken.
+
+De acceptatie resultaten relateren to de validatie van de lokale POC. Er is nog geen acceptatie of evaluatie door de eindgebruikers gedaan. Het acceptatie- en demonstratiedraaiboek in @sec:acceptatie-en-demonstratiedraaiboek beschrijft de testscenario's en vormt de basis voor verdere validatie. 
