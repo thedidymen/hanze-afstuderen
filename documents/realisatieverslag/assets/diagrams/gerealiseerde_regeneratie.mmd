@@ -1,0 +1,13 @@
+flowchart TB
+    I["Oorspronkelijke planning<br/>en registraties"] --> S["Starttransactie<br/>Vergrendel evenement; controleer bevoegdheid<br/>Activeer registratieschorsing"]
+    S --> K["Bewerk kandidaat en beoordeel preview<br/>Oorspronkelijke gegevens blijven intact<br/>Geen open transactie tijdens gebruikersinteractie"]
+
+    K -->|Bevestigen| C["Bevestigingstransactie<br/>Hercontrole en hergeneratie<br/>Verwijder registraties; vervang planning<br/>Audit, revisie en vrijgave"]
+    K -->|Annuleren of gecontroleerd herstel| A["Annulerings- of hersteltransactie<br/>Controleer bevoegdheid en poging<br/>Verwijder kandidaat<br/>Audit, revisie en vrijgave"]
+
+    C -->|Commit| N["Nieuwe planning<br/>Registratieschorsing opgeheven"]
+    C -->|Rollback| F["Oorspronkelijke gegevens intact<br/>Registratieschorsing blijft actief"]
+    A -->|Commit| O["Oorspronkelijke gegevens intact<br/>Registratieschorsing opgeheven"]
+
+    classDef tx fill:#fff3cd,stroke:#9b7a24,color:#222
+    class S,C,A tx

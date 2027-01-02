@@ -89,6 +89,12 @@ diagrams:
     output: assets/generated/allocatiealgoritmen.png
     format: png
 
+  - id: gerealiseerde_regeneratie
+    type: mermaid
+    source: assets/diagrams/gerealiseerde_regeneratie.mmd
+    output: assets/generated/gerealiseerde_regeneratie.png
+    format: png
+
 output:
   directory: output
   basename: realisatieverslag

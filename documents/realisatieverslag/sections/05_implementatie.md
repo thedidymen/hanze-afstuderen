@@ -93,4 +93,26 @@ Deze metingen hebben uitsluitend betrekking op het allocatiealgoritme, niet op h
 
 Medewerkers kunnen de gegenereerde planning bekijken voordat zij deze bevestigen. Tijdens de bevestiging genereert en valideert de applicatie de planning opnieuw aan de hand van de actuele configuratie. Hiermee voorkomt de applicatie dat een verouderd planningsvoorstel wordt opgeslagen. Publicatie is een afzonderlijke handeling die het evenement beschikbaar maakt voor studenten.
 
+## Deelnemersbeheer en regeneratie {#sec:deelnemersbeheer-en-regeneratie}
 
+Naast het creëren en publiceren van evenementen ondersteunt de applicatie het beheer van bestaande evenementen en hun registraties. Hierbij maakt de applicatie onderscheid tussen wijzigingen aan individuele registraties en wijzigingen aan het volledige schema.
+
+Medewerkers kunnen registraties inzien en filteren, deelnemerslijsten afdrukken en deelnemers registreren, verplaatsen of annuleren, ook buiten de voor studenten geldende registratietermijnen.
+
+Wanneer een tijdslot zijn maximale capaciteit heeft bereikt, kunnen medewerkers deze capaciteit expliciet overschrijden. De applicatie vraagt hiervoor om een aanvullende bevestiging en genereert een ondertekend token dat vijf minuten geldig is. Het token bevat onder andere de identiteit van de medewerker, de betreffende student, de gewenste handeling, het tijdslot en de actuele bezetting en capaciteit.
+
+Bij de bevestiging controleert de applicatie binnen de registratietransactie de geldigheid van het token en vergelijkt de gegevens met de actuele toestand in de database. Hiermee voorkomt de applicatie dat een capaciteitsoverschrijding onder gewijzigde omstandigheden wordt verwerkt. Geblokkeerde tijdslots blijven onbeschikbaar, ook bij een bevestigde capaciteitsoverschrijding.
+
+De applicatie maakt onderscheid tussen wijzigingen aan de metadata, zoals de locatie en registratiedeadlines, en wijzigingen aan het schema. Metadata kan worden gewijzigd zonder de bestaande registratierecords aan te passen. Het verwijderen van een evenement is alleen toegestaan als er geen registratierecords bestaan, inclusief geannuleerde registraties.
+
+Regeneratie van een schema volgt een afzonderlijke procedure. Bestaande registraties kunnen niet noodzakelijkerwijs worden overgezet naar het nieuwe schema. Zodra de regeneratie start, blokkeert de applicatie alle registratiehandelingen. De medewerker bewerkt vervolgens een afzonderlijke kandidaatconfiguratie, terwijl het oorspronkelijke schema en de registraties intact blijven. Dit voorkomt dat een databasetransactie open blijft staan terwijl de medewerker wijzigingen aanbrengt.
+
+Voor de bevestiging toont de applicatie het voorgestelde schema en het aantal registraties dat bij bevestiging wordt verwijderd. Tijdens de bevestiging controleert de applicatie opnieuw de kandidaatconfiguratie, de autorisatie en de actuele toestand.
+
+Na expliciete bevestiging verwijdert de applicatie alle bestaande registraties, vervangt het schema, legt de administratieve handeling vast in de auditregistratie en heft de registratieschorsing op. Al deze handelingen vinden plaats binnen één atomaire databasetransactie.
+
+Wanneer de transactie mislukt, blijven het oorspronkelijke schema en de registraties intact. De registratieschorsing blijft actief totdat de regeneratie succesvol is afgerond, geannuleerd of hersteld. Een geautoriseerde medewerker kan een verlopen of verlaten regeneratiepoging herstellen.
+
+@fig:gerealiseerde-regeneratie illustreert het regeneratieproces en de mogelijke uitkomsten.
+
+![Gerealiseerde regeneratieprocedure met transactiegrenzen](assets/generated/gerealiseerde_regeneratie.png){#fig:gerealiseerde-regeneratie width=95%}
