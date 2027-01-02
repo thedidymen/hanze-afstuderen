@@ -21,7 +21,7 @@ Stel de registratietermijnen zo in dat op het moment van testen geregistreerd, g
 
 Acceptatiecriterium: AC-10.
 
-1. Selecteer in de simulator Course A en Demo Instructor A. Open de applicatie met *Launch in iframe*.
+1. Selecteer in de simulator Course A en Demo Instructor A. Open de applicatie met Launch in iframe.
 2. Controleer de weergegeven naam, course en rol. De medewerker heeft toegang tot het overzicht en de beheerfuncties voor evenementen.
 3. Open de applicatie ook met Open in new window en controleer of dezelfde course en bevoegdheden getoond worden.
 4. Selecteer Demo Student A1 in Course A. De applicatie toont de studenteninterface zonder beheerfuncties.
@@ -33,7 +33,7 @@ De simulator voert een lokale LTI-login en een ondertekende LTI-launch uit. De d
 
 Acceptatiecriteria: AC-01, AC-02.
 
-1. Open Course A als Demo Instructor A. Kies *Create event* en maak Testevenement A aan. Vul een titel, beschrijving, locatie en de drie registratietermijnen in.
+1. Open Course A als Demo Instructor A. Kies Create event en maak Testevenement A aan. Vul een titel, beschrijving, locatie en de drie registratietermijnen in.
 2. Kies een vaste tijdslotduur van 20 minuten, een capaciteit van twee, maximaal drie opeenvolgende tijdslots en een minimale, gewenste en maximale pauzeduur van respectievelijk 5, 10 en 15 minuten. Kies een verspreide bufferverdeling.
 3. Probeer een ongeldige tijdslotduur van 17 minuten op te slaan. De applicatie hoort de invoer te weigeren. Herstel de duur naar 20 minuten.
 4. Voeg op de eerste evenementdag twee beschikbaarheidsperioden toe, bijvoorbeeld 09:00–11:00 en 13:00–15:00, en wijs aan iedere periode een docent toe. Voeg op de tweede dag een periode van 09:00–15:00 toe en stel een lunchpauze van 30 minuten in rond 12:00, met een verschuivingsruimte van 15 minuten.
@@ -59,7 +59,7 @@ Controleer gedurende het scenario de vier registratiestatussen: Available, Parti
 
 Acceptatiecriteria: AC-07, AC-08.
 
-1. Open Testevenement A als medewerker en kies *Participants*. Controleer of de geregistreerde studenten en de bijbehorende tijdslots, bezetting en resterende capaciteit zichtbaar zijn.
+1. Open Testevenement A als medewerker en kies Participants. Controleer of de geregistreerde studenten en de bijbehorende tijdslots, bezetting en resterende capaciteit zichtbaar zijn.
 2. Filter het overzicht op datum, tijdslot en toegewezen docent. Combineer de filters en herstel daarna het volledige overzicht.
 3. Verplaats een bestaande registratie naar een vrij tijdslot. Annuleer een andere registratie en voeg de betreffende student opnieuw toe. Controleer na iedere wijziging het deelnemersoverzicht en de bezetting. Zorg dat voor scenario 7 minstens één actieve registratie aanwezig blijft in Testevenement A.
 4. Open het deelnemersbeheer van Testevenement B. Voeg Demo Student A2 toe aan het in scenario 3 door Demo Student A1 bezette tijdslot. Controleer of de applicatie waarschuwt dat de capaciteit wordt overschreden en om expliciete bevestiging vraagt.
@@ -119,7 +119,7 @@ Aanvullende toets: FN-DRO-09.
 
 ## Aanvullende technische verificatie
 
-Niet alle technische acceptatiecriteria zijn door middel van de gebruikersinterface volledig toetsbaar. Voor deze controles kan de geautomatiseerde testsuite uit de repository worden gebruikt. De uitvoercommando's staan in het onderdeel *Verification* van de README.
+Niet alle technische acceptatiecriteria zijn door middel van de gebruikersinterface volledig toetsbaar. Voor deze controles kan de geautomatiseerde testsuite uit de repository worden gebruikt. De uitvoercommando's staan in het onderdeel Verification van de README.
 
 | Controle | Wat wordt getoetst |
 |---|---|
