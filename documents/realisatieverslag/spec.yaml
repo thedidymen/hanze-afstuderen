@@ -83,6 +83,12 @@ diagrams:
     output: assets/generated/gelijktijdige_registratie.png
     format: png
 
+  - id: allocatiealgoritmen
+    type: mermaid
+    source: assets/diagrams/allocatiealgoritmen.mmd
+    output: assets/generated/allocatiealgoritmen.png
+    format: png
+
 output:
   directory: output
   basename: realisatieverslag

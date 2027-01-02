@@ -54,3 +54,43 @@ De applicatie controleert de actuele autorisatie opnieuw nadat de evenementvergr
 
 De studentselectors retourneren data transfer objects (DTO's) met uitsluitend de gegevens die nodig zijn voor de studenteninterface, waaronder de geaggregeerde bezetting van tijdslots en de eigen registratie. Individuele registratierecords van andere studenten worden niet aan de presentatie doorgegeven.
 
+## Evenementbeheer en planningsgeneratie {#sec:evenementbeheer-en-planningsgeneratie}
+
+Medewerkers configureren een evenement door de datums, beschikbaarheidsperioden, capaciteit en planningsregels vast te stellen. Elke dag kan bestaan uit meerdere beschikbaarheidsperioden met toegewezen docenten en een optionele lunchpauze.
+
+De generator ondersteunt twee modi:
+
+- Vaste tijdslotduur: maximaliseert het aantal tijdslots.
+- Vast aantal tijdslots: bepaalt de langst mogelijke uniforme tijdslotduur in stappen van vijf minuten.
+
+De generator maakt onderscheid tussen harde voorwaarden en planningsvoorkeuren. Beschikbaarheid, lunchduur, de minimale en maximale pauzeduur en het maximale aantal opeenvolgende tijdslots zijn harde voorwaarden. De gewenste pauzeduur, de gewenste begintijd van de lunch en een evenwichtige verdeling zijn secundaire doelen. Overgebleven tijd wordt toegekend aan buffers. Grote buffers en ongebruikte beschikbaarheidsperioden leiden tot waarschuwingen.
+
+Bijvoorbeeld: binnen een beschikbaarheidsperiode van 120 minuten passen drie tijdslots van 25 minuten wanneer een gewenste pauzeduur van 25 minuten wordt aangehouden en maximaal twee tijdslots elkaar mogen opvolgen. Door de pauzeduur binnen de ingestelde grenzen te verkorten naar 20 minuten, passen er vier tijdslots.
+
+Bij het genereren van een vast aantal tijdslots verdeelt de generator de tijdslots naar verhouding van de beschikbare tijd, rekening houdend met de maximale capaciteit van de verschillende perioden. Het allocatiealgoritme minimaliseert hierbij de totale absolute afwijking van de ideale proportionele verdeling.
+
+De initiële implementatie gebruikte dynamic programming (DP). Dit algoritme verwerkt de perioden achtereenvolgens en bewaart voor ieder haalbaar tussentotaal de beste deeloplossing. Hoewel deze aanpak een optimale verdeling oplevert voor de gekozen scoringsfunctie, moeten hiervoor meerdere deeloplossingen worden bijgehouden en vergeleken.
+
+Tijdens de technische review bleek dat een eenvoudiger greedy algoritme voor deze scoringsfunctie volstaat. Dit algoritme wijst steeds één tijdslot toe aan de periode waar deze toewijzing de kleinste verandering in de afwijkingsscore veroorzaakt.
+
+De marginale kosten van ieder volgend tijdslot binnen een periode nemen niet af. Daarnaast kan de afwijking per periode onafhankelijk worden berekend. Hierdoor kan het greedy algoritme dezelfde optimale verdeling bereiken zonder de tussenresultaten van DP te hoeven bewaren. @fig:allocatiealgoritmen illustreert het verschil tussen beide algoritmen aan de hand van een vereenvoudigd voorbeeld.
+
+![Vergelijking van dynamic programming en greedy allocatie](assets/generated/allocatiealgoritmen.png){#fig:allocatiealgoritmen width=95%}
+
+Een vergelijking van 3.000 kleine configuraties met de oorspronkelijke DP-implementatie en uitputtende enumeratie leverde dezelfde verdelingen en afwijkingsscores op. Op basis hiervan is het oorspronkelijke allocatiealgoritme vervangen.
+
+@tbl:allocatiebenchmark toont de mediane uitvoertijden van vijf lokale metingen per scenario met dezelfde invoergegevens.
+
+| Perioden | Tijdslots | DP (ms) | Greedy (ms) |
+|---:|---:|---:|---:|
+| 3 | 48 | 1,302 | 0,032 |
+| 10 | 600 | 149,994 | 1,014 |
+| 30 | 1.800 | 1.508,835 | 8,161 |
+
+: Vergelijking van beide allocatiealgoritmen {#tbl:allocatiebenchmark}
+
+Deze metingen hebben uitsluitend betrekking op het allocatiealgoritme, niet op het volledige planningsproces.
+
+Medewerkers kunnen de gegenereerde planning bekijken voordat zij deze bevestigen. Tijdens de bevestiging genereert en valideert de applicatie de planning opnieuw aan de hand van de actuele configuratie. Hiermee voorkomt de applicatie dat een verouderd planningsvoorstel wordt opgeslagen. Publicatie is een afzonderlijke handeling die het evenement beschikbaar maakt voor studenten.
+
+

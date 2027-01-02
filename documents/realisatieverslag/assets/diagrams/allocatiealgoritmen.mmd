@@ -1,0 +1,30 @@
+flowchart TB
+    I["Vier tijdslots verdelen over drie even lange perioden A, B en C<br/>Maximaal twee slots per periode; ideaal: 1⅓ per periode<br/>Afwijkingsscore per periode: abs(3 × aantal − 4)"]
+
+    subgraph DP["Dynamic programming"]
+        direction TB
+        D1["Periode A<br/>Bewaar de beste oplossing voor elk deeltotaal: 0, 1 en 2"]
+        D2["Perioden A en B<br/>Beste verdeling per relevant deeltotaal<br/>2: (1, 1) — score 2<br/>3: (2, 1) — score 3<br/>4: (2, 2) — score 4"]
+        D3["Voeg periode C toe tot het totaal vier is<br/>(1, 1, 2) — score 4<br/>(2, 1, 1) — score 4<br/>(2, 2, 0) — score 8"]
+        D4["Kies de laagste totale score<br/>Bij gelijkstand: voorrang aan eerdere perioden"]
+        D1 --> D2 --> D3 --> D4
+    end
+
+    subgraph GR["Greedy allocatie"]
+        direction TB
+        G0["Start: (0, 0, 0)<br/>Kies per stap de kleinste verandering in score"]
+        G1["(1, 0, 0)"]
+        G2["(1, 1, 0)"]
+        G3["(1, 1, 1)"]
+        G4["(2, 1, 1)"]
+        G0 -->|"A: −3"| G1
+        G1 -->|"B: −3"| G2
+        G2 -->|"C: −3"| G3
+        G3 -->|"A: +1"| G4
+    end
+
+    R["Dezelfde uitkomst: (2, 1, 1)<br/>Totale afwijkingsscore: 4"]
+    I --> D1
+    I --> G0
+    D4 --> R
+    G4 --> R
