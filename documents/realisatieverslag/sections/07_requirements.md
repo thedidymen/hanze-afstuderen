@@ -29,3 +29,12 @@ Technische fouten, zoals fouten tijdens een LTI-launch, worden vastgelegd in de 
 
 Drie `Could`-requirements zijn niet geïmplementeerd: herbruikbare evenementstructuren, het gefaseerd vrijgeven van tijdslots en het beperken van evenementen tot specifieke groepen of secties. Deze functionaliteit heeft tijdens de ontwikkeling van de POC geen prioriteit gekregen.
 
+## Productievoorwaarden en overige requirements {#sec:productievoorwaarden}
+
+De vijf Won't-requirements zijn niet geïmplementeerd, conform de oorspronkelijke scope van de POC.
+
+Aan de aanvullende maatwerkspecifieke requirement (NF-MA-04) is voldaan. De architectuur maakt onderscheid tussen de presentatie-, integratie- en datalaag, zoals beschreven in het implementatiehoofdstuk.
+
+Aan de productievoorwaarden is nog niet volledig voldaan. Het eigenaarschap en de verantwoordelijkheid voor het onderhoud moeten nog worden vastgesteld. Ook moeten de privacyquickscan en de goedkeuring van de Brightspace-integratie nog plaatsvinden. De noodzaak van een verwerkersovereenkomst is afhankelijk van de uiteindelijke afspraken over hosting en beheer. Daarnaast moeten bewaartermijnen voor registratiegegevens worden vastgesteld.
+
+De technische keuzes zijn gedocumenteerd in het ontwerp- en realisatieverslag. De operationele documentatie en de overdracht van de applicatie aan een toekomstige technische eigenaar vragen nog aandacht. Een schone installatie vanuit een nieuwe checkout moet nog worden geverifieerd.
