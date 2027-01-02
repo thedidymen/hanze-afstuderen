@@ -64,12 +64,12 @@ citations:
   bibliography: ../references.bib
   csl: csl/apa.csl
 
-# diagrams:
-#   - id: registratieproces
-#     type: mermaid
-#     source: assets/diagrams/registratieproces.mmd
-#     output: assets/generated/registratieproces.png
-#     format: png
+diagrams:
+  - id: gerealiseerde_architectuur
+    type: mermaid
+    source: assets/diagrams/gerealiseerde_architectuur.mmd
+    output: assets/generated/gerealiseerde_architectuur.png
+    format: png
 
 output:
   directory: output
